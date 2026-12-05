@@ -1,7 +1,5 @@
 # Steh auf. – Intervalltraining für Alltagsmenschen
 
-Im Look des Design-Systems „CyberDrome Arcade-Glitch“ (Synthwave-Nacht, Gelb/Cyan/Magenta, Bungee + Chakra Petch).
-
 Eine Web-App ohne Installation und ohne Abhängigkeiten. Nur `index.html` im Browser öffnen.
 
 ## Was sie kann
