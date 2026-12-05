@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2140b5">
+<title>Steh auf – Intervalltraining</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: freundlich-frech, wie ein Trainer, der dich nicht verurteilt
+   IDEA: die Schulturnhalle – blaue Matte, Hallenboden aus Holz, rote Spielfeldlinie, Stoppuhr
+   PICTURE: eine animierte Figur, die jede Übung vormacht; im Training eine riesige Stoppuhr
+   COLOUR and TYPE: Mattenblau dominant, Holz als Stütze, Linienrot als Akzent; Barlow Condensed für Zahlen, Barlow für Text
+   LAYOUT: Plan links, Einstellungen + Start rechts; Training als Vollbild in Phasenfarbe */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf7f0,#0c1230);--ink:light-dark(#161a2e,#f1ede4);--mute:light-dark(#5b6076,#a8adc4);
+ --mat:light-dark(#2140b5,#1d38a3);--wood:light-dark(#e4b46e,#a87838);--woodl:light-dark(#f3dfbd,#2a2c44);
+ --red:light-dark(#e1322a,#ff5b48);--panel:light-dark(#ffffff,#141b42);--rule:light-dark(#e7dfd0,#283163);--prop:light-dark(#b98a4e,#8e6a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--mat);color:#fff;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border:6px solid rgba(255,255,255,.14);border-radius:50%}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(44px,8vw,76px);font-weight:800;letter-spacing:-.01em}
+h1 span{color:#ffd28a}
+.tag{max-width:52ch;margin:.4em 0 0;opacity:.92;text-wrap:balance}
+.stats{font-size:15px;opacity:.9;margin-top:6px}
+nav{display:flex;gap:6px;margin-top:20px;position:relative;z-index:1}
+nav button{border:0;background:rgba(255,255,255,.14);color:#fff;padding:10px 18px;border-radius:999px;min-height:44px;font-weight:600}
+nav button[aria-current=true]{background:#fff;color:var(--mat)}
+main{min-height:60vh}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:18px;padding:clamp(16px,2.4vw,24px)}
+h2{font-size:32px;font-weight:700;margin-bottom:12px}
+h3{font-size:22px;font-weight:700}
+.sub{color:var(--mute);font-size:15px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--rule);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
+.chip:hover{border-color:var(--mat)}
+.chip.on{background:var(--mat);border-color:var(--mat);color:#fff}
+.plan{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px 8px 8px;border-radius:14px;background:var(--woodl)}
+.item .mini{width:64px;height:52px;background:var(--panel);border-radius:10px;color:var(--ink)}
+.item b{display:block;font-size:17px;line-height:1.2}
+.item button.nm{border:0;background:none;padding:0;text-align:left;font-weight:700;font-size:17px}
+.seg{display:inline-flex;border:1.5px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:4px;background:var(--panel)}
+.seg button{border:0;background:transparent;padding:4px 10px;min-height:34px;font-size:14px;font-weight:600}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.ctl{display:flex;gap:2px}
+.ic{border:0;background:transparent;width:40px;height:44px;border-radius:10px;font-size:18px;line-height:1}
+.ic:hover{background:var(--panel)}
+.ic:disabled{opacity:.25;cursor:default}
+.empty{padding:20px;border:2px dashed var(--rule);border-radius:14px;color:var(--mute);text-align:center}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.row label,.row .lb{font-weight:600}
+.row small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.step{display:inline-flex;align-items:center;border:1.5px solid var(--rule);border-radius:12px}
+.step button{border:0;background:transparent;width:44px;height:44px;font-size:22px;font-weight:700}
+.step output{min-width:4.2em;text-align:center;font:700 22px "Barlow Condensed",sans-serif;white-space:nowrap}
+.sw{appearance:none;width:52px;height:30px;border-radius:999px;background:var(--rule);position:relative;cursor:pointer;margin:0;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.sw:checked{background:var(--mat)}.sw:checked::after{left:25px}
+input[type=range]{accent-color:var(--mat);width:160px;height:44px}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;background:var(--mat);color:#fff;border-radius:18px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden}
+.sum .big{font-size:clamp(56px,9vw,84px);font-weight:800;white-space:nowrap}
+.sum p{margin:2px 0;opacity:.9;font-size:15px}
+.sum .stage{height:120px;color:#fff;background:rgba(255,255,255,.08);border-radius:14px}
+.start{width:100%;border:0;background:var(--red);color:#fff;font:800 30px "Barlow Condensed",sans-serif;padding:16px;border-radius:16px;min-height:64px;letter-spacing:.02em;box-shadow:0 6px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.start:active{transform:translateY(3px);box-shadow:0 3px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.start:disabled{opacity:.4}
+.hint{font-size:14px;color:var(--mute);margin:12px 0 0}
+.testrow{display:flex;flex-wrap:wrap;gap:6px}
+.testrow .chip{min-height:38px;padding:6px 12px;font-size:14px}
+/* Übungen */
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.ex{border:1px solid var(--rule);background:var(--panel);border-radius:18px;padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column}
+.ex:hover{border-color:var(--mat)}
+.ex .stage{height:150px;background:linear-gradient(to bottom,transparent 82%,var(--woodl) 82%);color:var(--ink)}
+.ex div.t{padding:12px 16px 16px}
+.ex h3{font-size:24px}
+.ex p{margin:2px 0 0;color:var(--mute);font-size:14px}
+svg.fig{display:block;width:100%;height:100%}
+/* Detail */
+.ov{position:fixed;inset:0;background:rgba(10,14,35,.6);display:none;z-index:20;padding:max(2vw,10px);overflow:auto}
+.ov.open{display:block}
+.sheet{max-width:980px;margin:0 auto;background:var(--bg);border-radius:22px;overflow:hidden}
+.sheet .hd{background:var(--mat);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sheet .hd h2{font-size:clamp(34px,6vw,48px);margin:0}
+.sheet .hd p{margin:4px 0 0;opacity:.9}
+.x{border:0;background:rgba(255,255,255,.15);color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px;flex:none}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:22px}
+@media(max-width:760px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.bigstage{height:300px;background:linear-gradient(to bottom,var(--panel) 85%,var(--woodl) 85%);border-radius:18px;border:1px solid var(--rule);color:var(--ink)}
+.lvtabs{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap}
+.lvbox{background:var(--woodl);border-radius:14px;padding:14px 16px}
+.lvbox h3{margin-bottom:4px}
+.lvbox p{margin:0}
+.dgrid h4{font:700 20px "Barlow Condensed",sans-serif;margin:0 0 6px}
+.dgrid ul{margin:0 0 18px;padding-left:1.2em}
+.dgrid li{margin:4px 0}
+.dgrid ul.bad li::marker{content:"✕  ";color:var(--red)}
+.dgrid ul.good li::marker{content:"✓  ";color:var(--mat);font-weight:700}
+details{border-top:1px solid var(--rule);padding:10px 0}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+details p{margin:6px 0 0}
+.addbtn{margin-top:16px}
+/* Training */
+#run{position:fixed;inset:0;z-index:30;display:none;color:#fff;background:#1a1f36;transition:background .4s;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) max(4vw,14px) max(14px,env(safe-area-inset-bottom))}
+#run.open{display:flex}
+#rIn{flex:1;display:flex;flex-direction:column;min-height:0}
+#run.work{background:var(--red)}#run.rest{background:var(--mat)}#run.prep{background:#232945}
+#run.done{background:var(--mat)}
+.rbar{display:flex;gap:3px;height:8px;margin-bottom:10px}
+.rbar i{flex:1;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden;position:relative}
+.rbar i b{position:absolute;inset:0;background:#fff;width:0}
+.rtop{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.rmid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;min-height:0}
+@media(max-width:700px),(orientation:portrait){.rmid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-content:center}}
+.phase{font:800 clamp(30px,6vw,52px) "Barlow Condensed",sans-serif;text-transform:none}
+.rname{font:700 clamp(24px,4.5vw,40px) "Barlow Condensed",sans-serif;opacity:.95}
+.timer{font:800 clamp(120px,32vmin,300px)/.9 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pbar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;max-width:420px;margin:10px 0}
+.pbar b{display:block;height:100%;background:#fff;width:0}
+.rfig{height:100%;min-height:180px;max-height:46vh}
+.cue{font-size:17px;max-width:60ch;margin:6px 0 0;opacity:.95}
+.side{display:inline-block;background:#fff;color:var(--red);font-weight:800;padding:2px 10px;border-radius:8px;margin-top:6px}
+.rbot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.rb{border:0;background:rgba(255,255,255,.18);color:#fff;min-width:64px;height:60px;border-radius:16px;font-size:22px;font-weight:700;padding:0 18px}
+.rb.main{background:#fff;color:#1a1f36;min-width:120px}
+.confirm{position:absolute;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:20px}
+.confirm.open{display:grid}
+.confirm div{background:var(--bg);color:var(--ink);border-radius:20px;padding:24px;max-width:360px;text-align:center}
+.confirm .chips{justify-content:center;margin-top:14px}
+.donebox{flex:1;display:grid;place-items:center;text-align:center}
+.donebox .timer{font-size:clamp(90px,22vmin,200px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Steh auf<span>.</span></h1>
+    <p class="tag">Intervalltraining für Leute, deren letzter Sport der Bundesjugendspiele-Weitsprung war. Keine Geräte, kein Studio, nur du, der Boden und ein Piepton.</p>
+    <div class="stats" id="stats"></div>
+   </div>
+  </div>
+  <nav><button id="nPlan" aria-current="true">Training</button><button id="nLib" aria-current="false">Übungen erklärt</button></nav>
+ </div>
+</header>
+
+<main class="band"><div class="wrap">
+ <section id="vPlan">
+  <div class="grid">
+   <div class="card">
+    <h2>Dein Plan</h2>
+    <p class="sub">Vorlage wählen oder selbst zusammenstellen. Den Namen antippen, um die Übung erklärt zu bekommen.</p>
+    <div class="chips" id="presets" style="margin-bottom:16px"></div>
+    <ol class="plan" id="plan"></ol>
+    <h3 style="font-size:19px;margin-bottom:8px">Übung hinzufügen</h3>
+    <div class="chips" id="adder"></div>
+   </div>
+   <div>
+    <div class="sum">
+     <div><div class="big num" id="total">0:00</div><p id="sumtxt"></p><p id="firsttxt"></p></div>
+     <div class="stage" id="hero"></div>
+    </div>
+    <button class="start" id="go">Los geht's</button>
+    <div class="card" style="margin-top:18px">
+     <div class="row"><span class="lb">Belastung<small>Wie lange pro Übung</small></span><span class="step" data-k="work"></span></div>
+     <div class="row"><span class="lb">Pause<small>Zwischen den Intervallen</small></span><span class="step" data-k="rest"></span></div>
+     <div class="row"><span class="lb">Durchgänge<small>Wie oft jede Übung</small></span><span class="step" data-k="sets"></span></div>
+     <div class="row"><span class="lb">Reihenfolge<small id="ordtxt"></small></span><span class="seg" id="order"><button data-v="block">Übung für Übung</button><button data-v="circuit">Zirkel</button></span></div>
+     <div class="row"><span class="lb">Vorwarnung<small>Ton, kurz bevor die Zeit um ist</small></span><span class="seg" id="warn"><button data-v="3">3 s</button><button data-v="5">5 s</button><button data-v="10">10 s</button></span></div>
+     <div class="row"><label for="tTicks">Countdown 3-2-1<small>Kurzer Tick in den letzten drei Sekunden</small></label><input type="checkbox" class="sw" id="tTicks"></div>
+     <div class="row"><label for="tVoice">Sprachansage<small>Sagt die Übung an (wenn dein Gerät es kann)</small></label><input type="checkbox" class="sw" id="tVoice"></div>
+     <div class="row"><label for="tVib">Vibration<small>Nur auf Handys, die das unterstützen</small></label><input type="checkbox" class="sw" id="tVib"></div>
+     <div class="row"><label for="vol">Lautstärke</label><input type="range" id="vol" min="0" max="1" step="0.05"></div>
+     <div class="row"><span class="lb">Töne testen</span><span class="testrow"><button class="chip" data-s="warn">Gleich vorbei</button><button class="chip" data-s="rest">Pause</button><button class="chip" data-s="go">Los!</button><button class="chip" data-s="side">Seite wechseln</button></span></div>
+     <p class="hint">iPhone: Ist der Lautlos-Schalter an, bleibt es stumm. Lass den Bildschirm an – die App versucht, ihn wach zu halten.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="vLib" hidden>
+  <h2>Übungen erklärt</h2>
+  <p class="sub">Jede Übung in drei Stufen. Fang leicht an – sauber und langsam schlägt schnell und schief.</p>
+  <div class="lib" id="lib"></div>
+ </section>
+</div></main>
+
+<div class="ov" id="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dName">
+ <div class="hd"><div><h2 id="dName"></h2><p id="dMus"></p></div><button class="x" id="dX" aria-label="Schließen">✕</button></div>
+ <div class="dgrid">
+  <div>
+   <div class="bigstage" id="dFig"></div>
+   <div class="lvtabs" id="dLv"></div>
+   <div class="lvbox" id="dLvBox"></div>
+   <button class="chip addbtn" id="dAdd"></button>
+  </div>
+  <div id="dTxt"></div>
+ </div>
+</div></div>
+
+<div id="run" aria-live="polite">
+ <div id="rIn"></div>
+ <div class="confirm" id="cf"><div><h3>Training abbrechen?</h3><p>Kein Drama. Morgen ist auch ein Tag.</p><div class="chips"><button class="chip" id="cfNo">Weitermachen</button><button class="chip on" id="cfYes">Abbrechen</button></div></div></div>
+</div>
+
+<script>
+{
+/* ---------- Übungsdaten ---------- */
+const CHAIR='<path d="M58 70V151M58 119H95M92 119V151" fill="none" stroke="var(--prop)" stroke-width="5" stroke-linecap="round"/>';
+const WALL='<rect x="44" y="10" width="13" height="142" rx="2" fill="var(--prop)"/>';
+const WALLR='<rect x="134" y="10" width="13" height="142" rx="2" fill="var(--prop)"/>';
+const LV={l:'leicht',m:'normal',s:'schwer'};
+const EX=[
+{id:'squat',name:'Kniebeuge',mus:'Oberschenkel, Po, Rumpf',per:2600,
+ poses:[{H:[101,28],N:[100,41],P:[100,84],E:[122,46],W:[145,48],K:[101,116],A:[100,147],T:[113,150]},
+        {H:[125,71],N:[117,83],P:[91,116],E:[139,86],W:[162,86],K:[122,122],A:[100,147],T:[113,150]}],
+ lv:{l:{n:'Stuhl-Kniebeuge',d:'Stell einen Stuhl hinter dich. Setz dich langsam hin, bis der Po die Sitzfläche nur antippt – nicht ablegen – und steh wieder auf.',prop:CHAIR},
+     m:{n:'Freie Kniebeuge',d:'Ohne Stuhl, so tief wie es sauber geht. Ziel: Oberschenkel etwa waagerecht.'},
+     s:{n:'Pausen-Kniebeuge',d:'Unten 2 Sekunden halten, dann kräftig hoch. Wer mehr will: kleiner Sprung oben (nur mit gesunden Knien).'}},
+ tips:['Füße etwa schulterbreit, Fußspitzen leicht nach außen.','Die Fersen bleiben die ganze Zeit am Boden – Gewicht auf dem ganzen Fuß.','Knie zeigen in die gleiche Richtung wie die Zehen.','Po nach hinten schieben, als würdest du dich setzen.','Brust raus, Rücken gerade, Arme nach vorn als Gegengewicht.','Runter einatmen, hoch ausatmen.'],
+ errs:['Knie fallen nach innen (X-Beine).','Fersen heben ab, du kippst auf die Zehen.','Rücken rundet sich unten.'],
+ faq:[['Darf die Ferse abheben?','Nein. Die Fersen bleiben unten. Heben sie ab, fehlt meist Beweglichkeit im Sprunggelenk. Stell dich etwas breiter, dreh die Füße weiter raus und geh nicht ganz so tief. Als Übergang kannst du ein dünnes Buch unter die Fersen legen.'],
+      ['Dürfen die Knie über die Zehen?','Ja, das ist bei den meisten Menschen ganz normal und kein Problem. Wichtig ist, dass die Fersen unten bleiben und die Knie nicht nach innen fallen.'],
+      ['Wie tief muss ich?','So tief, wie dein Rücken gerade bleibt. Anfangs reicht ein halber Weg völlig – die Tiefe kommt mit der Zeit.'],
+      ['Meine Knie knacken.','Knacken ohne Schmerz ist harmlos. Bei Schmerz: weniger tief, langsamer, und wenn es bleibt, ärztlich abklären lassen.']]},
+{id:'pushup',name:'Liegestütze',mus:'Brust, Schultern, Arme, Rumpf',per:2600,
+ poses:[{H:[143,99],N:[132,104],P:[95,120],E:[132,127],W:[132,150],K:[68,132],A:[42,143],T:[37,150]},
+        {H:[138,134],N:[126,135],P:[92,138],E:[107,139],W:[132,150],K:[66,141],A:[42,143],T:[37,150]}],
+ lv:{l:{n:'Knie-Liegestütz',d:'Knie auf dem Boden (gern auf ein Kissen), Füße in der Luft. Der Körper bildet trotzdem eine Linie von Knie bis Kopf. Noch zu schwer? Mach sie stehend an der Wand oder mit den Händen auf einer Tischkante.',
+        poses:[{H:[142,98],N:[132,104],P:[90,128],E:[132,127],W:[132,150],K:[60,146],A:[38,134],T:[31,130]},
+               {H:[138,134],N:[126,136],P:[90,141],E:[107,139],W:[132,150],K:[60,146],A:[38,134],T:[31,130]}]},
+     m:{n:'Klassischer Liegestütz',d:'Auf Händen und Zehenspitzen, Körper gerade wie ein Brett. Brust kontrolliert Richtung Boden, dann wegdrücken.'},
+     s:{n:'Langsame Liegestütze',d:'3 Sekunden runter, kurz über dem Boden halten, zügig hoch. Später: Füße auf eine Stufe.'}},
+ tips:['Hände etwa schulterbreit, direkt unter den Schultern.','Ellbogen schräg nach hinten (ca. 45°), nicht wie ein T zur Seite.','Bauch und Po anspannen – der Körper ist ein Brett.','Blick auf den Boden kurz vor die Hände, Nacken lang.','Lieber 5 saubere als 15 halbe.'],
+ errs:['Hüfte hängt durch (Hohlkreuz).','Po ragt in die Luft.','Nur der Kopf nickt runter, die Brust bleibt oben.'],
+ faq:[['Ich schaffe keinen einzigen. Und jetzt?','Völlig normal am Anfang. Starte an der Wand, dann Tischkante, dann Knie. Oder nur ganz langsam runterlassen und auf den Knien wieder hoch – das baut genau die richtige Kraft auf.'],
+      ['Meine Handgelenke tun weh.','Hände etwas nach außen drehen, Finger spreizen, oder auf Fäusten bzw. zwei Büchern abstützen, damit das Handgelenk gerader bleibt.'],
+      ['Ab wann zu Knie- auf normale Liegestütze?','Wenn du 12–15 saubere Knie-Liegestütze am Stück schaffst. Du kannst auch mischen: ein paar normale, Rest auf Knien.']]},
+{id:'lunge',name:'Ausfallschritt',mus:'Oberschenkel, Po, Gleichgewicht',per:2800,
+ poses:[{H:[100,28],N:[100,41],P:[100,84],E:[88,62],W:[101,81],K:[100,116],A:[100,147],T:[112,150],K2:[98,116],A2:[96,147],T2:[108,150]},
+        {H:[100,60],N:[100,73],P:[100,116],E:[88,94],W:[101,113],K:[127,116],A:[126,147],T:[138,150],K2:[88,146],A2:[58,140],T2:[54,150]}],
+ lv:{l:{n:'Mit Festhalten',d:'Eine Hand an Wand oder Stuhllehne. Schritt nach hinten, hinteres Knie nur so weit runter, wie es angenehm ist. Bei Halbzeit piept es: Seite wechseln.',sides:1},
+     m:{n:'Rückwärts-Ausfallschritt',d:'Frei stehend, großer Schritt nach hinten, hinteres Knie Richtung Boden, über das vordere Bein zurück. Halbzeit: Seite wechseln.',sides:1},
+     s:{n:'Mit Pause unten',d:'Unten 2 Sekunden halten. Profi-Version: hinterer Fuß auf einem Stuhl (bulgarischer Split Squat). Halbzeit: Seite wechseln.',sides:1}},
+ tips:['Oberkörper bleibt aufrecht.','Füße hüftbreit wie auf Schienen – nicht auf einer Linie, sonst wackelst du.','Vorderes Knie zeigt Richtung Zehen.','Gewicht eher auf der vorderen Ferse.','Hinteres Knie sinkt senkrecht Richtung Boden.'],
+ errs:['Schritt zu kurz, vorderes Knie schiebt weit nach vorn.','Vorderes Knie knickt nach innen.','Oberkörper kippt nach vorn.'],
+ faq:[['Darf das hintere Knie den Boden berühren?','Antippen ja, ablegen nein. Am Anfang reicht es, nur halb runterzugehen.'],
+      ['Das vordere Knie zwickt.','Mach den Schritt etwas länger und geh weniger tief. Rückwärts-Ausfallschritte sind meist knieschonender als vorwärts.'],
+      ['Wann wechsle ich die Seite?','Die App piept bei Halbzeit dreimal kurz und zeigt „Seite wechseln“.']]},
+{id:'plank',name:'Unterarmstütz',mus:'Bauch, Rumpf, Schultern',per:3000,
+ poses:[{H:[142,121],N:[130,126],P:[94,133],E:[130,149],W:[153,150],K:[67,139],A:[42,144],T:[37,150]},
+        {H:[142,121],N:[130,126],P:[94,131],E:[130,149],W:[153,150],K:[67,138],A:[42,144],T:[37,150]}],
+ lv:{l:{n:'Auf den Knien',d:'Unterarme und Knie am Boden, Körper gerade von Knie bis Kopf. Halten und ruhig atmen.',
+        poses:[{H:[142,121],N:[130,126],P:[94,137],E:[130,149],W:[153,150],K:[64,147],A:[42,136],T:[35,131]},
+               {H:[142,121],N:[130,126],P:[94,136],E:[130,149],W:[153,150],K:[64,147],A:[42,136],T:[35,131]}]},
+     m:{n:'Klassischer Unterarmstütz',d:'Auf Unterarmen und Zehen. Körper eine gerade Linie. Einfach halten – das ist die ganze Übung.'},
+     s:{n:'Mit Beinheben',d:'Im Unterarmstütz abwechselnd ein Bein kurz anheben, ohne dass die Hüfte kippt.',
+        poses:[{H:[142,121],N:[130,126],P:[94,133],E:[130,149],W:[153,150],K:[67,139],A:[42,144],T:[37,150]},
+               {H:[142,121],N:[130,126],P:[94,132],E:[130,149],W:[153,150],K:[67,139],A:[42,144],T:[37,150],K2:[64,133],A2:[38,128],T2:[32,132]}]}},
+ tips:['Ellbogen direkt unter den Schultern.','Po anspannen, Bauchnabel leicht einziehen.','Kopf in Verlängerung der Wirbelsäule.','Normal weiteratmen – nicht die Luft anhalten.'],
+ errs:['Hüfte hängt durch – drückt aufs Kreuz.','Po hoch wie ein Zelt.','Luft anhalten.'],
+ faq:[['Ich zittere total. Schlimm?','Nein, Zittern heißt nur: Die Muskeln arbeiten. Solange die Form stimmt, alles gut.'],
+      ['Mir tut der untere Rücken weh.','Dann hängt die Hüfte. Po fester anspannen, Becken leicht einrollen – oder auf die Knie wechseln.'],
+      ['Ich halte keine 30 Sekunden.','Dann halte so lange es sauber geht, leg die Knie kurz ab und mach weiter. Pause innerhalb der Zeit ist erlaubt.']]},
+{id:'bridge',name:'Beckenheben',mus:'Po, hintere Oberschenkel, unterer Rücken',per:2600,
+ poses:[{H:[40,140],N:[53,143],P:[98,143],E:[75,147],W:[97,148],K:[126,118],A:[136,147],T:[148,150]},
+        {H:[40,140],N:[53,143],P:[104,120],E:[75,147],W:[97,148],K:[129,115],A:[136,147],T:[148,150]}],
+ lv:{l:{n:'Beckenheben',d:'Rückenlage, Füße aufgestellt. Becken heben, bis Knie, Hüfte und Schultern eine Linie bilden, und langsam wieder ablegen.'},
+     m:{n:'Mit Halten oben',d:'Oben 2 Sekunden halten und den Po richtig fest anspannen, dann langsam runter.'},
+     s:{n:'Einbeinig',d:'Ein Bein ausgestreckt in der Luft, nur mit dem anderen drücken. Halbzeit: Seite wechseln.',sides:1,
+        poses:[{H:[40,140],N:[53,143],P:[98,143],E:[75,147],W:[97,148],K:[126,125],A:[154,110],T:[158,100],K2:[124,118],A2:[134,147],T2:[146,150]},
+               {H:[40,140],N:[53,143],P:[104,120],E:[75,147],W:[97,148],K:[132,112],A:[162,104],T:[166,94],K2:[127,115],A2:[134,147],T2:[146,150]}]}},
+ tips:['Füße hüftbreit, Fersen etwa eine Handbreit vor dem Po.','Über die Fersen drücken, nicht über die Zehen.','Oben Po anspannen, nicht ins Hohlkreuz überstrecken.','Arme liegen locker neben dem Körper.'],
+ errs:['Zu weit hoch, bis das Kreuz überstreckt.','Knie fallen nach außen oder innen.','Arbeit kommt aus dem Rücken statt aus dem Po.'],
+ faq:[['Ich spüre es nur in den Oberschenkeln hinten.','Füße etwas näher an den Po holen und oben bewusst den Po anspannen.'],
+      ['Gut bei Rückenschmerzen?','Für viele ja, weil es den Po stärkt, der den Rücken entlastet. Bei akuten Schmerzen vorher ärztlich abklären.']]},
+{id:'jacks',name:'Hampelmann',mus:'Ganzkörper, Kreislauf',per:1300,
+ poses:[{front:1,H:[100,28],N:[100,42],S:[91,46],S2:[109,46],P:[100,88],E:[86,66],W:[86,90],E2:[114,66],W2:[114,90],K:[96,118],A:[95,147],T:[88,150],K2:[104,118],A2:[105,147],T2:[112,150]},
+        {front:1,H:[100,24],N:[100,38],S:[91,42],S2:[109,42],P:[100,84],E:[78,26],W:[70,6],E2:[122,26],W2:[130,6],K:[86,114],A:[76,145],T:[69,148],K2:[114,114],A2:[124,145],T2:[131,148]}],
+ lv:{l:{n:'Step-Jack (ohne Springen)',d:'Abwechselnd ein Bein zur Seite tippen und dabei die Arme hochnehmen. Gelenkschonend – und die Nachbarn unten freuen sich auch.',
+        poses:[{front:1,H:[100,28],N:[100,42],S:[91,46],S2:[109,46],P:[100,88],E:[86,66],W:[86,90],E2:[114,66],W2:[114,90],K:[96,118],A:[95,147],T:[88,150],K2:[104,118],A2:[105,147],T2:[112,150]},
+               {front:1,H:[100,28],N:[100,42],S:[91,46],S2:[109,46],P:[100,88],E:[78,30],W:[70,10],E2:[122,30],W2:[130,10],K:[88,118],A:[74,147],T:[67,150],K2:[104,118],A2:[105,147],T2:[112,150]}]},
+     m:{n:'Klassischer Hampelmann',d:'Springen, Beine auseinander und Arme über den Kopf, dann zurück. Locker und gleichmäßig.'},
+     s:{n:'Schneller Hampelmann',d:'Höheres Tempo. Oder: beim Landen in eine kleine Kniebeuge gehen (Squat-Jack).'}},
+ tips:['Auf den Fußballen landen, Knie leicht gebeugt.','Leise landen – laut heißt hart für die Gelenke.','Gleichmäßig atmen.'],
+ errs:['Mit durchgestreckten Knien landen.','Auf den Fersen landen.'],
+ faq:[['Hier hebt die Ferse doch ab?','Ja, beim Springen ist das richtig: Du landest weich auf dem Vorfuß, die Ferse senkt sich danach ab.'],
+      ['Ich wohne im 3. Stock …','Dann nimm die Step-Jack-Variante. Gleicher Effekt für den Kreislauf, null Gepolter.']]},
+{id:'wall',name:'Wandsitzen',mus:'Oberschenkel, Durchhaltevermögen',per:3000,
+ poses:[{H:[71,57],N:[70,70],P:[72,116],E:[86,98],W:[100,112],K:[104,116],A:[104,147],T:[116,150]},
+        {H:[71,58],N:[70,71],P:[72,117],E:[86,99],W:[100,113],K:[104,117],A:[104,147],T:[116,150]}],
+ prop:WALL,
+ lv:{l:{n:'Halb tief',d:'Rücken an die Wand, nur so weit runterrutschen, bis die Knie etwa 120° gebeugt sind. Halten.',
+        poses:[{H:[71,43],N:[70,56],P:[72,102],E:[86,84],W:[98,98],K:[101,120],A:[104,147],T:[116,150]},
+               {H:[71,44],N:[70,57],P:[72,103],E:[86,85],W:[98,99],K:[101,121],A:[104,147],T:[116,150]}]},
+     m:{n:'Stuhl ohne Stuhl',d:'Oberschenkel waagerecht, Knie im rechten Winkel. Halten, atmen, fluchen erlaubt.'},
+     s:{n:'Mit Armen nach vorn',d:'Wie normal, Arme nach vorn ausgestreckt. Oder abwechselnd ein Bein kurz anheben.'}},
+ tips:['Rücken flach an der Wand.','Knie genau über den Fersen, nicht darüber hinaus.','Gewicht auf den Fersen.','Ruhig atmen.'],
+ errs:['Füße zu nah an der Wand, Knie schieben nach vorn.','Hände drücken auf die Oberschenkel.'],
+ faq:[['Es brennt in den Oberschenkeln.','Genau das soll es. Stechender Schmerz im Knie dagegen nicht – dann höher gehen.']]},
+{id:'birddog',name:'Vierfüßler-Diagonal',mus:'Rücken, Rumpf, Gleichgewicht',per:3000,
+ poses:[{H:[152,100],N:[140,106],P:[92,114],E:[140,128],W:[140,150],K:[92,146],A:[60,148],T:[54,150]},
+        {H:[152,100],N:[140,106],P:[92,114],E:[162,103],W:[184,101],K:[92,146],A:[60,148],T:[54,150],E2:[135,127],W2:[135,149],K2:[62,112],A2:[32,110],T2:[24,113]}],
+ lv:{l:{n:'Nur das Bein',d:'Im Vierfüßlerstand abwechselnd ein Bein nach hinten ausstrecken. Die Hände bleiben am Boden.',
+        poses:[{H:[152,100],N:[140,106],P:[92,114],E:[140,128],W:[140,150],K:[92,146],A:[60,148],T:[54,150]},
+               {H:[152,100],N:[140,106],P:[92,114],E:[140,128],W:[140,150],K:[92,146],A:[60,148],T:[54,150],K2:[62,112],A2:[32,110],T2:[24,113]}]},
+     m:{n:'Arm und Bein diagonal',d:'Rechten Arm und linkes Bein gleichzeitig ausstrecken, kurz halten, zurück, Seite wechseln.'},
+     s:{n:'Mit Zusammenziehen',d:'Nach dem Ausstrecken Ellbogen und Knie unter dem Bauch zusammenführen, dann wieder lang machen. Langsam.'}},
+ tips:['Hände unter den Schultern, Knie unter der Hüfte.','Rücken wie ein Tisch – stell dir ein Glas Wasser darauf vor.','Nur so hoch strecken, wie der Rücken gerade bleibt.','Blick zum Boden.'],
+ errs:['Bein zu hoch, Hohlkreuz.','Hüfte kippt zur Seite.','Hektisch schwingen statt kontrolliert strecken.'],
+ faq:[['Wofür ist das gut?','Die Übung stärkt die tiefen Rumpf- und Rückenmuskeln – ideal für alle, die viel sitzen.']]},
+{id:'calf',name:'Wadenheben',mus:'Waden, Fußgelenke',per:2200,
+ poses:[{H:[100,28],N:[100,41],P:[100,84],E:[98,62],W:[99,84],K:[100,116],A:[100,146],T:[112,150]},
+        {H:[100,20],N:[100,33],P:[100,76],E:[98,54],W:[99,76],K:[101,108],A:[103,139],T:[112,150]}],
+ lv:{l:{n:'Mit Festhalten',d:'Hände an Wand oder Stuhllehne, auf beiden Beinen hoch auf die Zehenspitzen und langsam wieder runter.',prop:WALLR,
+        poses:[{H:[100,28],N:[100,41],P:[100,84],E:[116,56],W:[132,58],K:[100,116],A:[100,146],T:[112,150]},
+               {H:[100,20],N:[100,33],P:[100,76],E:[116,50],W:[132,52],K:[101,108],A:[103,139],T:[112,150]}]},
+     m:{n:'Frei stehend',d:'Ohne Halt, langsam hoch, oben eine Sekunde halten, langsam runter.'},
+     s:{n:'Einbeinig auf der Stufe',d:'Auf einer Treppenstufe, Ferse hängt über die Kante, ein Bein. Halbzeit: Seite wechseln.',sides:1}},
+ tips:['Hier darf und soll die Ferse abheben – das ist die Übung.','Hoch bis ganz auf die Fußballen.','Langsam ablassen, nicht fallen lassen.'],
+ errs:['Hochwippen mit Schwung.','Auf die Außenkante der Füße kippen.'],
+ faq:[['Warum Waden?','Starke Waden helfen beim Treppensteigen, beim Gleichgewicht und schützen die Sprunggelenke.']]}
+];
+const byId=Object.fromEntries(EX.map(e=>[e.id,e]));
+
+const PRESETS=[
+ {n:'Sanfter Einstieg',work:20,rest:40,sets:2,order:'block',plan:[['squat','l'],['pushup','l'],['bridge','l'],['plank','l'],['calf','l']]},
+ {n:'Klassiker 30/30',work:30,rest:30,sets:2,order:'block',plan:[['squat','m'],['pushup','l'],['lunge','l'],['plank','m'],['bridge','m']]},
+ {n:'Ganzkörper-Zirkel',work:40,rest:20,sets:3,order:'circuit',plan:[['jacks','m'],['squat','m'],['pushup','m'],['lunge','m'],['birddog','m'],['wall','m']]},
+ {n:'Rücken & Büro',work:30,rest:30,sets:2,order:'block',plan:[['birddog','l'],['bridge','m'],['plank','l'],['wall','l']]}
+];
+
+/* ---------- Zustand ---------- */
+const KEY='stehauf.v1';
+let S={work:30,rest:30,sets:2,prep:10,order:'block',warn:5,ticks:true,voice:false,vib:true,vol:.8,plan:PRESETS[1].plan.map(([id,lv])=>({id,lv}))};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.plan))S={...S,...s,plan:s.plan.filter(p=>byId[p.id])}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let LOG=[];try{LOG=JSON.parse(localStorage.getItem(KEY+'.log')||'[]')}catch(e){}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- Figur ---------- */
+const lvOf=(id,lv)=>byId[id].lv[lv]||byId[id].lv.m;
+const posesOf=(id,lv)=>lvOf(id,lv).poses||byId[id].poses;
+const propOf=(id,lv)=>lvOf(id,lv).prop||byId[id].prop||'';
+function full(p){const q={...p};for(const k of['E','W','K','A','T'])if(!q[k+'2'])q[k+'2']=[p[k][0]-5,p[k][1]-1];q.S=q.S||p.N;q.S2=q.S2||p.N;return q}
+function lerp(a,b,t){a=full(a);b=full(b);const o={front:a.front};for(const k in a)if(Array.isArray(a[k]))o[k]=[a[k][0]+(b[k][0]-a[k][0])*t,a[k][1]+(b[k][1]-a[k][1])*t];return o}
+function body(p){
+ const L=(a,b,w)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke-width="${w}"/>`;
+ const far=p.front?'':' opacity=".4"';
+ return `<ellipse cx="${p.P[0].toFixed(1)}" cy="153" rx="46" ry="3.5" fill="currentColor" opacity=".12"/>
+ <g stroke="currentColor" stroke-linecap="round" fill="currentColor">
+ <g${far}>${L(p.S2,p.E2,10)}${L(p.E2,p.W2,8.5)}<circle cx="${p.W2[0].toFixed(1)}" cy="${p.W2[1].toFixed(1)}" r="4.5" stroke="none"/>${L(p.P,p.K2,13)}${L(p.K2,p.A2,10.5)}${L(p.A2,p.T2,7)}</g>
+ ${L(p.H,p.N,7)}${L(p.N,p.P,17)}<circle cx="${p.H[0].toFixed(1)}" cy="${p.H[1].toFixed(1)}" r="10" stroke="none"/>
+ ${L(p.P,p.K,13)}${L(p.K,p.A,10.5)}${L(p.A,p.T,7)}${L(p.S,p.E,10)}${L(p.E,p.W,8.5)}<circle cx="${p.W[0].toFixed(1)}" cy="${p.W[1].toFixed(1)}" r="4.5" stroke="none"/></g>`;
+}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const live=new Map();
+function mount(el,id,lv,anim=true){
+ el.innerHTML=`<svg class="fig" viewBox="0 0 200 160" preserveAspectRatio="xMidYMax meet" aria-label="${esc(byId[id].name)}"><g class="pr">${propOf(id,lv)}</g><line x1="4" y1="152" x2="196" y2="152" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/><g class="bd"></g></svg>`;
+ const st={id,lv,g:el.querySelector('.bd'),off:Math.random()*1000};
+ const [a,b]=posesOf(id,lv);st.g.innerHTML=body(lerp(a,b,anim?0:.85));
+ if(anim)live.set(el,st);else live.delete(el);
+}
+function frame(now){
+ for(const [el,s] of live){
+  if(!el.isConnected){live.delete(el);continue}
+  if(!el.offsetParent&&el.id!=='hero')continue;
+  const per=byId[s.id].per,x=((now+s.off)%per)/per,tri=x<.5?x*2:2-2*x;
+  let k=Math.min(1,Math.max(0,(tri-.12)/.76));k=RM.matches?.85:k*k*(3-2*k);
+  const [a,b]=posesOf(s.id,s.lv);s.g.innerHTML=body(lerp(a,b,k));
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- Ton ---------- */
+let ac,master;
+function audio(){
+ try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();master=ac.createGain();master.connect(ac.destination)}
+ if(ac.state==='suspended')ac.resume();master.gain.value=S.vol;return ac}catch(e){return null}
+}
+function tone(f,t0,d,type,g){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.012);v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v);v.connect(master);o.start(t0);o.stop(t0+d+.05)}
+const SND={
+ tick:t=>tone(1250,t,.07,'sine',.4),
+ warn:t=>{tone(880,t,.15,'square',.22);tone(880,t+.22,.15,'square',.22)},
+ go:t=>{tone(660,t,.12,'triangle',.55);tone(880,t+.13,.12,'triangle',.55);tone(1320,t+.26,.6,'triangle',.65)},
+ rest:t=>{tone(988,t,.28,'sine',.6);tone(740,t+.24,.28,'sine',.6);tone(494,t+.48,.7,'sine',.6)},
+ side:t=>{for(let i=0;i<3;i++)tone(740,t+i*.16,.1,'square',.22)},
+ done:t=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,t+i*.15,i==5?.9:.17,'triangle',.55))
+};
+function play(n){const c=audio();if(c)try{SND[n](c.currentTime+.03)}catch(e){}}
+function vib(p){if(S.vib)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
+function say(t){if(!S.voice)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- Plan-Ansicht ---------- */
+function steps(){
+ const it=S.plan,seq=[];if(!it.length)return[];
+ if(S.order==='circuit'){for(let r=1;r<=S.sets;r++)it.forEach((p,i)=>seq.push({...p,set:r,ix:i}))}
+ else it.forEach((p,i)=>{for(let r=1;r<=S.sets;r++)seq.push({...p,set:r,ix:i})});
+ const st=[{t:'prep',d:S.prep}];
+ seq.forEach((w,k)=>{st.push({t:'work',d:S.work,...w});if(k<seq.length-1)st.push({t:'rest',d:S.rest})});
+ return st;
+}
+const LIM={work:[10,120,5],rest:[5,120,5],sets:[1,6,1]};
+function renderSettings(){
+ document.querySelectorAll('.step').forEach(el=>{const k=el.dataset.k;
+  el.innerHTML=`<button data-d="-1" aria-label="weniger">−</button><output>${S[k]}${k==='sets'?' ×':' s'}</output><button data-d="1" aria-label="mehr">+</button>`});
+ for(const [id,k] of[['order','order'],['warn','warn']])$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(S[k])===b.dataset.v));
+ $('ordtxt').textContent=S.order==='circuit'?'Alle Übungen nacheinander, dann nächste Runde':'Erst alle Durchgänge einer Übung, dann die nächste';
+ $('tTicks').checked=S.ticks;$('tVoice').checked=S.voice;$('tVib').checked=S.vib;$('vol').value=S.vol;
+}
+function renderPlan(){
+ const P=S.plan;
+ $('presets').innerHTML=PRESETS.map((p,i)=>`<button class="chip" data-p="${i}">${esc(p.n)} <span style="opacity:.6;font-weight:500">${p.work}/${p.rest}</span></button>`).join('');
+ $('plan').innerHTML=P.length?P.map((p,i)=>`<li class="item"><div class="mini" data-f="${i}"></div><div><button class="nm" data-open="${p.id}" data-lv="${p.lv}">${esc(byId[p.id].name)}</button>
+  <div style="font-size:14px;color:var(--mute)">${esc(lvOf(p.id,p.lv).n)}</div>
+  <span class="seg">${Object.entries(LV).map(([k,v])=>`<button data-i="${i}" data-l="${k}" class="${p.lv===k?'on':''}">${v}</button>`).join('')}</span></div>
+  <div class="ctl"><button class="ic" data-mv="${i}" data-d="-1" ${i?'':'disabled'} aria-label="nach oben">↑</button><button class="ic" data-mv="${i}" data-d="1" ${i<P.length-1?'':'disabled'} aria-label="nach unten">↓</button><button class="ic" data-rm="${i}" aria-label="entfernen">✕</button></div></li>`).join('')
+  :'<li class="empty">Noch leer. Füg unten eine Übung hinzu oder nimm eine Vorlage.</li>';
+ P.forEach((p,i)=>mount(document.querySelector(`[data-f="${i}"]`),p.id,p.lv,false));
+ const left=EX.filter(e=>!P.some(p=>p.id===e.id));
+ $('adder').innerHTML=left.length?left.map(e=>`<button class="chip" data-add="${e.id}">+ ${esc(e.name)}</button>`).join(''):'<span class="sub">Alle Übungen sind drin. Ambitioniert.</span>';
+ const st=steps(),tot=st.reduce((a,s)=>a+s.d,0),n=st.filter(s=>s.t==='work').length;
+ $('total').textContent=mmss(tot);
+ $('sumtxt').textContent=n?`${n} Intervalle à ${S.work} s, ${S.rest} s Pause, inkl. ${S.prep} s Vorlauf`:'Noch keine Übung im Plan';
+ $('firsttxt').textContent=P.length?`Als Erstes: ${byId[P[0].id].name} (${LV[P[0].lv]})`:'';
+ if(P.length)mount($('hero'),P[0].id,P[0].lv);else{$('hero').innerHTML='';live.delete($('hero'))}
+ $('go').disabled=!n;save();
+}
+$('vPlan').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.p){const p=PRESETS[d.p];Object.assign(S,{work:p.work,rest:p.rest,sets:p.sets,order:p.order,plan:p.plan.map(([id,lv])=>({id,lv}))});renderSettings();renderPlan()}
+ else if(d.l){S.plan[d.i].lv=d.l;renderPlan()}
+ else if(d.mv){const i=+d.mv,j=i+ +d.d;[S.plan[i],S.plan[j]]=[S.plan[j],S.plan[i]];renderPlan()}
+ else if(d.rm){S.plan.splice(+d.rm,1);renderPlan()}
+ else if(d.add){S.plan.push({id:d.add,lv:'l'});renderPlan()}
+ else if(d.open)openEx(d.open,d.lv);
+ else if(d.s)play(d.s);
+ else if(b.closest('.step')){const k=b.closest('.step').dataset.k,[lo,hi,st]=LIM[k];S[k]=Math.min(hi,Math.max(lo,S[k]+st*d.d));renderSettings();renderPlan()}
+ else if(b.parentElement.id==='order'){S.order=d.v;renderSettings();renderPlan()}
+ else if(b.parentElement.id==='warn'){S.warn=+d.v;renderSettings();save()}
+});
+$('tTicks').onchange=e=>{S.ticks=e.target.checked;save()};
+$('tVoice').onchange=e=>{S.voice=e.target.checked;save();if(S.voice)say('Sprachansage an')};
+$('tVib').onchange=e=>{S.vib=e.target.checked;save();vib(80)};
+$('vol').oninput=e=>{S.vol=+e.target.value;if(master)master.gain.value=S.vol;save()};
+
+function renderStats(){
+ const days=[...new Set(LOG)].sort().reverse();let streak=0;const d=new Date();
+ const key=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+ if(days[0]!==today()){d.setDate(d.getDate()-1)}
+ while(days.includes(key(d))){streak++;d.setDate(d.getDate()-1)}
+ $('stats').textContent=LOG.length?`${LOG.length} Training${LOG.length>1?'s':''} geschafft · ${streak?streak+' Tag'+(streak>1?'e':'')+' in Folge':'heute noch nicht'}`:'Noch kein Training. Heute wäre ein guter Tag.';
+}
+
+/* ---------- Bibliothek ---------- */
+$('lib').innerHTML=EX.map(e=>`<button class="ex" data-open="${e.id}"><div class="stage" data-lf="${e.id}"></div><div class="t"><h3>${esc(e.name)}</h3><p>${esc(e.mus)}</p></div></button>`).join('');
+EX.forEach(e=>mount(document.querySelector(`[data-lf="${e.id}"]`),e.id,'m'));
+$('lib').onclick=e=>{const b=e.target.closest('[data-open]');if(b)openEx(b.dataset.open,'m')};
+let cur=null;
+function openEx(id,lv){
+ const e=byId[id];cur={id,lv};
+ $('dName').textContent=e.name;$('dMus').textContent='Trainiert: '+e.mus;
+ $('dTxt').innerHTML=`<h4>Darauf achten</h4><ul class="good">${e.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <h4>Typische Fehler</h4><ul class="bad">${e.errs.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <h4>Häufige Fragen</h4>${e.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`;
+ renderLv();$('ov').classList.add('open');$('dX').focus();
+}
+function renderLv(){
+ const {id,lv}=cur,l=lvOf(id,lv),inPlan=S.plan.find(p=>p.id===id);
+ mount($('dFig'),id,lv);
+ $('dLv').innerHTML=Object.entries(LV).map(([k,v])=>`<button class="chip ${k===lv?'on':''}" data-k="${k}">${v}</button>`).join('');
+ $('dLvBox').innerHTML=`<h3>${esc(l.n)}</h3><p>${esc(l.d)}</p>`;
+ $('dAdd').textContent=inPlan?(inPlan.lv===lv?'✓ Im Plan':'Im Plan auf „'+LV[lv]+'“ stellen'):'+ Zum Plan hinzufügen ('+LV[lv]+')';
+}
+$('dLv').onclick=e=>{const b=e.target.closest('button');if(b){cur.lv=b.dataset.k;renderLv()}};
+$('dAdd').onclick=()=>{const p=S.plan.find(p=>p.id===cur.id);if(p)p.lv=cur.lv;else S.plan.push({...cur});renderPlan();renderLv()};
+const closeOv=()=>{$('ov').classList.remove('open');live.delete($('dFig'))};
+$('dX').onclick=closeOv;$('ov').onclick=e=>{if(e.target.id==='ov')closeOv()};
+
+function view(v){$('vPlan').hidden=v!=='plan';$('vLib').hidden=v!=='lib';$('nPlan').setAttribute('aria-current',v==='plan');$('nLib').setAttribute('aria-current',v==='lib')}
+$('nPlan').onclick=()=>view('plan');$('nLib').onclick=()=>view('lib');
+
+/* ---------- Training ---------- */
+let R=null,lock=null;
+const PH={prep:'Gleich geht’s los',work:'Los!',rest:'Pause'};
+async function wake(){try{if(navigator.wakeLock&&R&&!lock)lock=await navigator.wakeLock.request('screen');lock&&lock.addEventListener('release',()=>lock=null)}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
+function nextWork(i){for(let j=i+1;j<R.st.length;j++)if(R.st[j].t==='work')return R.st[j];return null}
+function startRun(){
+ const st=steps();if(!st.length)return;audio();
+ R={st,i:0,paused:false,tot:st.reduce((a,s)=>a+s.d,0),t0:Date.now()};
+ $('run').classList.add('open');document.body.style.overflow='hidden';
+ wake();startStep(0);R.iv=setInterval(tick,100);
+}
+function startStep(i,silent){
+ R.i=i;const s=R.st[i];R.dur=s.d*1000;R.end=performance.now()+R.dur;R.fired=new Set();R.paused=false;
+ if(!silent){
+  if(s.t==='work'){play('go');vib(400);say(byId[s.id].name)}
+  else if(s.t==='rest'){play('rest');vib([200,100,200]);const n=nextWork(i);say('Pause. Als Nächstes: '+(n?byId[n.id].name:''))}
+  else{const n=nextWork(i);say('Gleich geht es los mit '+byId[n.id].name)}
+ }
+ renderStep();tick();
+}
+function renderStep(){
+ const s=R.st[R.i],w=s.t==='work'?s:nextWork(R.i),e=byId[w.id],l=lvOf(w.id,w.lv);
+ const works=R.st.filter(x=>x.t==='work'),wi=works.indexOf(w)+1;
+ $('run').className='open '+s.t;
+ $('rIn').innerHTML=`<div class="rbar">${R.st.map((x,k)=>`<i style="flex:${x.d}"><b style="width:${k<R.i?100:0}%"></b></i>`).join('')}</div>
+ <div class="rtop"><span>Intervall ${wi}/${works.length} · Durchgang ${w.set}/${S.sets}</span><span id="rEl"></span><button class="rb" id="rX" style="height:44px;min-width:44px;padding:0" aria-label="Training beenden">✕</button></div>
+ <div class="rmid"><div>
+  <div class="phase">${PH[s.t]}${s.t==='work'?'':' <span style="opacity:.75;font-size:.6em">– als Nächstes</span>'}</div>
+  <div class="rname">${esc(e.name)} · ${esc(l.n)}</div>
+  <div class="timer" id="rT">0</div><div class="pbar"><b id="rP"></b></div>
+  <div id="rSide"></div>
+  <p class="cue">${esc(s.t==='work'?l.d:e.tips[0]+' '+(e.tips[1]||''))}</p>
+ </div><div class="rfig" id="rF"></div></div>
+ <div class="rbot"><button class="rb" id="rB" aria-label="Zurück">⏮</button><button class="rb main" id="rPa">${R.paused?'▶ Weiter':'❚❚ Pause'}</button><button class="rb" id="rN" aria-label="Überspringen">⏭</button></div>`;
+ mount($('rF'),w.id,w.lv);
+ $('rX').onclick=()=>$('cf').classList.add('open');
+ $('rPa').onclick=pause;$('rN').onclick=skip;$('rB').onclick=back;
+}
+function tick(){
+ if(!R||R.over)return;const s=R.st[R.i];
+ const rem=R.paused?R.rem:R.end-performance.now(),sec=Math.max(0,Math.ceil(rem/1000));
+ if(!R.paused){
+  if(rem<=0){if(R.i+1<R.st.length)startStep(R.i+1);else finish();return}
+  if(s.d>S.warn+1&&sec<=S.warn&&!R.fired.has('w')){R.fired.add('w');if(!(S.ticks&&S.warn<=3)){play('warn');vib([80,60,80])}}
+  if(S.ticks&&sec<=3&&!R.fired.has('t'+sec)){R.fired.add('t'+sec);play('tick')}
+  if(s.t==='work'&&lvOf(s.id,s.lv).sides&&rem<=R.dur/2&&!R.fired.has('side')){R.fired.add('side');play('side');vib([100,80,100,80,100]);say('Seite wechseln')}
+ }
+ const T=$('rT');if(!T)return;
+ T.textContent=sec>=100?mmss(sec):sec;
+ $('rP').style.width=(100*(1-rem/R.dur)).toFixed(1)+'%';
+ const bar=document.querySelectorAll('.rbar b')[R.i];if(bar)bar.style.width=(100*(1-rem/R.dur)).toFixed(1)+'%';
+ $('rSide').innerHTML=R.fired.has('side')&&s.t==='work'?'<span class="side">Seite wechseln!</span>':'';
+ const done=R.st.slice(0,R.i).reduce((a,x)=>a+x.d,0)+(R.dur-rem)/1000;$('rEl').textContent='noch '+mmss(Math.max(0,Math.round(R.tot-done)));
+}
+function pause(){if(!R)return;if(R.paused){R.end=performance.now()+R.rem;R.paused=false}else{R.rem=R.end-performance.now();R.paused=true}audio();$('rPa').textContent=R.paused?'▶ Weiter':'❚❚ Pause';tick()}
+function skip(){if(R.i+1<R.st.length)startStep(R.i+1);else finish()}
+function back(){const el=R.dur-(R.paused?R.rem:R.end-performance.now());startStep(el>2000||R.i===0?R.i:R.i-1,true)}
+function finish(){
+ R.over=true;clearInterval(R.iv);play('done');vib([300,100,300,100,600]);say('Geschafft! Stark.');
+ LOG.push(today());try{localStorage.setItem(KEY+'.log',JSON.stringify(LOG))}catch(e){}renderStats();
+ const mins=Math.round((Date.now()-R.t0)/60000);
+ $('run').className='open done';
+ $('rIn').innerHTML=`<div class="donebox"><div><div class="phase">Geschafft.</div><div class="timer">${mmss(R.tot)}</div>
+ <p class="cue" style="margin:0 auto 20px">${R.st.filter(s=>s.t==='work').length} Intervalle in rund ${Math.max(1,mins)} Minute${mins>1?'n':''}. Trink was. Du bist heute weiter als gestern.</p>
+ <div class="rbot"><button class="rb" id="dAgain">Nochmal</button><button class="rb main" id="dEnd">Fertig</button></div></div></div>`;
+ $('dAgain').onclick=()=>{stop();startRun()};$('dEnd').onclick=stop;
+}
+function stop(){if(R)clearInterval(R.iv);R=null;$('run').className='';$('cf').classList.remove('open');document.body.style.overflow='';live.delete($('rF'));try{lock&&lock.release()}catch(e){}lock=null;try{speechSynthesis.cancel()}catch(e){}}
+$('cfNo').onclick=()=>$('cf').classList.remove('open');$('cfYes').onclick=stop;
+$('go').onclick=startRun;
+document.addEventListener('keydown',e=>{
+ if(R&&!R.over){if(e.key===' '){e.preventDefault();pause()}else if(e.key==='ArrowRight')skip();else if(e.key==='ArrowLeft')back();else if(e.key==='Escape')$('cf').classList.toggle('open')}
+ else if(e.key==='Escape'&&$('ov').classList.contains('open'))closeOv();
+});
+
+renderSettings();renderPlan();renderStats();
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
