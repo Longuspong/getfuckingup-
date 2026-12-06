@@ -152,7 +152,7 @@ svg.fig{display:block;width:100%;height:100%}
 :root[data-theme=dark] .coach .fx{color:#9fb2ff;border-color:#9fb2ff}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .coach .fx{color:#9fb2ff;border-color:#9fb2ff}}
 .coachmsg{display:inline-block;background:#fff;color:#1a1f36;border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:600;max-width:56ch}
-.precheck{position:fixed;inset:0;z-index:25;display:none;background:rgba(8,11,30,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);place-items:center;padding:20px}
+.precheck{position:fixed;inset:0;z-index:35;display:none;background:rgba(8,11,30,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);place-items:center;padding:20px}
 .precheck.open{display:grid}
 .precheck>div{max-width:520px;width:100%;max-height:90vh;overflow:auto;animation:pop .22s ease-out}
 .precheck .coach{margin:0}
@@ -208,6 +208,59 @@ details p{margin:6px 0 0}
 .confirm .chips{justify-content:center;margin-top:14px}
 .donebox{flex:1;display:grid;place-items:center;text-align:center}
 .donebox .timer{font-size:clamp(90px,22vmin,200px)}
+/* Start-Leiste unten */
+.gobar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--rule);padding:10px max(4vw,14px) max(10px,env(safe-area-inset-bottom))}
+.gobar>div{max-width:1240px;margin:0 auto;display:flex;gap:14px;align-items:center}
+.gobar .gt{flex:none;line-height:1.1}.gobar .gt b{display:block;font:800 34px "Barlow Condensed",sans-serif}.gobar .gt span{font-size:13px;color:var(--mute)}
+.gobar .start{flex:1;max-width:520px;margin-left:auto;font-size:28px;min-height:60px;padding:10px}
+.gobar[hidden]{display:none}
+main.band{padding-bottom:120px}
+/* Aufklapper */
+details.fold{margin-top:20px;border:1.5px solid var(--rule);border-radius:16px;background:var(--panel)}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;min-height:60px;font:700 22px "Barlow Condensed",sans-serif;user-select:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"";width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin:-6px 4px 0 0;flex:none}
+details.fold[open]>summary::after{transform:rotate(225deg);margin-top:6px}
+details.fold>summary small{font:500 14px Barlow,sans-serif;color:var(--mute);margin-left:auto}
+details.fold>.in{padding:0 14px 14px}
+.card details.fold{background:transparent}
+.settings{margin-top:18px}
+.settings details.fold{margin-top:12px;border-width:0;border-top:1px solid var(--rule);border-radius:0}
+.settings details.fold>summary{padding:12px 0;font-size:20px}
+.settings details.fold>.in{padding:0}
+/* Eigene Workouts, Fortsetzen, Verlauf */
+.mine{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 16px}
+.mine .chip{border-style:dashed}
+@media(max-width:600px){#presets,.mine{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}#presets .chip,.mine .chip,.mine>span{flex:none;white-space:nowrap}}
+.mine .chip.focus{border:2px solid var(--red);border-style:solid}
+.flag{display:inline-block;background:var(--red);color:#fff;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;letter-spacing:.02em;vertical-align:2px}
+.resume{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--red);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:20px}
+.resume[hidden]{display:none}
+.resume p{margin:0;flex:1 1 220px}.resume p b{font:800 24px "Barlow Condensed",sans-serif;display:block}
+.resume button{border:0;border-radius:999px;min-height:52px;padding:8px 20px;font-weight:700;font-size:16px}
+.resume .go3{background:#fff;color:var(--red);font:800 22px "Barlow Condensed",sans-serif}
+.resume .no{background:rgba(255,255,255,.18);color:#fff}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.hcard{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.hcard.focus{border:2px solid var(--red)}
+.hcard h3{font-size:24px}
+.hcard .meta{font-size:14px;color:var(--mute)}
+.hcard .exl{font-size:15px;margin:0}
+.hcard .chips{margin-top:auto;padding-top:6px}
+.hcard .chip{min-height:44px;padding:6px 14px;font-size:15px}
+.hcard .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hcard .chip.del{color:var(--red)}
+.hstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 8px}
+.hstat div{background:var(--mat);color:#fff;border-radius:14px;padding:12px 14px}.hstat b{display:block;font:800 40px "Barlow Condensed",sans-serif;line-height:1}
+.hstat span{font-size:14px;opacity:.9}
+.vh{font-size:30px;margin:28px 0 6px}.vh:first-child{margin-top:0}
+.ab{color:var(--red);font-weight:700}
+.savebox{padding:8px 10px}.savebox h3{font-size:30px}.savebox p{margin:4px 0 0;color:var(--mute)}
+.savebox label{display:block;font-weight:600;margin:12px 0 4px}
+.savebox input[type=text]{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);min-height:52px}
+.savebox .ck{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-weight:600}
+.savebox .ck input{width:26px;height:26px;flex:none;accent-color:var(--red);margin:2px 0 0}
+.savebox .ck small{display:block;font-weight:400;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -221,22 +274,26 @@ details p{margin:6px 0 0}
     <div class="stats" id="stats"></div>
    </div>
   </div>
-  <nav><button id="nPlan" aria-current="true">Training</button><button id="nLib" aria-current="false">Übungen erklärt</button></nav>
+  <nav><button id="nPlan" aria-current="true">Training</button><button id="nLib" aria-current="false">Übungen erklärt</button><button id="nHist" aria-current="false">Verlauf</button></nav>
  </div>
 </header>
 
 <main class="band"><div class="wrap">
+ <div class="resume" id="resume" hidden></div>
  <section id="vPlan">
   <div class="grid">
    <div class="card">
     <h2>Dein Plan</h2>
     <p class="sub">Vorlage wählen oder selbst zusammenstellen. Den Namen antippen, um die Übung erklärt zu bekommen.</p>
     <div class="chips" id="presets" style="margin-bottom:16px"></div>
+    <div class="mine" id="mine"></div>
     <ol class="plan" id="plan"></ol>
+    <div class="chips" style="margin-top:10px"><button class="chip" id="saveP">Plan speichern</button></div>
     <div class="cov" id="cov"></div>
-    <h3 style="font-size:22px;margin:22px 0 8px" id="addh">Übung hinzufügen</h3>
-    <div class="cattabs" id="cattabs" role="tablist"></div>
-    <div class="adder" id="adder"></div>
+    <details class="fold" id="addbox"><summary id="addh">+ Übung hinzufügen <small>20 zur Auswahl</small></summary><div class="in">
+     <div class="cattabs" id="cattabs" role="tablist"></div>
+     <div class="adder" id="adder"></div>
+    </div></details>
    </div>
    <div>
     <div class="sum">
@@ -244,22 +301,33 @@ details p{margin:6px 0 0}
      <div class="stage" id="hero"></div>
     </div>
     <div id="coach"></div>
-    <button class="start" id="go">Los geht's</button>
-    <div class="card" style="margin-top:18px">
+    <div class="card settings">
      <div class="row"><span class="lb">Belastung<small>Wie lange pro Übung</small></span><span class="step" data-k="work"></span></div>
      <div class="row"><span class="lb">Pause<small>Zwischen den Intervallen</small></span><span class="step" data-k="rest"></span></div>
      <div class="row"><span class="lb">Durchgänge<small>Wie oft jede Übung</small></span><span class="step" data-k="sets"></span></div>
+     <details class="fold" id="more"><summary>Töne, Lautstärke &amp; mehr <small id="moretxt"></small></summary><div class="in">
      <div class="row"><span class="lb">Reihenfolge<small id="ordtxt"></small></span><span class="seg" id="order"><button data-v="block">Übung für Übung</button><button data-v="circuit">Zirkel</button></span></div>
      <div class="row"><span class="lb">Vorwarnung<small>Ton, kurz bevor die Zeit um ist</small></span><span class="seg" id="warn"><button data-v="3">3 s</button><button data-v="5">5 s</button><button data-v="10">10 s</button></span></div>
      <div class="row"><label for="tTicks">Countdown 3-2-1<small>Kurzer Tick in den letzten drei Sekunden</small></label><input type="checkbox" class="sw" id="tTicks"></div>
      <div class="row"><label for="tVoice">Sprachansage<small>Sagt die Übung an (wenn dein Gerät es kann)</small></label><input type="checkbox" class="sw" id="tVoice"></div>
      <div class="row"><label for="tVib">Vibration<small>Nur auf Handys, die das unterstützen</small></label><input type="checkbox" class="sw" id="tVib"></div>
-     <div class="row"><label for="vol">Lautstärke</label><input type="range" id="vol" min="0" max="1" step="0.05"></div>
-     <div class="row"><span class="lb">Töne testen</span><span class="testrow"><button class="chip" data-s="warn">Gleich vorbei</button><button class="chip" data-s="rest">Pause</button><button class="chip" data-s="go">Los!</button><button class="chip" data-s="side">Seite wechseln</button></span></div>
-     <p class="hint">iPhone: Ist der Lautlos-Schalter an, bleibt es stumm. Lass den Bildschirm an – die App versucht, ihn wach zu halten.</p>
+     <div class="row"><label for="vol">Signal-Lautstärke<small id="volv"></small></label><input type="range" id="vol" min="0" max="1" step="0.05"></div>
+     <div class="row"><label for="vvol">Stimme-Lautstärke<small id="vvolv"></small></label><input type="range" id="vvol" min="0" max="1" step="0.05"></div>
+     <div class="row"><span class="lb">Töne testen</span><span class="testrow"><button class="chip" data-s="warn">Gleich vorbei</button><button class="chip" data-s="rest">Pause</button><button class="chip" data-s="go">Los!</button><button class="chip" data-s="side">Seite wechseln</button><button class="chip" data-s="voice">Stimme</button></span></div>
+     <p class="hint">Laute Umgebung? Signal ganz nach rechts, Stimme etwas runter. iPhone: Ist der Lautlos-Schalter an, bleibt es stumm. Lass den Bildschirm an – die App versucht, ihn wach zu halten.</p>
+     </div></details>
     </div>
    </div>
   </div>
+ </section>
+
+ <section id="vHist" hidden>
+  <h2 class="vh">Meine Workouts</h2>
+  <p class="sub">Gespeicherte Pläne. Markier, woran du noch arbeitest – die stehen oben.</p>
+  <div class="hgrid" id="saved"></div>
+  <h2 class="vh">Verlauf</h2>
+  <div class="hstat" id="hstat"></div>
+  <div class="hgrid" id="hist"></div>
  </section>
 
  <section id="vLib" hidden>
@@ -282,6 +350,7 @@ details p{margin:6px 0 0}
  </div>
  <div class="foot"><button class="closebig" id="dX2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Schließen und zurück</button></div>
 </div></div>
+<div class="gobar" id="gobar"><div><div class="gt"><b class="num" id="gtot">0:00</b><span id="gsub"></span></div><button class="start" id="go">Los geht's</button></div></div>
 <div class="precheck" id="pc" role="dialog" aria-modal="true" aria-label="Trainer-Check"><div><div id="pcIn"></div></div></div>
 
 <div id="run" aria-live="polite">
@@ -527,6 +596,11 @@ let S={work:30,rest:30,sets:2,prep:10,order:'block',warn:5,ticks:true,voice:fals
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.plan))S={...S,...s,plan:s.plan.filter(p=>byId[p.id])}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let LOG=[];try{LOG=JSON.parse(localStorage.getItem(KEY+'.log')||'[]')}catch(e){}
+if(!S.v2){S.v2=1;S.vol=1;S.vv=.6}if(S.vv==null)S.vv=.6;if(S.src==null)S.src='Klassiker 30/30';
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(KEY+'.'+k)||'null');return v==null?d:v}catch(e){return d}};
+const st=(k,v)=>{try{v==null?localStorage.removeItem(KEY+'.'+k):localStorage.setItem(KEY+'.'+k,JSON.stringify(v))}catch(e){}};
+let HIST=ld('hist',[]),SAVED=ld('saved',[]);
+const okPlan=pl=>Array.isArray(pl)&&pl.every(p=>byId[p.id]);
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -570,22 +644,29 @@ requestAnimationFrame(frame);
 
 /* ---------- Ton ---------- */
 let ac,master;
+/* Signal läuft über Kompressor: so dürfen die Töne deutlich über 100 % laut sein, ohne zu verzerren */
+const gainOf=v=>v*v*3.2;
 function audio(){
- try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();master=ac.createGain();master.connect(ac.destination)}
- if(ac.state==='suspended')ac.resume();master.gain.value=S.vol;return ac}catch(e){return null}
+ try{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();master=ac.createGain();
+  let out=ac.destination;try{const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.knee.value=4;c.ratio.value=12;c.attack.value=.002;c.release.value=.12;c.connect(ac.destination);out=c}catch(e){}
+  master.connect(out)}
+ if(ac.state==='suspended')ac.resume();master.gain.value=gainOf(S.vol);return ac}catch(e){return null}
 }
 function tone(f,t0,d,type,g){const o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.012);v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v);v.connect(master);o.start(t0);o.stop(t0+d+.05)}
+/* Frequenzen um 2–3 kHz: da sind Handy-Lautsprecher am lautesten und das Ohr am empfindlichsten */
 const SND={
- tick:t=>tone(1250,t,.07,'sine',.4),
- warn:t=>{tone(880,t,.15,'square',.22);tone(880,t+.22,.15,'square',.22)},
- go:t=>{tone(660,t,.12,'triangle',.55);tone(880,t+.13,.12,'triangle',.55);tone(1320,t+.26,.6,'triangle',.65)},
- rest:t=>{tone(988,t,.28,'sine',.6);tone(740,t+.24,.28,'sine',.6);tone(494,t+.48,.7,'sine',.6)},
- side:t=>{for(let i=0;i<3;i++)tone(740,t+i*.16,.1,'square',.22)},
- done:t=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,t+i*.15,i==5?.9:.17,'triangle',.55))
+ tick:t=>tone(2093,t,.1,'square',.5),
+ warn:t=>{for(let i=0;i<3;i++)tone(1760,t+i*.24,.17,'square',.6)},
+ go:t=>{tone(1568,t,.14,'square',.55);tone(2093,t+.16,.14,'square',.55);tone(2637,t+.32,.6,'square',.6)},
+ rest:t=>{tone(2637,t,.22,'square',.5);tone(2093,t+.24,.22,'square',.5);tone(1568,t+.48,.6,'square',.55)},
+ side:t=>{for(let i=0;i<4;i++)tone(2349,t+i*.16,.1,'square',.55)},
+ done:t=>[1047,1319,1568,2093,1568,2093].forEach((f,i)=>tone(f,t+i*.15,i==5?.9:.17,'square',.5))
 };
 function play(n){const c=audio();if(c)try{SND[n](c.currentTime+.03)}catch(e){}}
 function vib(p){if(S.vib)try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}}
-function say(t){if(!S.voice)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let sayT=0;
+function say(t,delay){if(!S.voice)return;clearTimeout(sayT);try{speechSynthesis.cancel()}catch(e){}
+ sayT=setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.volume=S.vv;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}},delay||0)}
 
 /* ---------- Plan-Ansicht ---------- */
 function steps(){
@@ -602,7 +683,9 @@ function renderSettings(){
   el.innerHTML=`<button data-d="-1" aria-label="weniger">−</button><output>${S[k]}${k==='sets'?' ×':' s'}</output><button data-d="1" aria-label="mehr">+</button>`});
  for(const [id,k] of[['order','order'],['warn','warn']])$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',String(S[k])===b.dataset.v));
  $('ordtxt').textContent=S.order==='circuit'?'Alle Übungen nacheinander, dann nächste Runde':'Erst alle Durchgänge einer Übung, dann die nächste';
- $('tTicks').checked=S.ticks;$('tVoice').checked=S.voice;$('tVib').checked=S.vib;$('vol').value=S.vol;
+ $('tTicks').checked=S.ticks;$('tVoice').checked=S.voice;$('tVib').checked=S.vib;$('vol').value=S.vol;$('vvol').value=S.vv;
+ $('volv').textContent=Math.round(S.vol*100)+' %'+(S.vol>.85?' – richtig laut':'');$('vvolv').textContent=S.voice?Math.round(S.vv*100)+' %':'Sprachansage ist aus';
+ $('moretxt').textContent=`Signal ${Math.round(S.vol*100)} %`+(S.voice?` · Stimme ${Math.round(S.vv*100)} %`:'');
 }
 /* ---------- Trainer-Check ---------- */
 const GRP=CAT,GN=CN;
@@ -670,6 +753,8 @@ function renderAdder(){
 }
 function renderPlan(){
  const P=S.plan;
+ const MS=[...SAVED].sort((a,b)=>(b.focus?1:0)-(a.focus?1:0));
+ $('mine').innerHTML=MS.length?'<span style="font-size:14px;color:var(--mute);align-self:center;margin-right:4px">Meine:</span>'+MS.map(w=>`<button class="chip ${w.focus?'focus':''}" data-w="${w.id}">${w.focus?'<span class="flag">Dran arbeiten</span> ':''}${esc(w.name)}</button>`).join(''):'';
  $('presets').innerHTML=PRESETS.map((p,i)=>`<button class="chip" data-p="${i}">${esc(p.n)} <span style="opacity:.6;font-weight:500">${p.work}/${p.rest}</span></button>`).join('');
  $('plan').innerHTML=P.length?P.map((p,i)=>`<li class="item"><div class="mini" data-f="${i}"></div><div><button class="nm" data-open="${p.id}" data-lv="${p.lv}">${esc(byId[p.id].name)}</button>
   <div style="font-size:14px;color:var(--mute)">${esc(lvOf(p.id,p.lv).n)}</div>
@@ -679,7 +764,7 @@ function renderPlan(){
  P.forEach((p,i)=>mount(document.querySelector(`[data-f="${i}"]`),p.id,p.lv,false));
  renderCov();renderAdder();
  const st=steps(),tot=st.reduce((a,s)=>a+s.d,0),n=st.filter(s=>s.t==='work').length;
- $('total').textContent=mmss(tot);
+ $('total').textContent=mmss(tot);$('gtot').textContent=mmss(tot);$('gsub').textContent=n?`${n} Intervalle · ${S.work}/${S.rest}`:'Plan ist leer';
  $('sumtxt').textContent=n?`${n} Intervalle à ${S.work} s, ${S.rest} s Pause, inkl. ${S.prep} s Vorlauf`:'Noch keine Übung im Plan';
  $('firsttxt').textContent=P.length?`Als Erstes: ${byId[P[0].id].name} (${LV[P[0].lv]})`:'';
  if(P.length)mount($('hero'),P[0].id,P[0].lv);else{$('hero').innerHTML='';live.delete($('hero'))}
@@ -687,15 +772,18 @@ function renderPlan(){
 }
 $('vPlan').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(!d.p&&!d.open&&!d.s&&!d.cat&&b.id!=='go')S.dirty=true;
+ if(!d.p&&!d.w&&!d.open&&!d.s&&!d.cat&&b.id!=='saveP'&&b.parentElement.id!=='warn'&&!b.closest('.testrow')){S.dirty=true;S.mod=true}
  if(d.fx)applyFix(d.fx);
- else if(d.p){S.dirty=false;const p=PRESETS[d.p];Object.assign(S,{work:p.work,rest:p.rest,sets:p.sets,order:p.order,plan:p.plan.map(([id,lv])=>({id,lv}))});renderSettings();renderPlan()}
+ else if(d.p){const p=PRESETS[d.p];loadPlan({name:p.n,work:p.work,rest:p.rest,sets:p.sets,order:p.order,plan:p.plan.map(([id,lv])=>({id,lv}))})}
+ else if(d.w){const w=SAVED.find(x=>x.id===d.w);if(w)loadPlan(w)}
+ else if(b.id==='saveP')openSave();
  else if(d.l){S.plan[d.i].lv=d.l;renderPlan()}
  else if(d.mv){const i=+d.mv,j=i+ +d.d;[S.plan[i],S.plan[j]]=[S.plan[j],S.plan[i]];renderPlan()}
  else if(d.rm){S.plan.splice(+d.rm,1);renderPlan()}
  else if(d.add){S.plan.push({id:d.add,lv:'l'});renderPlan()}
- else if(d.cat){const fromBar=!b.classList.contains('ctab');CUR=d.cat;renderAdder();if(fromBar)$('addh').scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(d.cat){const fromBar=!b.classList.contains('ctab');CUR=d.cat;renderAdder();if(fromBar){$('addbox').open=true;$('addh').scrollIntoView({behavior:'smooth',block:'start'})}}
  else if(d.open)openEx(d.open,d.lv);
+ else if(d.s==='voice'){const v=S.voice;S.voice=true;say('So klingt die Stimme. Und gleich kommt der Ton.');S.voice=v;setTimeout(()=>play('go'),2600)}
  else if(d.s)play(d.s);
  else if(b.closest('.step')){const k=b.closest('.step').dataset.k,[lo,hi,st]=LIM[k];S[k]=Math.min(hi,Math.max(lo,S[k]+st*d.d));renderSettings();renderPlan()}
  else if(b.parentElement.id==='order'){S.order=d.v;renderSettings();renderPlan()}
@@ -704,7 +792,41 @@ $('vPlan').addEventListener('click',e=>{
 $('tTicks').onchange=e=>{S.ticks=e.target.checked;save()};
 $('tVoice').onchange=e=>{S.voice=e.target.checked;save();if(S.voice)say('Sprachansage an')};
 $('tVib').onchange=e=>{S.vib=e.target.checked;save();vib(80)};
-$('vol').oninput=e=>{S.vol=+e.target.value;if(master)master.gain.value=S.vol;save()};
+$('vol').oninput=e=>{S.vol=+e.target.value;if(master)master.gain.value=gainOf(S.vol);renderSettings();save()};
+$('vol').onchange=()=>play('warn');
+$('vvol').oninput=e=>{S.vv=+e.target.value;renderSettings();save()};
+$('vvol').onchange=()=>{const v=S.voice;S.voice=true;say('Pause. Als Nächstes: Kniebeuge');S.voice=v};
+function loadPlan(w){
+ S.dirty=false;S.mod=false;S.src=w.name;S.wid=w.id||null;
+ Object.assign(S,{work:w.work,rest:w.rest,sets:w.sets,order:w.order,plan:w.plan.filter(p=>byId[p.id]).map(p=>({id:p.id,lv:p.lv}))});
+ renderSettings();renderPlan();
+}
+const planName=()=>(S.src||'Eigener Plan')+(S.mod?' (angepasst)':'');
+const snap=()=>({work:S.work,rest:S.rest,sets:S.sets,order:S.order,plan:S.plan.map(p=>({id:p.id,lv:p.lv}))});
+/* Speichern-Dialog (im #pc-Overlay, ohne prompt()) */
+let saveSrc=null,saveFromPlan=false;
+function openSave(src,focusDefault){
+ saveFromPlan=!src;saveSrc=src||{...snap(),name:planName()};
+ const ex=S.wid&&!src?SAVED.find(w=>w.id===S.wid):null;
+ $('pcIn').innerHTML=`<div class="savebox"><h3>Workout speichern</h3><p>${saveSrc.plan.length} Übungen · ${saveSrc.work}/${saveSrc.rest} s · ${saveSrc.sets}× · ${saveSrc.order==='circuit'?'Zirkel':'Übung für Übung'}</p>
+ <label for="svN">Name</label><input type="text" id="svN" maxlength="40" value="${esc(ex?ex.name:saveSrc.name.replace(/ \(angepasst\)$/,S.mod&&!src?' – meins':''))}">
+ <label class="ck"><input type="checkbox" id="svF" ${focusDefault||(ex&&ex.focus)?'checked':''}><span>Daran muss ich noch arbeiten<small>Kommt oben in „Meine Workouts“, rot markiert – zum gezielten Wiederholen.</small></span></label>
+ <div class="acts">${ex?'<button id="svNew">Als neues speichern</button><button class="go2" id="svUpd">Überschreiben</button>':'<button id="pcBack">Abbrechen</button><button class="go2" id="svOk">Speichern</button>'}</div></div>`;
+ $('pc').classList.add('open');$('svN').focus();$('svN').select();
+}
+function doSave(over){
+ const name=($('svN').value||'').trim()||'Mein Workout',focus=$('svF').checked;
+ let w;
+ if(over){w=SAVED.find(x=>x.id===S.wid);Object.assign(w,saveSrc,{name,focus,id:w.id})}
+ else{w={...saveSrc,name,focus,id:'w'+Date.now().toString(36),created:Date.now()};SAVED.push(w)}
+ st('saved',SAVED);
+ if(saveFromPlan){S.src=name;S.wid=w.id;S.mod=false;save()}
+ if(R&&R.over&&!saveFromPlan){R.wid=w.id;const h=HIST[0];if(h&&h.t===R.logT){h.wid=w.id;h.name=name;st('hist',HIST)}renderDoneBtns()}
+ $('pc').classList.remove('open');renderPlan();renderHist();
+ toast('Gespeichert: '+name);
+}
+function toast(t){let el=$('toast');if(!el){el=document.createElement('div');el.id='toast';el.style.cssText='position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;z-index:40;box-shadow:0 8px 30px rgba(0,0,0,.3);transition:opacity .3s;max-width:90vw;text-align:center';document.body.append(el)}
+ el.textContent=t;el.style.opacity=1;clearTimeout(el._t);el._t=setTimeout(()=>el.style.opacity=0,2200)}
 
 function renderStats(){
  const days=[...new Set(LOG)].sort().reverse();let streak=0;const d=new Date();
@@ -718,7 +840,7 @@ function renderStats(){
 $('lib').innerHTML=CATS.map(([k,n])=>`<h3 class="libh">${esc(n)}</h3><div class="libg">${EX.filter(e=>e.cat[0]===k).map(e=>`<button class="ex" data-open="${e.id}"><div class="stage" data-lf="${e.id}"></div><div class="t"><h3>${esc(e.name)}</h3><p>${esc(e.mus)}</p></div></button>`).join('')}</div>`).join('');
 EX.forEach(e=>mount(document.querySelector(`[data-lf="${e.id}"]`),e.id,'m'));
 $('lib').onclick=e=>{const b=e.target.closest('[data-open]');if(b)openEx(b.dataset.open,'m')};
-let cur=null;
+let cur=null,ovPushed=false;
 function openEx(id,lv){
  const e=byId[id];cur={id,lv};
  $('dName').textContent=e.name;$('dMus').textContent='Trainiert: '+e.mus;
@@ -726,6 +848,7 @@ function openEx(id,lv){
   <h4>Typische Fehler</h4><ul class="bad">${e.errs.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
   <h4>Häufige Fragen</h4>${e.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`;
  renderLv();$('ov').classList.add('open');$('ov').scrollTop=0;document.body.style.overflow='hidden';$('dX').focus();
+ if(location.hash!=='#uebung'){ovPushed=true;location.hash='#uebung'}
 }
 function renderLv(){
  const {id,lv}=cur,l=lvOf(id,lv),inPlan=S.plan.find(p=>p.id===id);
@@ -736,11 +859,61 @@ function renderLv(){
 }
 $('dLv').onclick=e=>{const b=e.target.closest('button');if(b){cur.lv=b.dataset.k;renderLv()}};
 $('dAdd').onclick=()=>{S.dirty=true;const p=S.plan.find(p=>p.id===cur.id);if(p)p.lv=cur.lv;else S.plan.push({...cur});renderPlan();renderLv()};
-const closeOv=()=>{$('ov').classList.remove('open');document.body.style.overflow='';live.delete($('dFig'))};
-$('dX').onclick=closeOv;$('dX2').onclick=closeOv;$('ov').onclick=e=>{if(!e.target.closest('.sheet'))closeOv()};
+const closeOv=()=>{if(!$('ov').classList.contains('open'))return;$('ov').classList.remove('open');document.body.style.overflow='';live.delete($('dFig'))};
+/* Schließen-Knöpfe gehen per history.back() zurück – so verhält sich die Handy-Zurück-Taste genauso */
+const closeOvUI=()=>{if(ovPushed&&location.hash==='#uebung'){ovPushed=false;history.back()}else{closeOv();if(location.hash==='#uebung')location.replace('#training')}};
+$('dX').onclick=closeOvUI;$('dX2').onclick=closeOvUI;$('ov').onclick=e=>{if(!e.target.closest('.sheet'))closeOvUI()};
 
-function view(v){$('vPlan').hidden=v!=='plan';$('vLib').hidden=v!=='lib';$('nPlan').setAttribute('aria-current',v==='plan');$('nLib').setAttribute('aria-current',v==='lib')}
-$('nPlan').onclick=()=>view('plan');$('nLib').onclick=()=>view('lib');
+function view(v){
+ $('vPlan').hidden=v!=='plan';$('vLib').hidden=v!=='lib';$('vHist').hidden=v!=='hist';$('gobar').hidden=v!=='plan';
+ $('nPlan').setAttribute('aria-current',v==='plan');$('nLib').setAttribute('aria-current',v==='lib');$('nHist').setAttribute('aria-current',v==='hist');
+ if(v==='hist')renderHist();
+}
+const go=h=>{if(location.hash!==h)location.hash=h;else route()};
+$('nPlan').onclick=()=>go('#training');$('nLib').onclick=()=>go('#uebungen');$('nHist').onclick=()=>go('#verlauf');
+/* Hash-Routing: die Zurück-Taste schließt erst Popup/Training, statt die App zu verlassen */
+function route(){
+ const h=location.hash.slice(1);
+ $('pc').classList.remove('open');
+ if(h!=='uebung'){ovPushed=false;closeOv()}
+ if(h==='lauf'){if(R&&!R.over){if(!$('run').classList.contains('open'))showRun()}else location.replace('#training');return}
+ if(R&&$('run').classList.contains('open'))hideRun();
+ if(h==='uebung'){if(!$('ov').classList.contains('open'))location.replace('#training');return}
+ const v=h==='uebungen'?'lib':h==='verlauf'?'hist':'plan';view(v);
+ if(!$('pc').classList.contains('open'))document.body.style.overflow='';
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- Verlauf & Meine Workouts ---------- */
+const DF=new Intl.DateTimeFormat('de-DE',{weekday:'short',day:'numeric',month:'short'}),TF=new Intl.DateTimeFormat('de-DE',{hour:'2-digit',minute:'2-digit'});
+const when=t=>{const d=new Date(t),k=x=>x.toDateString(),y=new Date();y.setDate(y.getDate()-1);return (k(d)===k(new Date())?'Heute':k(d)===k(y)?'Gestern':DF.format(d))+', '+TF.format(d)};
+const exl=pl=>pl.map(p=>byId[p.id]?byId[p.id].name:'').filter(Boolean).join(' · ');
+const cfgTxt=w=>`${w.work}/${w.rest} s · ${w.sets}× · ${w.order==='circuit'?'Zirkel':'Übung für Übung'}`;
+let delArm='';
+function renderHist(){
+ const now=Date.now(),wk=HIST.filter(h=>now-h.t<7*864e5),mins=Math.round(HIST.reduce((a,h)=>a+h.sec,0)/60);
+ $('hstat').innerHTML=`<div><b>${wk.length}</b><span>Trainings in 7 Tagen</span></div><div><b>${Math.round(wk.reduce((a,h)=>a+h.sec,0)/60)}</b><span>Minuten in 7 Tagen</span></div><div><b>${HIST.length}</b><span>Trainings insgesamt</span></div><div><b>${mins}</b><span>Minuten insgesamt</span></div>`;
+ $('hist').innerHTML=HIST.length?HIST.map((h,i)=>`<div class="hcard"><div class="meta">${when(h.t)} · ${Math.max(1,Math.round(h.sec/60))} Min</div><h3>${esc(h.name)}</h3>
+  <div class="meta">${h.ab?`<span class="ab">Abgebrochen nach ${h.done} von ${h.n} Intervallen</span>`:`Komplett: ${h.n} Intervalle ✓`} · ${cfgTxt(h)}</div><p class="exl">${esc(exl(h.plan))}</p>
+  <div class="chips"><button class="chip on" data-hl="${i}">Nochmal machen</button>${h.wid&&SAVED.some(w=>w.id===h.wid)?'':`<button class="chip" data-hs="${i}">Merken</button>`}<button class="chip del" data-hd="${i}">${delArm==='h'+i?'Wirklich löschen?':'Löschen'}</button></div></div>`).join('')
+  :'<p class="sub">Noch nichts hier. Jedes Training – auch abgebrochene – landet automatisch im Verlauf.</p>';
+ const SV=[...SAVED].sort((a,b)=>(b.focus?1:0)-(a.focus?1:0)||(b.created||0)-(a.created||0));
+ $('saved').innerHTML=SV.length?SV.map(w=>{const hs=HIST.filter(h=>h.wid===w.id);return `<div class="hcard ${w.focus?'focus':''}">${w.focus?'<div><span class="flag">Daran arbeite ich</span></div>':''}<h3>${esc(w.name)}</h3>
+  <div class="meta">${cfgTxt(w)} · ${hs.length?`${hs.length}× gemacht, zuletzt ${when(hs[0].t)}`:'noch nie gemacht'}</div><p class="exl">${esc(exl(w.plan))}</p>
+  <div class="chips"><button class="chip on" data-wl="${w.id}">Laden</button><button class="chip" data-wf="${w.id}">${w.focus?'✓ Dran arbeiten':'Dran arbeiten'}</button><button class="chip del" data-wd="${w.id}">${delArm==='w'+w.id?'Wirklich löschen?':'Löschen'}</button></div></div>`}).join('')
+  :'<p class="sub">Noch keine gespeicherten Workouts. Im Training-Tab auf „Plan speichern“ tippen oder nach dem Training „Speichern“.</p>';
+}
+$('vHist').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ const arm=k=>{if(delArm===k){delArm='';return true}delArm=k;renderHist();return false};
+ if(!d.hd&&!d.wd)delArm='';
+ if(d.hl){const h=HIST[d.hl];loadPlan({...h,name:h.name.replace(/ \(angepasst\)$/,''),id:h.wid&&SAVED.some(w=>w.id===h.wid)?h.wid:null});go('#training');scrollTo(0,0)}
+ else if(d.hs)openSave({...HIST[d.hs],plan:HIST[d.hs].plan.map(p=>({...p}))},HIST[d.hs].ab);
+ else if(d.hd){if(arm('h'+d.hd)){HIST.splice(+d.hd,1);st('hist',HIST);renderHist()}}
+ else if(d.wl){loadPlan(SAVED.find(w=>w.id===d.wl));go('#training');scrollTo(0,0)}
+ else if(d.wf){const w=SAVED.find(w=>w.id===d.wf);w.focus=!w.focus;st('saved',SAVED);renderHist();renderPlan()}
+ else if(d.wd){if(arm('w'+d.wd)){SAVED=SAVED.filter(w=>w.id!==d.wd);if(S.wid===d.wd)S.wid=null;st('saved',SAVED);renderHist();renderPlan()}}
+};
 
 /* ---------- Training ---------- */
 let R=null,lock=null;
@@ -750,25 +923,57 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function nextWork(i){for(let j=i+1;j<R.st.length;j++)if(R.st[j].t==='work')return R.st[j];return null}
 function startRun(){
  const st=steps();if(!st.length)return;audio();
- R={st,i:0,paused:false,tot:st.reduce((a,s)=>a+s.d,0),t0:Date.now()};
+ R={st,i:0,paused:false,tot:st.reduce((a,s)=>a+s.d,0),t0:Date.now(),name:planName(),wid:S.wid&&!S.mod?S.wid:null,cfg:snap()};
  $('run').classList.add('open');document.body.style.overflow='hidden';
  wake();startStep(0);R.iv=setInterval(tick,100);
+ if(location.hash!=='#lauf')location.hash='#lauf';
+}
+/* Laufendes Training wird mitgespeichert – auch wenn die App zugeht, geht es an derselben Stelle weiter */
+let lastPersist=0;
+function persistRun(){if(!R||R.over)return;lastPersist=performance.now();
+ st('run',{st:R.st,i:R.i,rem:Math.max(0,R.paused?R.rem:R.end-performance.now()),tot:R.tot,t0:R.t0,name:R.name,wid:R.wid,cfg:R.cfg,coach:R.coach||null,at:Date.now()})}
+function restoreRun(){
+ const p=ld('run',null);if(!p||!Array.isArray(p.st)||!p.st.length||Date.now()-p.at>24*36e5||!p.st.every(x=>x.t!=='work'||byId[x.id])){st('run',null);return}
+ const s=p.st[Math.min(p.i,p.st.length-1)];
+ R={st:p.st,i:Math.min(p.i,p.st.length-1),paused:true,rem:p.rem,dur:s.d*1000,end:0,fired:new Set(),tot:p.tot,t0:p.t0,name:p.name,wid:p.wid,cfg:p.cfg,coach:p.coach};
+ const sec=Math.ceil(p.rem/1000);if(sec<=S.warn)R.fired.add('w');for(let k=1;k<=3;k++)if(sec<=k)R.fired.add('t'+k);if(p.rem<=R.dur/2)R.fired.add('side');
+ R.iv=setInterval(tick,100);
+}
+function showRun(){$('cf').classList.remove('open');$('run').classList.add('open');document.body.style.overflow='hidden';audio();wake();renderStep();tick();renderResume()}
+function hideRun(){if(!R)return;if(R.over){stop(true);return}if(!R.paused)pause();$('cf').classList.remove('open');$('run').className='';document.body.style.overflow='';live.delete($('rF'));try{speechSynthesis.cancel()}catch(e){}persistRun();renderResume();scrollTo(0,0)}
+function doneOf(){const w=R.st.slice(0,R.i).filter(x=>x.t==='work').length,sec=R.st.slice(0,R.i).reduce((a,x)=>a+x.d,0)+(R.dur-(R.paused?R.rem:R.end-performance.now()))/1000;return {w,sec:Math.max(0,sec)}}
+function renderResume(){
+ const el=$('resume');
+ if(!R||R.over||$('run').classList.contains('open')){el.hidden=true;return}
+ const works=R.st.filter(x=>x.t==='work'),cw=R.st[R.i].t==='work'?R.st[R.i]:nextWork(R.i),wi=works.indexOf(cw)+1,d=doneOf();
+ el.hidden=false;
+ el.innerHTML=`<p><b>Training pausiert</b>${esc(R.name)} – Intervall ${wi} von ${works.length} (${esc(byId[cw.id].name)}), noch ${mmss(Math.round(R.tot-d.sec))}</p><button class="go3" id="rsGo">▶ Fortsetzen</button><button class="no" id="rsNo">${delArm==='run'?'Wirklich beenden?':'Beenden'}</button>`;
+ $('rsGo').onclick=()=>{delArm='';go('#lauf')};
+ $('rsNo').onclick=()=>{if(delArm!=='run'){delArm='run';renderResume();return}delArm='';logRun(true);stop(true)};
+}
+function logRun(ab){
+ if(!R)return;const works=R.st.filter(x=>x.t==='work'),d=doneOf(),done=ab?d.w:works.length;
+ if(ab&&!done&&d.sec<30)return;
+ R.logT=Date.now();
+ HIST.unshift({t:R.logT,name:R.name,wid:R.wid,...R.cfg,n:works.length,done,sec:Math.round(ab?d.sec:R.tot),ab:!!ab});
+ HIST=HIST.slice(0,300);st('hist',HIST);renderHist();
 }
 function startStep(i,silent){
  R.i=i;const s=R.st[i];R.dur=s.d*1000;R.end=performance.now()+R.dur;R.fired=new Set();R.paused=false;
  if(!silent){
-  if(s.t==='work'){play('go');vib(400);say(byId[s.id].name)}
-  else if(s.t==='rest'){play('rest');vib([200,100,200]);const n=nextWork(i);say('Pause. Als Nächstes: '+(n?byId[n.id].name:''))}
-  else{const n=nextWork(i),c=coach();R.coach=c;say((c&&S.dirty?c.head.replace(/:$/,'.')+' ':'')+'Gleich geht es los mit '+byId[n.id].name);S.dirty=false;save()}
+  if(s.t==='work'){play('go');vib(400);say(byId[s.id].name,1000)}
+  else if(s.t==='rest'){play('rest');vib([200,100,200]);const n=nextWork(i);say('Pause. Als Nächstes: '+(n?byId[n.id].name:''),1000)}
+  else{const n=nextWork(i),c=coach();R.coach=c&&{mood:c.mood,head:c.head,N:c.N.slice(0,1)};say((c&&S.dirty?c.head.replace(/:$/,'.')+' ':'')+'Gleich geht es los mit '+byId[n.id].name);S.dirty=false;save()}
  }
- renderStep();tick();
+ persistRun();
+ if($('run').classList.contains('open')){renderStep();tick()}
 }
 function renderStep(){
  const s=R.st[R.i],w=s.t==='work'?s:nextWork(R.i),e=byId[w.id],l=lvOf(w.id,w.lv);
  const works=R.st.filter(x=>x.t==='work'),wi=works.indexOf(w)+1;
  $('run').className='open '+s.t;
  $('rIn').innerHTML=`<div class="rbar">${R.st.map((x,k)=>`<i style="flex:${x.d}"><b style="width:${k<R.i?100:0}%"></b></i>`).join('')}</div>
- <div class="rtop"><span>Intervall ${wi}/${works.length} · Durchgang ${w.set}/${S.sets}</span><span id="rEl"></span><button class="rb" id="rX" style="height:52px;min-width:52px;padding:0;font-size:22px" aria-label="Training beenden">✕</button></div>
+ <div class="rtop"><span>Intervall ${wi}/${works.length} · Durchgang ${w.set}/${(R.cfg||S).sets}</span><span id="rEl"></span><button class="rb" id="rX" style="height:52px;min-width:52px;padding:0;font-size:22px" aria-label="Training beenden">✕</button></div>
  <div class="rmid"><div>
   <div class="phase">${PH[s.t]}${s.t==='work'?'':' <span style="opacity:.75;font-size:.6em">– als Nächstes</span>'}</div>
   <div class="rname">${esc(e.name)} · ${esc(l.n)}</div>
@@ -789,7 +994,8 @@ function tick(){
   if(rem<=0){if(R.i+1<R.st.length)startStep(R.i+1);else finish();return}
   if(s.d>S.warn+1&&sec<=S.warn&&!R.fired.has('w')){R.fired.add('w');if(!(S.ticks&&S.warn<=3)){play('warn');vib([80,60,80])}}
   if(S.ticks&&sec<=3&&!R.fired.has('t'+sec)){R.fired.add('t'+sec);play('tick')}
-  if(s.t==='work'&&lvOf(s.id,s.lv).sides&&rem<=R.dur/2&&!R.fired.has('side')){R.fired.add('side');play('side');vib([100,80,100,80,100]);say('Seite wechseln')}
+  if(s.t==='work'&&lvOf(s.id,s.lv).sides&&rem<=R.dur/2&&!R.fired.has('side')){R.fired.add('side');play('side');vib([100,80,100,80,100]);say('Seite wechseln',800)}
+  if(performance.now()-lastPersist>3000)persistRun();
  }
  const T=$('rT');if(!T)return;
  T.textContent=sec>=100?mmss(sec):sec;
@@ -798,21 +1004,36 @@ function tick(){
  $('rSide').innerHTML=R.fired.has('side')&&s.t==='work'?'<span class="side">Seite wechseln!</span>':'';
  const done=R.st.slice(0,R.i).reduce((a,x)=>a+x.d,0)+(R.dur-rem)/1000;$('rEl').textContent='noch '+mmss(Math.max(0,Math.round(R.tot-done)));
 }
-function pause(){if(!R)return;if(R.paused){R.end=performance.now()+R.rem;R.paused=false}else{R.rem=R.end-performance.now();R.paused=true}audio();$('rPa').textContent=R.paused?'▶ Weiter':'❚❚ Pause';tick()}
+function pause(){if(!R)return;if(R.paused){R.end=performance.now()+R.rem;R.paused=false}else{R.rem=R.end-performance.now();R.paused=true}audio();if($('rPa'))$('rPa').textContent=R.paused?'▶ Weiter':'❚❚ Pause';persistRun();tick()}
 function skip(){if(R.i+1<R.st.length)startStep(R.i+1);else finish()}
 function back(){const el=R.dur-(R.paused?R.rem:R.end-performance.now());startStep(el>2000||R.i===0?R.i:R.i-1,true)}
 function finish(){
- R.over=true;clearInterval(R.iv);play('done');vib([300,100,300,100,600]);say('Geschafft! Stark.');
- LOG.push(today());try{localStorage.setItem(KEY+'.log',JSON.stringify(LOG))}catch(e){}renderStats();
+ R.over=true;clearInterval(R.iv);play('done');vib([300,100,300,100,600]);say('Geschafft! Stark.',1300);st('run',null);
+ LOG.push(today());try{localStorage.setItem(KEY+'.log',JSON.stringify(LOG))}catch(e){}renderStats();logRun(false);
  const mins=Math.round((Date.now()-R.t0)/60000);
  $('run').className='open done';
  $('rIn').innerHTML=`<div class="donebox"><div><div class="phase">Geschafft.</div><div class="timer">${mmss(R.tot)}</div>
- <p class="cue" style="margin:0 auto 20px">${R.st.filter(s=>s.t==='work').length} Intervalle in rund ${Math.max(1,mins)} Minute${mins>1?'n':''}. Trink was. Du bist heute weiter als gestern.</p>
+ <p class="cue" style="margin:0 auto 20px">${R.st.filter(s=>s.t==='work').length} Intervalle in rund ${Math.max(1,mins)} Minute${mins>1?'n':''}. Trink was. Du bist heute weiter als gestern. Steht jetzt im Verlauf.</p>
+ <div class="chips" id="dSave" style="justify-content:center;margin-bottom:16px"></div>
  <div class="rbot"><button class="rb" id="dAgain">Nochmal</button><button class="rb main" id="dEnd">Fertig</button></div></div></div>`;
- $('dAgain').onclick=()=>{stop();startRun()};$('dEnd').onclick=stop;
+ renderDoneBtns();
+ $('dAgain').onclick=()=>{stop(false);startRun()};$('dEnd').onclick=()=>stop(true);
 }
-function stop(){if(R)clearInterval(R.iv);R=null;$('run').className='';$('cf').classList.remove('open');document.body.style.overflow='';live.delete($('rF'));try{lock&&lock.release()}catch(e){}lock=null;try{speechSynthesis.cancel()}catch(e){}}
-$('cfNo').onclick=()=>$('cf').classList.remove('open');$('cfYes').onclick=stop;
+function renderDoneBtns(){
+ const el=$('dSave');if(!el||!R)return;const w=R.wid&&SAVED.find(x=>x.id===R.wid);
+ el.innerHTML=w?`<button class="chip" id="dFoc" style="color:#fff;border-color:rgba(255,255,255,.6)">${w.focus?'✓ Daran arbeite ich noch':'Daran muss ich noch arbeiten'}</button>`
+  :`<button class="chip" id="dSv" style="color:#fff;border-color:rgba(255,255,255,.6)">Workout speichern</button>`;
+ if(w)$('dFoc').onclick=()=>{w.focus=!w.focus;st('saved',SAVED);renderDoneBtns();renderPlan();renderHist()};
+ else $('dSv').onclick=()=>openSave({...R.cfg,name:R.name},false);
+}
+/* stop(leave): leave=true verlässt den #lauf-Eintrag per history.back() */
+function stop(leave){
+ if(R)clearInterval(R.iv);R=null;st('run',null);$('run').className='';$('cf').classList.remove('open');document.body.style.overflow='';live.delete($('rF'));
+ try{lock&&lock.release()}catch(e){}lock=null;clearTimeout(sayT);try{speechSynthesis.cancel()}catch(e){}
+ renderResume();if(leave&&location.hash==='#lauf')history.back();
+}
+$('cfNo').onclick=()=>$('cf').classList.remove('open');$('cfYes').onclick=()=>{logRun(true);stop(true)};
+addEventListener('pagehide',persistRun);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persistRun()});
 $('go').onclick=()=>{
  const c=coach();
  if(c&&S.dirty&&c.mood!=='good'){$('pcIn').innerHTML=coachHTML(c)+`<div class="acts"><button id="pcBack">Plan anpassen</button><button class="go2" id="pcGo">So starten</button></div>`;$('pc').classList.add('open');$('pcGo').focus();return}
@@ -822,16 +1043,21 @@ $('pc').onclick=e=>{
  const b=e.target.closest('button');
  if(e.target.id==='pc'||(b&&b.id==='pcBack')){$('pc').classList.remove('open');return}
  if(!b)return;
+ if(b.id==='svOk'||b.id==='svNew'){doSave(false);return}
+ if(b.id==='svUpd'){doSave(true);return}
  if(b.id==='pcGo'){$('pc').classList.remove('open');startRun();return}
  if(b.dataset.fx){applyFix(b.dataset.fx);const c=coach();if(c.mood==='good'){$('pc').classList.remove('open');startRun()}else $('pcIn').innerHTML=coachHTML(c)+`<div class="acts"><button id="pcBack">Plan anpassen</button><button class="go2" id="pcGo">So starten</button></div>`}
 };
 document.addEventListener('keydown',e=>{
- if(R&&!R.over){if(e.key===' '){e.preventDefault();pause()}else if(e.key==='ArrowRight')skip();else if(e.key==='ArrowLeft')back();else if(e.key==='Escape')$('cf').classList.toggle('open')}
+ if(e.key==='Enter'&&e.target.id==='svN'){e.preventDefault();($('svUpd')||$('svOk')).click();return}
+ if(R&&!R.over&&$('run').classList.contains('open')&&e.target.tagName!=='INPUT'){if(e.key===' '){e.preventDefault();pause()}else if(e.key==='ArrowRight')skip();else if(e.key==='ArrowLeft')back();else if(e.key==='Escape')$('cf').classList.toggle('open')}
  else if(e.key==='Escape'&&$('pc').classList.contains('open'))$('pc').classList.remove('open');
- else if(e.key==='Escape'&&$('ov').classList.contains('open'))closeOv();
+ else if(e.key==='Escape'&&$('ov').classList.contains('open'))closeOvUI();
 });
 
-renderSettings();renderPlan();renderStats();
+renderSettings();renderPlan();renderStats();restoreRun();
+if(location.hash==='#lauf'||location.hash==='#uebung')location.replace('#training');
+route();renderResume();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }
 </script>

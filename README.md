@@ -17,6 +17,10 @@ Eine Web-App ohne Installation und ohne Abhängigkeiten. Nur `index.html` im Bro
   („Darf die Ferse abheben?“, „Dürfen die Knie über die Zehen?“ …).
 - Vorlagen, eigener Plan, Reihenfolge „Übung für Übung“ oder „Zirkel“, Sprachansage, Vibration,
   Bildschirm bleibt an (Wake Lock), Serien-Zähler. Alles wird nur lokal im Browser gespeichert.
+- **Verlauf**: Jedes Training (auch abgebrochene) wird gespeichert, mit Wochen- und Gesamtstatistik und „Nochmal machen“.
+- **Meine Workouts**: Pläne speichern und als „Daran arbeite ich“ markieren – die stehen dann oben.
+- **Zurück-Taste sicher**: Sie pausiert das Training und führt zum Startbildschirm. Von dort geht es mit „Fortsetzen“ an derselben Stelle weiter, auch nach dem Schließen der App.
+- **Laute Signale** (2–3 kHz, mit Kompressor) und getrennte Regler für Signal- und Stimme-Lautstärke.
 - Läuft als installierbare App (PWA) und nach dem ersten Aufruf auch offline.
 
 ## Aufs Handy
