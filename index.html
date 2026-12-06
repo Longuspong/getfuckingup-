@@ -94,13 +94,42 @@ input[type=range]{accent-color:var(--mat);width:160px;height:44px}
 .ex p{margin:2px 0 0;color:var(--mute);font-size:14px}
 svg.fig{display:block;width:100%;height:100%}
 /* Detail */
-.ov{position:fixed;inset:0;background:rgba(10,14,35,.6);display:none;z-index:20;padding:max(2vw,10px);overflow:auto}
+.ov{position:fixed;inset:0;background:rgba(8,11,30,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);display:none;z-index:20;padding:56px max(4vw,24px) 40px;overflow:auto;overscroll-behavior:contain;cursor:pointer}
 .ov.open{display:block}
-.sheet{max-width:980px;margin:0 auto;background:var(--bg);border-radius:22px;overflow:hidden}
-.sheet .hd{background:var(--mat);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.ovhint{position:fixed;top:14px;left:0;right:0;text-align:center;color:#fff;font-size:14px;font-weight:600;opacity:.85;pointer-events:none}
+.sheet{max-width:880px;margin:0 auto;background:var(--bg);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 3px rgba(255,255,255,.9);cursor:auto;animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.sheet .hd{position:sticky;top:0;z-index:2;border-radius:22px 22px 0 0;background:var(--mat);color:#fff;padding:18px 18px 18px 22px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.sheet .foot{padding:0 22px 22px}
+.closebig{width:100%;border:2px solid var(--rule);background:var(--panel);border-radius:14px;min-height:56px;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:8px}
+@media(max-width:600px){.ov{padding:64px 0 0}.ovhint{top:22px}.sheet{border-radius:22px 22px 0 0;min-height:calc(100% - 0px);box-shadow:0 -10px 40px rgba(0,0,0,.4)}}
 .sheet .hd h2{font-size:clamp(34px,6vw,48px);margin:0}
 .sheet .hd p{margin:4px 0 0;opacity:.9}
-.x{border:0;background:rgba(255,255,255,.15);color:#fff;width:52px;height:52px;border-radius:50%;font-size:22px;flex:none}
+.x{border:0;background:#fff;color:var(--mat);height:52px;padding:0 18px 0 14px;border-radius:999px;font-weight:700;font-size:16px;flex:none;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.x svg,.closebig svg{width:22px;height:22px;stroke:currentColor;stroke-width:3;stroke-linecap:round;fill:none}
+/* Trainer-Check */
+.coach{border-radius:18px;padding:16px 18px;margin:0 0 18px;background:var(--panel);border:2px solid var(--rule);position:relative}
+.coach.good{border-color:#2f9e5b}.coach.tip{border-color:var(--wood)}.coach.warn{border-color:var(--red)}
+.coach .who{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.coach .who b{font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.coach .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font:800 18px "Barlow Condensed",sans-serif}
+.coach.good .av{background:#2f9e5b}.coach.tip .av{background:var(--wood);color:#3a2706}.coach.warn .av{background:var(--red)}
+.coach ul{margin:6px 0 0;padding:0;list-style:none}
+.coach li{padding:6px 0 6px 26px;position:relative;font-size:16px;line-height:1.45}
+.coach li::before{position:absolute;left:0;top:6px;font-weight:800}
+.coach li.good::before{content:"✓";color:#2f9e5b}.coach li.tip::before{content:"→";color:var(--wood)}.coach li.warn::before{content:"!";color:var(--red);left:5px}
+.coach .fx{display:inline-flex;margin:6px 0 0;border:1.5px solid var(--mat);color:var(--mat);background:transparent;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:700;font-size:14px}
+:root[data-theme=dark] .coach .fx{color:#9fb2ff;border-color:#9fb2ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .coach .fx{color:#9fb2ff;border-color:#9fb2ff}}
+.coachmsg{display:inline-block;background:#fff;color:#1a1f36;border-radius:14px;padding:10px 14px;margin-top:10px;font-weight:600;max-width:56ch}
+.precheck{position:fixed;inset:0;z-index:25;display:none;background:rgba(8,11,30,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);place-items:center;padding:20px}
+.precheck.open{display:grid}
+.precheck>div{max-width:520px;width:100%;max-height:90vh;overflow:auto;animation:pop .22s ease-out}
+.precheck .coach{margin:0}
+.precheck>div{background:var(--bg);border-radius:22px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.precheck .acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.precheck .acts button{flex:1 1 160px;min-height:56px;border-radius:14px;font-weight:700;font-size:16px;border:2px solid var(--rule);background:var(--panel)}
+.precheck .acts button.go2{background:var(--red);border-color:var(--red);color:#fff}
 .dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:22px}
 @media(max-width:760px){.dgrid{grid-template-columns:minmax(0,1fr)}}
 .bigstage{height:300px;background:linear-gradient(to bottom,var(--panel) 85%,var(--woodl) 85%);border-radius:18px;border:1px solid var(--rule);color:var(--ink)}
@@ -134,7 +163,9 @@ details p{margin:6px 0 0}
 .timer{font:800 clamp(120px,32vmin,300px)/.9 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .pbar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;max-width:420px;margin:10px 0}
 .pbar b{display:block;height:100%;background:#fff;width:0}
-.rfig{height:100%;min-height:180px;max-height:46vh}
+.rmid{overflow:hidden}
+.rfig{height:100%;min-height:100px;max-height:46vh}
+@media(max-width:600px){.coachmsg{font-size:15px;padding:8px 12px}}
 .cue{font-size:17px;max-width:60ch;margin:6px 0 0;opacity:.95}
 .side{display:inline-block;background:#fff;color:var(--red);font-weight:800;padding:2px 10px;border-radius:8px;margin-top:6px}
 .rbot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
@@ -180,6 +211,7 @@ details p{margin:6px 0 0}
      <div><div class="big num" id="total">0:00</div><p id="sumtxt"></p><p id="firsttxt"></p></div>
      <div class="stage" id="hero"></div>
     </div>
+    <div id="coach"></div>
     <button class="start" id="go">Los geht's</button>
     <div class="card" style="margin-top:18px">
      <div class="row"><span class="lb">Belastung<small>Wie lange pro Übung</small></span><span class="step" data-k="work"></span></div>
@@ -205,8 +237,8 @@ details p{margin:6px 0 0}
  </section>
 </div></main>
 
-<div class="ov" id="ov"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dName">
- <div class="hd"><div><h2 id="dName"></h2><p id="dMus"></p></div><button class="x" id="dX" aria-label="Schließen">✕</button></div>
+<div class="ov" id="ov"><div class="ovhint">Daneben tippen oder „Schließen“ – zurück zum Plan</div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dName">
+ <div class="hd"><div><h2 id="dName"></h2><p id="dMus"></p></div><button class="x" id="dX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Schließen</button></div>
  <div class="dgrid">
   <div>
    <div class="bigstage" id="dFig"></div>
@@ -216,7 +248,9 @@ details p{margin:6px 0 0}
   </div>
   <div id="dTxt"></div>
  </div>
+ <div class="foot"><button class="closebig" id="dX2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Schließen und zurück</button></div>
 </div></div>
+<div class="precheck" id="pc" role="dialog" aria-modal="true" aria-label="Trainer-Check"><div><div id="pcIn"></div></div></div>
 
 <div id="run" aria-live="polite">
  <div id="rIn"></div>
@@ -433,6 +467,50 @@ function renderSettings(){
  $('ordtxt').textContent=S.order==='circuit'?'Alle Übungen nacheinander, dann nächste Runde':'Erst alle Durchgänge einer Übung, dann die nächste';
  $('tTicks').checked=S.ticks;$('tVoice').checked=S.voice;$('tVib').checked=S.vib;$('vol').value=S.vol;
 }
+/* ---------- Trainer-Check ---------- */
+const GRP={squat:['beine'],lunge:['beine'],wall:['beine'],calf:['beine'],pushup:['oben'],plank:['rumpf'],birddog:['ruecken','rumpf'],bridge:['ruecken','po'],jacks:['kreislauf']};
+const GN={beine:'Beine',oben:'Oberkörper',rumpf:'Rumpf',ruecken:'Rücken'};
+function coach(){
+ const P=S.plan;if(!P.length)return null;
+ const has=g=>P.some(p=>GRP[p.id].includes(g)),notInPlan=id=>!P.some(p=>p.id===id);
+ const N=[],add=(t,txt,fx,fl)=>N.push({t,txt,fx,fl});
+ const tot=steps().reduce((a,x)=>a+x.d,0),hard=P.filter(p=>p.lv==='s').length,easy=P.every(p=>p.lv==='l');
+ if(has('oben')&&!has('ruecken')){const id=notInPlan('birddog')?'birddog':'bridge';add('warn','Du trainierst Brust und Schultern, aber nichts für den Rücken. Das ist einseitig und zieht die Schultern auf Dauer nach vorn. Nimm eine Rückenübung als Ausgleich dazu.','add:'+id,'+ '+byId[id].name)}
+ if(!has('oben')&&!has('rumpf')&&!has('ruecken')&&has('beine'))add('warn','Nur Beine. Die freuen sich, aber der Rest schläft. Ergänze etwas für Oberkörper oder Rumpf.','add:pushup','+ Liegestütze (leicht)');
+ else if(!has('oben'))add('tip','Für Brust, Schultern und Arme ist nichts drin. Knie-Liegestütze wären ein guter Einstieg.','add:pushup','+ Liegestütze (leicht)');
+ if(has('oben')&&!has('beine'))add('tip','Die Beine sind die größten Muskeln. Eine Kniebeuge bringt am meisten für deinen Alltag.','add:squat','+ Kniebeuge (leicht)');
+ if(!has('rumpf')&&has('oben')&&has('beine'))add('tip','Für den Rumpf fehlt noch etwas. Der Unterarmstütz hält dir den Rücken stabil.','add:plank','+ Unterarmstütz (leicht)');
+ if(S.order==='block'&&S.sets>1)for(let i=1;i<P.length;i++)if(GRP[P[i].id][0]==='beine'&&GRP[P[i-1].id][0]==='beine'){add('tip',`${byId[P[i-1].id].name} und ${byId[P[i].id].name} beanspruchen beide die Beine, direkt hintereinander. Im Zirkel verteilt sich die Belastung besser.`,'order:circuit','Auf Zirkel stellen');break}
+ const ji=P.findIndex(p=>p.id==='jacks');if(ji>0)add('tip','Der Hampelmann wärmt gut auf. Am Anfang bringt er mehr.','first:jacks','Nach vorn holen');
+ if(S.work>=S.rest*2&&!easy)add('warn',`${S.work} s Belastung und nur ${S.rest} s Pause ist sportlich. Für Einsteiger gilt: ungefähr so viel Pause wie Belastung.`,'rest:'+Math.min(60,Math.round(S.work/5)*5),'Pause auf '+Math.min(60,Math.round(S.work/5)*5)+' s');
+ if(hard>=2&&S.rest<30)add('warn','Mehrere schwere Stufen und wenig Pause – da leidet schnell die Technik. Lieber sauber als schnell.','rest:30','Pause auf 30 s');
+ if(S.work>=60)add('tip','Ab 60 Sekunden pro Übung wird es zäh. Achte darauf, dass die Technik bis zum Schluss sauber bleibt.');
+ if(tot>30*60)add('warn','Über 30 Minuten sind für den Anfang viel. Lieber kürzer und dafür regelmäßig.','sets:'+Math.max(1,S.sets-1),'Ein Durchgang weniger');
+ const bad=N.filter(n=>n.t==='warn').length,tips=N.length-bad;
+ const covered=Object.keys(GN).filter(has).map(g=>GN[g]);
+ if(!N.length){
+  add('good',covered.length===4?'Beine, Oberkörper, Rumpf und Rücken sind dabei. Ausgewogener geht es kaum.':'Die Mischung passt zu deinen Einstellungen.');
+  if(S.rest>=S.work)add('good','Genug Pause, um sauber zu bleiben. Perfekt für den Einstieg.');
+  else add('good',`${S.work}/${S.rest} ist knackig, passt aber zu deinen Stufen.`);
+  if(tot<=6*60)add('good',`Mit ${mmss(tot)} kurz und schmerzlos. Hauptsache, du machst es regelmäßig.`);
+ }
+ const mood=bad?'warn':tips?'tip':'good';
+ const head=mood==='good'?'Super, das ist gut gewählt!':mood==='tip'?'Passt so. Kleiner Tipp:':'Fast gut, eine Sache noch:';
+ return {mood,head,N};
+}
+function coachHTML(c,withFix=true){
+ return `<div class="coach ${c.mood}"><div class="who"><span class="av">T</span><div><small style="color:var(--mute);font-weight:600">Trainer-Check</small><br><b>${esc(c.head)}</b></div></div>
+ <ul>${c.N.map(n=>`<li class="${n.t}">${esc(n.txt)}${withFix&&n.fx?`<br><button class="fx" data-fx="${n.fx}">${esc(n.fl)}</button>`:''}</li>`).join('')}</ul></div>`;
+}
+function applyFix(f){
+ const [k,v]=f.split(':');
+ if(k==='add'){if(!S.plan.some(p=>p.id===v))S.plan.push({id:v,lv:'l'})}
+ else if(k==='order')S.order=v;
+ else if(k==='first'){const i=S.plan.findIndex(p=>p.id===v);if(i>0)S.plan.unshift(S.plan.splice(i,1)[0])}
+ else S[k]=+v;
+ S.dirty=true;renderSettings();renderPlan();
+}
+function renderCoach(){const c=coach();$('coach').innerHTML=c?coachHTML(c):''}
 function renderPlan(){
  const P=S.plan;
  $('presets').innerHTML=PRESETS.map((p,i)=>`<button class="chip" data-p="${i}">${esc(p.n)} <span style="opacity:.6;font-weight:500">${p.work}/${p.rest}</span></button>`).join('');
@@ -449,11 +527,13 @@ function renderPlan(){
  $('sumtxt').textContent=n?`${n} Intervalle à ${S.work} s, ${S.rest} s Pause, inkl. ${S.prep} s Vorlauf`:'Noch keine Übung im Plan';
  $('firsttxt').textContent=P.length?`Als Erstes: ${byId[P[0].id].name} (${LV[P[0].lv]})`:'';
  if(P.length)mount($('hero'),P[0].id,P[0].lv);else{$('hero').innerHTML='';live.delete($('hero'))}
- $('go').disabled=!n;save();
+ $('go').disabled=!n;renderCoach();save();
 }
 $('vPlan').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.p){const p=PRESETS[d.p];Object.assign(S,{work:p.work,rest:p.rest,sets:p.sets,order:p.order,plan:p.plan.map(([id,lv])=>({id,lv}))});renderSettings();renderPlan()}
+ if(!d.p&&!d.open&&!d.s&&b.id!=='go')S.dirty=true;
+ if(d.fx)applyFix(d.fx);
+ else if(d.p){S.dirty=false;const p=PRESETS[d.p];Object.assign(S,{work:p.work,rest:p.rest,sets:p.sets,order:p.order,plan:p.plan.map(([id,lv])=>({id,lv}))});renderSettings();renderPlan()}
  else if(d.l){S.plan[d.i].lv=d.l;renderPlan()}
  else if(d.mv){const i=+d.mv,j=i+ +d.d;[S.plan[i],S.plan[j]]=[S.plan[j],S.plan[i]];renderPlan()}
  else if(d.rm){S.plan.splice(+d.rm,1);renderPlan()}
@@ -488,7 +568,7 @@ function openEx(id,lv){
  $('dTxt').innerHTML=`<h4>Darauf achten</h4><ul class="good">${e.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
   <h4>Typische Fehler</h4><ul class="bad">${e.errs.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
   <h4>Häufige Fragen</h4>${e.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`;
- renderLv();$('ov').classList.add('open');$('dX').focus();
+ renderLv();$('ov').classList.add('open');$('ov').scrollTop=0;document.body.style.overflow='hidden';$('dX').focus();
 }
 function renderLv(){
  const {id,lv}=cur,l=lvOf(id,lv),inPlan=S.plan.find(p=>p.id===id);
@@ -498,9 +578,9 @@ function renderLv(){
  $('dAdd').textContent=inPlan?(inPlan.lv===lv?'✓ Im Plan':'Im Plan auf „'+LV[lv]+'“ stellen'):'+ Zum Plan hinzufügen ('+LV[lv]+')';
 }
 $('dLv').onclick=e=>{const b=e.target.closest('button');if(b){cur.lv=b.dataset.k;renderLv()}};
-$('dAdd').onclick=()=>{const p=S.plan.find(p=>p.id===cur.id);if(p)p.lv=cur.lv;else S.plan.push({...cur});renderPlan();renderLv()};
-const closeOv=()=>{$('ov').classList.remove('open');live.delete($('dFig'))};
-$('dX').onclick=closeOv;$('ov').onclick=e=>{if(e.target.id==='ov')closeOv()};
+$('dAdd').onclick=()=>{S.dirty=true;const p=S.plan.find(p=>p.id===cur.id);if(p)p.lv=cur.lv;else S.plan.push({...cur});renderPlan();renderLv()};
+const closeOv=()=>{$('ov').classList.remove('open');document.body.style.overflow='';live.delete($('dFig'))};
+$('dX').onclick=closeOv;$('dX2').onclick=closeOv;$('ov').onclick=e=>{if(!e.target.closest('.sheet'))closeOv()};
 
 function view(v){$('vPlan').hidden=v!=='plan';$('vLib').hidden=v!=='lib';$('nPlan').setAttribute('aria-current',v==='plan');$('nLib').setAttribute('aria-current',v==='lib')}
 $('nPlan').onclick=()=>view('plan');$('nLib').onclick=()=>view('lib');
@@ -522,7 +602,7 @@ function startStep(i,silent){
  if(!silent){
   if(s.t==='work'){play('go');vib(400);say(byId[s.id].name)}
   else if(s.t==='rest'){play('rest');vib([200,100,200]);const n=nextWork(i);say('Pause. Als Nächstes: '+(n?byId[n.id].name:''))}
-  else{const n=nextWork(i);say('Gleich geht es los mit '+byId[n.id].name)}
+  else{const n=nextWork(i),c=coach();R.coach=c;say((c&&S.dirty?c.head.replace(/:$/,'.')+' ':'')+'Gleich geht es los mit '+byId[n.id].name);S.dirty=false;save()}
  }
  renderStep();tick();
 }
@@ -538,6 +618,7 @@ function renderStep(){
   <div class="timer" id="rT">0</div><div class="pbar"><b id="rP"></b></div>
   <div id="rSide"></div>
   <p class="cue">${esc(s.t==='work'?l.d:e.tips[0]+' '+(e.tips[1]||''))}</p>
+  ${s.t==='prep'&&R.coach?`<div class="coachmsg">Trainer: ${esc(R.coach.head)}${R.coach.mood==='good'?' '+esc(R.coach.N[0].txt):''}</div>`:''}
  </div><div class="rfig" id="rF"></div></div>
  <div class="rbot"><button class="rb" id="rB" aria-label="Zurück">⏮</button><button class="rb main" id="rPa">${R.paused?'▶ Weiter':'❚❚ Pause'}</button><button class="rb" id="rN" aria-label="Überspringen">⏭</button></div>`;
  mount($('rF'),w.id,w.lv);
@@ -575,9 +656,21 @@ function finish(){
 }
 function stop(){if(R)clearInterval(R.iv);R=null;$('run').className='';$('cf').classList.remove('open');document.body.style.overflow='';live.delete($('rF'));try{lock&&lock.release()}catch(e){}lock=null;try{speechSynthesis.cancel()}catch(e){}}
 $('cfNo').onclick=()=>$('cf').classList.remove('open');$('cfYes').onclick=stop;
-$('go').onclick=startRun;
+$('go').onclick=()=>{
+ const c=coach();
+ if(c&&S.dirty&&c.mood!=='good'){$('pcIn').innerHTML=coachHTML(c)+`<div class="acts"><button id="pcBack">Plan anpassen</button><button class="go2" id="pcGo">So starten</button></div>`;$('pc').classList.add('open');$('pcGo').focus();return}
+ startRun();
+};
+$('pc').onclick=e=>{
+ const b=e.target.closest('button');
+ if(e.target.id==='pc'||(b&&b.id==='pcBack')){$('pc').classList.remove('open');return}
+ if(!b)return;
+ if(b.id==='pcGo'){$('pc').classList.remove('open');startRun();return}
+ if(b.dataset.fx){applyFix(b.dataset.fx);const c=coach();if(c.mood==='good'){$('pc').classList.remove('open');startRun()}else $('pcIn').innerHTML=coachHTML(c)+`<div class="acts"><button id="pcBack">Plan anpassen</button><button class="go2" id="pcGo">So starten</button></div>`}
+};
 document.addEventListener('keydown',e=>{
  if(R&&!R.over){if(e.key===' '){e.preventDefault();pause()}else if(e.key==='ArrowRight')skip();else if(e.key==='ArrowLeft')back();else if(e.key==='Escape')$('cf').classList.toggle('open')}
+ else if(e.key==='Escape'&&$('pc').classList.contains('open'))$('pc').classList.remove('open');
  else if(e.key==='Escape'&&$('ov').classList.contains('open'))closeOv();
 });
 
