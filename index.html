@@ -862,7 +862,7 @@ $('dAdd').onclick=()=>{S.dirty=true;const p=S.plan.find(p=>p.id===cur.id);if(p)p
 const closeOv=()=>{if(!$('ov').classList.contains('open'))return;$('ov').classList.remove('open');document.body.style.overflow='';live.delete($('dFig'))};
 /* Schließen-Knöpfe gehen per history.back() zurück – so verhält sich die Handy-Zurück-Taste genauso */
 const closeOvUI=()=>{if(ovPushed&&location.hash==='#uebung'){ovPushed=false;history.back()}else{closeOv();if(location.hash==='#uebung')location.replace('#training')}};
-$('dX').onclick=closeOvUI;$('dX2').onclick=closeOvUI;$('ov').onclick=e=>{if(!e.target.closest('.sheet'))closeOvUI()};
+$('dX').onclick=closeOvUI;$('dX2').onclick=closeOvUI;$('ov').onclick=e=>{if(e.target===e.currentTarget||e.target.classList.contains('ovhint'))closeOvUI()};
 
 function view(v){
  $('vPlan').hidden=v!=='plan';$('vLib').hidden=v!=='lib';$('vHist').hidden=v!=='hist';$('gobar').hidden=v!=='plan';
