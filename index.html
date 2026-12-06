@@ -85,7 +85,37 @@ input[type=range]{accent-color:var(--mat);width:160px;height:44px}
 .testrow{display:flex;flex-wrap:wrap;gap:6px}
 .testrow .chip{min-height:44px;padding:8px 14px;font-size:15px}
 /* Übungen */
-.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.libg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.libh{font-size:28px;margin:26px 0 12px}.libh:first-child{margin-top:4px}
+/* Ausgewogenheit */
+.cov{margin:18px 0 0;padding:14px 16px;border-radius:16px;background:var(--woodl)}
+.covhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.covhd b{font:700 22px "Barlow Condensed",sans-serif}.covhd span{font:700 20px "Barlow Condensed",sans-serif;color:var(--mute)}
+.cov.full .covhd span{color:#2f9e5b}
+.covbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:10px 0 6px}
+.seg6{border:0;background:none;padding:0;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-height:44px;text-align:center}
+.seg6 i{display:block;height:14px;border-radius:7px;background:var(--panel);border:1.5px solid var(--rule);transition:background .3s}
+.seg6.on i{background:var(--mat);border-color:var(--mat)}
+.cov.full .seg6 i{background:#2f9e5b;border-color:#2f9e5b}
+.seg6 span{font-size:12px;line-height:1.15;font-weight:600;color:var(--mute)}
+.seg6.on span{color:var(--ink)}
+.covtxt{margin:6px 0 0;font-size:15px}
+.miss{border:1.5px dashed var(--red);background:var(--panel);color:var(--red);border-radius:999px;padding:4px 12px;min-height:36px;font-weight:700;font-size:14px;margin:3px 2px}
+.cattabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:thin}
+.ctab{flex:none;border:1.5px solid var(--rule);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ctab small{opacity:.55;font-weight:600}
+.ctab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctab em{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+.adder{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.addc{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 8px 6px 6px;border-radius:14px;border:1.5px solid var(--rule);background:var(--panel)}
+.addc.in{opacity:.6}
+.addfig{border:0;padding:0;background:var(--woodl);border-radius:10px;width:64px;height:52px;color:var(--ink)}
+.addfig .af{display:block;width:100%;height:100%}
+.nm2{border:0;background:none;padding:0;font-weight:700;font-size:16px;text-align:left;min-height:28px;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.tags span{font-size:12px;font-weight:600;color:var(--mute);background:var(--woodl);border-radius:6px;padding:1px 6px}
+.addb{border:0;width:48px;height:48px;border-radius:50%;background:var(--mat);color:#fff;font-size:28px;font-weight:600;line-height:1}
+.inplan{font-size:13px;font-weight:700;color:var(--mute);padding-right:6px}
 .ex{border:1px solid var(--rule);background:var(--panel);border-radius:18px;padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column}
 .ex:hover{border-color:var(--mat)}
 .ex .stage{height:150px;background:linear-gradient(to bottom,transparent 82%,var(--woodl) 82%);color:var(--ink)}
@@ -203,8 +233,10 @@ details p{margin:6px 0 0}
     <p class="sub">Vorlage wählen oder selbst zusammenstellen. Den Namen antippen, um die Übung erklärt zu bekommen.</p>
     <div class="chips" id="presets" style="margin-bottom:16px"></div>
     <ol class="plan" id="plan"></ol>
-    <h3 style="font-size:19px;margin-bottom:8px">Übung hinzufügen</h3>
-    <div class="chips" id="adder"></div>
+    <div class="cov" id="cov"></div>
+    <h3 style="font-size:22px;margin:22px 0 8px" id="addh">Übung hinzufügen</h3>
+    <div class="cattabs" id="cattabs" role="tablist"></div>
+    <div class="adder" id="adder"></div>
    </div>
    <div>
     <div class="sum">
@@ -373,15 +405,120 @@ const EX=[
      s:{n:'Einbeinig auf der Stufe',d:'Auf einer Treppenstufe, Ferse hängt über die Kante, ein Bein. Halbzeit: Seite wechseln.',sides:1}},
  tips:['Hier darf und soll die Ferse abheben – das ist die Übung.','Hoch bis ganz auf die Fußballen.','Langsam ablassen, nicht fallen lassen.'],
  errs:['Hochwippen mit Schwung.','Auf die Außenkante der Füße kippen.'],
- faq:[['Warum Waden?','Starke Waden helfen beim Treppensteigen, beim Gleichgewicht und schützen die Sprunggelenke.']]}
+ faq:[['Warum Waden?','Starke Waden helfen beim Treppensteigen, beim Gleichgewicht und schützen die Sprunggelenke.']]},
+{id:'crunch',name:'Crunch',mus:'Gerade Bauchmuskeln',per:2400,
+ poses:[{H:[40,140],N:[53,143],P:[98,143],E:[58,128],W:[42,134],K:[126,118],A:[136,147],T:[148,150]},
+        {H:[52,119],N:[63,127],P:[98,143],E:[68,111],W:[52,120],K:[126,118],A:[136,147],T:[148,150]}],
+ lv:{l:{n:'Hände zu den Knien',d:'Rückenlage, Füße aufgestellt. Mit den Händen Richtung Knie rutschen und dabei nur Kopf und Schultern leicht anheben.'},
+     m:{n:'Klassischer Crunch',d:'Hände locker an den Schläfen. Oberen Rücken einrollen, bis die Schulterblätter abheben, kurz halten, langsam ablegen.'},
+     s:{n:'Crunch mit Beinen in der Luft',d:'Beine angewinkelt in der Luft (Knie über der Hüfte), dann crunchen. Kein Schwung.'}},
+ tips:['Zwischen Kinn und Brust passt eine Faust.','Hände stützen nur den Kopf, sie ziehen nicht.','Unterer Rücken bleibt am Boden.','Hoch ausatmen, runter einatmen.'],
+ errs:['Am Nacken ziehen.','Mit Schwung hochreißen.','Ganz hochkommen bis zum Sitzen – das macht die Hüfte, nicht der Bauch.'],
+ faq:[['Mir tut der Nacken weh.','Hände unter den Hinterkopf, Blick zur Decke, Kinn nicht auf die Brust pressen. Oder die leichte Variante mit Händen zu den Knien.']]},
+{id:'deadbug',name:'Toter Käfer',mus:'Tiefe Bauchmuskeln, Rumpfstabilität',per:3000,
+ poses:[{H:[40,140],N:[53,143],P:[98,143],E:[54,120],W:[55,98],K:[98,111],A:[128,111],T:[134,106],E2:[50,120],W2:[51,98],K2:[95,111],A2:[125,111],T2:[131,106]},
+        {H:[40,140],N:[53,143],P:[98,143],E:[54,120],W:[55,98],K:[128,136],A:[158,132],T:[162,125],E2:[32,136],W2:[12,138],K2:[95,111],A2:[125,111],T2:[131,106]}],
+ lv:{l:{n:'Nur die Beine',d:'Rückenlage, Arme zur Decke, Knie über der Hüfte. Abwechselnd eine Ferse Richtung Boden tippen.'},
+     m:{n:'Arm und Bein diagonal',d:'Gleichzeitig ein Bein lang machen und den anderen Arm nach hinten über den Kopf. Zurück, Seite wechseln.'},
+     s:{n:'Langsam mit Halten',d:'Wie normal, aber 3 Sekunden ausstrecken und gestreckt kurz über dem Boden halten.'}},
+ tips:['Der untere Rücken bleibt die ganze Zeit am Boden.','Langsam – das ist keine Strampelübung.','Ausatmen beim Ausstrecken.'],
+ errs:['Hohlkreuz beim Ausstrecken.','Zu schnell, mit Schwung.'],
+ faq:[['Warum heißt das so?','Weil du aussiehst wie ein Käfer auf dem Rücken. Die Übung ist aber eine der besten für einen stabilen, rückenfreundlichen Bauch.']]},
+{id:'climber',name:'Bergsteiger',mus:'Kreislauf, Bauch, Schultern',per:1000,
+ poses:[{H:[143,99],N:[132,104],P:[95,120],E:[132,127],W:[132,150],K:[68,132],A:[42,143],T:[37,150],K2:[63,131],A2:[37,142],T2:[32,149]},
+        {H:[143,99],N:[132,104],P:[95,118],E:[132,127],W:[132,150],K:[118,128],A:[94,138],T:[98,146],K2:[63,131],A2:[37,142],T2:[32,149]}],
+ lv:{l:{n:'Langsam, Hände erhöht',d:'Hände auf einer Stuhlkante oder Treppenstufe, abwechselnd ein Knie Richtung Brust ziehen. Ruhiges Tempo.'},
+     m:{n:'Bergsteiger am Boden',d:'Liegestützposition, abwechselnd die Knie Richtung Brust ziehen. Zügig, aber kontrolliert.'},
+     s:{n:'Schnelle Bergsteiger',d:'Hohes Tempo, als würdest du rennen. Die Hüfte bleibt trotzdem unten.'}},
+ tips:['Hände unter den Schultern.','Hüfte bleibt auf Höhe der Schultern – kein Po in die Luft.','Bauch fest.'],
+ errs:['Po ragt nach oben.','Schultern rutschen hinter die Hände.'],
+ faq:[['Puh, ist das anstrengend.','Ja, der Puls geht schnell hoch. Mach die leichte Variante und steigere das Tempo erst mit der Zeit.']]},
+{id:'superman',name:'Superman',mus:'Rückenstrecker, Po, Schultern',per:2800,
+ poses:[{H:[150,141],N:[138,144],P:[92,145],E:[160,146],W:[181,146],K:[64,146],A:[37,146],T:[31,150]},
+        {H:[151,133],N:[138,138],P:[92,146],E:[160,134],W:[182,128],K:[64,142],A:[37,136],T:[30,138]}],
+ lv:{l:{n:'Nur Arme',d:'Bauchlage, Arme nach vorn. Arme und Brust ein paar Zentimeter anheben, die Beine bleiben liegen.'},
+     m:{n:'Arme und Beine',d:'Arme, Brust und Beine gleichzeitig leicht anheben, 2 Sekunden halten, ablegen.'},
+     s:{n:'Schwimmer',d:'In der Superman-Position bleiben und Arme und Beine wechselseitig flattern lassen wie beim Kraulen.'}},
+ tips:['Nur wenige Zentimeter hoch – es geht nicht um Höhe.','Blick bleibt zum Boden, Nacken lang.','Po anspannen.'],
+ errs:['Kopf in den Nacken werfen.','Mit Schwung hochschnellen.'],
+ faq:[['Ist das gut bei Rückenschmerzen?','Für viele ja, weil es die Rückenstrecker kräftigt. Bei akuten Beschwerden aber erst ärztlich abklären und nur die leichte Variante.']]},
+{id:'goodmorning',name:'Hüftbeuge',mus:'Unterer Rücken, Po, hintere Oberschenkel',per:2800,
+ poses:[{H:[100,28],N:[100,41],P:[100,84],E:[114,34],W:[104,28],K:[100,116],A:[100,147],T:[112,150]},
+        {H:[143,60],N:[132,65],P:[92,86],E:[146,52],W:[140,60],K:[103,117],A:[100,147],T:[112,150]}],
+ lv:{l:{n:'Hände an die Oberschenkel',d:'Hände an die Oberschenkel, mit geradem Rücken nach vorn beugen und die Hände Richtung Knie gleiten lassen.'},
+     m:{n:'Hände am Kopf',d:'Hände an den Hinterkopf, Knie leicht gebeugt. Po nach hinten schieben, Oberkörper nach vorn, bis du hinten im Bein Zug spürst. Wieder aufrichten.'},
+     s:{n:'Einbeinig',d:'Auf einem Bein, das andere Bein geht beim Vorbeugen gestreckt nach hinten. Halbzeit: Seite wechseln.',sides:1}},
+ tips:['Bewegung kommt aus der Hüfte, nicht aus dem Rücken.','Rücken bleibt gerade wie ein Brett.','Po nach hinten, als würdest du eine Tür mit dem Po schließen.'],
+ errs:['Rundrücken.','Knie durchgedrückt.'],
+ faq:[['Wofür ist die gut?','Für alles, wo du dich bückst: Wäschekorb, Getränkekiste, Kind. Wer das Beugen aus der Hüfte lernt, schont den Rücken.']]},
+{id:'dips',name:'Stuhl-Dips',mus:'Trizeps, Schultern, Brust',per:2600,prop:'<path d="M28 68V151M28 104H76M72 104V151" fill="none" stroke="var(--prop)" stroke-width="5" stroke-linecap="round"/>',
+ poses:[{H:[81,65],N:[80,78],P:[86,120],E:[77,90],W:[74,102],K:[118,118],A:[132,147],T:[144,150]},
+        {H:[86,87],N:[84,100],P:[90,138],E:[62,92],W:[74,102],K:[120,124],A:[132,147],T:[144,150]}],
+ lv:{l:{n:'Füße nah, Knie gebeugt',d:'Hände auf der Stuhlkante, Füße nah am Stuhl. Nur ein Stück runter, die Beine helfen mit.'},
+     m:{n:'Klassische Dips',d:'Füße etwas weiter vorn. Ellbogen nach hinten beugen, bis die Oberarme fast waagerecht sind, wieder hochdrücken.'},
+     s:{n:'Beine gestreckt',d:'Beine lang, Fersen am Boden. Später: Füße auf einen zweiten Stuhl.'}},
+ tips:['Stabilen Stuhl nehmen, am besten an die Wand stellen.','Ellbogen zeigen nach hinten, nicht nach außen.','Rücken nah am Stuhl.','Schultern weg von den Ohren.'],
+ errs:['Zu tief, bis es in der Schulter zieht.','Ellbogen klappen zur Seite.'],
+ faq:[['Es zieht vorn in der Schulter.','Weniger tief gehen. Die Oberarme müssen nicht unter die Waagerechte.']]},
+{id:'wallangel',name:'Wand-Engel',mus:'Oberer Rücken, Schultern, Haltung',per:3200,
+ poses:[{front:1,H:[100,28],N:[100,42],S:[91,46],S2:[109,46],P:[100,88],E:[78,48],W:[80,26],E2:[122,48],W2:[120,26],K:[96,118],A:[95,147],T:[88,150],K2:[104,118],A2:[105,147],T2:[112,150]},
+        {front:1,H:[100,28],N:[100,42],S:[91,46],S2:[109,46],P:[100,88],E:[82,26],W:[76,6],E2:[118,26],W2:[124,6],K:[96,118],A:[95,147],T:[88,150],K2:[104,118],A2:[105,147],T2:[112,150]}],
+ lv:{l:{n:'Frei stehend',d:'Arme wie ein W neben den Kopf, Ellbogen auf Schulterhöhe. Langsam nach oben zum Y schieben und zurück.'},
+     m:{n:'An der Wand',d:'Rücken, Hinterkopf und Po an die Wand. Arme in W-Form an die Wand und langsam nach oben schieben, ohne dass sie sich lösen.'},
+     s:{n:'An der Wand, langsam mit Halten',d:'Wie an der Wand, aber oben und unten je 3 Sekunden halten.'}},
+ tips:['Schultern bleiben unten, weg von den Ohren.','Bauch leicht anspannen, kein Hohlkreuz.','Langsam – es geht um Beweglichkeit.'],
+ errs:['Hohlkreuz, damit die Arme an die Wand kommen.','Schultern ziehen hoch.'],
+ faq:[['Meine Arme kommen nicht an die Wand.','Völlig normal, wenn man viel sitzt. Mach nur so weit, wie es geht. Das wird mit der Zeit besser.']]},
+{id:'donkey',name:'Eselstritt',mus:'Po',per:2400,
+ poses:[{H:[152,100],N:[140,106],P:[92,114],E:[140,128],W:[140,150],K:[92,146],A:[60,148],T:[54,150],K2:[90,146],A2:[58,148],T2:[52,150]},
+        {H:[152,100],N:[140,106],P:[92,114],E:[140,128],W:[140,150],K:[64,100],A:[64,70],T:[58,66],K2:[90,146],A2:[58,148],T2:[52,150]}],
+ lv:{l:{n:'Kleine Bewegung',d:'Vierfüßlerstand. Ein Bein mit gebeugtem Knie nur ein kleines Stück nach oben drücken. Halbzeit: Seite wechseln.',sides:1},
+     m:{n:'Eselstritt',d:'Fußsohle Richtung Decke drücken, bis der Oberschenkel waagerecht ist. Oben Po fest anspannen. Halbzeit: Seite wechseln.',sides:1},
+     s:{n:'Mit Halten oben',d:'Oben 2 Sekunden halten und leicht nachpulsieren. Halbzeit: Seite wechseln.',sides:1}},
+ tips:['Rücken bleibt gerade, kein Hohlkreuz.','Die Bewegung kommt aus dem Po.','Hüfte bleibt parallel zum Boden.'],
+ errs:['Bein zu hoch, Rücken biegt durch.','Hüfte dreht auf.'],
+ faq:[['Ich spüre es im Rücken statt im Po.','Bein weniger hoch, Bauch anspannen. Es reicht, bis der Oberschenkel waagerecht ist.']]},
+{id:'sidelift',name:'Seitliches Beinheben',mus:'Seitlicher Po, Hüfte',per:2400,
+ poses:[{H:[30,138],N:[44,140],P:[92,140],E:[60,132],W:[66,148],E2:[30,148],W2:[16,148],K:[124,140],A:[156,142],T:[160,135],K2:[124,146],A2:[156,148],T2:[160,141]},
+        {H:[30,138],N:[44,140],P:[92,140],E:[60,132],W:[66,148],E2:[30,148],W2:[16,148],K:[122,124],A:[150,108],T:[154,100],K2:[124,146],A2:[156,148],T2:[160,141]}],
+ lv:{l:{n:'Unteres Knie gebeugt',d:'Seitenlage, unteres Bein angewinkelt für mehr Halt. Oberes Bein gestreckt anheben und langsam senken. Halbzeit: Seite wechseln.',sides:1},
+     m:{n:'Beide Beine gestreckt',d:'Seitenlage, Körper in einer Linie. Oberes Bein heben, Fußspitze zeigt nach vorn, nicht zur Decke. Halbzeit: Seite wechseln.',sides:1},
+     s:{n:'Mit Halten oben',d:'Oben 2 Sekunden halten, ganz langsam ablassen. Halbzeit: Seite wechseln.',sides:1}},
+ tips:['Fußspitze zeigt nach vorn, die Ferse führt.','Nicht nach hinten wegkippen.','Nur so hoch, wie die Hüfte stabil bleibt.'],
+ errs:['Fußspitze zeigt zur Decke – dann arbeitet der Oberschenkel statt dem Po.','Bein schwingt mit Schwung.'],
+ faq:[['Wofür ist das gut?','Der seitliche Po stabilisiert Becken und Knie beim Gehen und Treppensteigen.']]},
+{id:'sumo',name:'Sumo-Kniebeuge',mus:'Innenseite der Oberschenkel, Po',per:2600,
+ poses:[{front:1,H:[100,28],N:[100,42],S:[91,46],S2:[109,46],P:[100,88],E:[88,66],W:[98,58],E2:[112,66],W2:[102,58],K:[84,118],A:[76,147],T:[68,150],K2:[116,118],A2:[124,147],T2:[132,150]},
+        {front:1,H:[100,52],N:[100,66],S:[91,70],S2:[109,70],P:[100,112],E:[88,90],W:[98,82],E2:[112,90],W2:[102,82],K:[72,118],A:[76,147],T:[68,150],K2:[128,118],A2:[124,147],T2:[132,150]}],
+ lv:{l:{n:'Halbe Tiefe',d:'Breiter Stand, Fußspitzen nach außen. Nur halb runter, Hände vor der Brust.'},
+     m:{n:'Sumo-Kniebeuge',d:'Breiter Stand, Fußspitzen etwa 45° nach außen. Runter, bis die Oberschenkel fast waagerecht sind, Knie schieben nach außen.'},
+     s:{n:'Mit Pause und Fersenheben',d:'Unten 2 Sekunden halten, beim Hochkommen auf die Zehenspitzen.'}},
+ tips:['Knie zeigen in Richtung der Fußspitzen – also nach außen.','Fersen bleiben unten.','Oberkörper aufrecht.'],
+ errs:['Knie fallen nach innen.','Oberkörper kippt nach vorn.'],
+ faq:[['Darf die Ferse hier abheben?','Nein, wie bei der normalen Kniebeuge bleiben die Fersen unten. Nur in der schweren Variante kommst du oben bewusst auf die Zehen.']]},
+{id:'knees',name:'Knieheben',mus:'Kreislauf, Hüftbeuger, Bauch',per:900,
+ poses:[{H:[100,28],N:[100,41],P:[100,84],E:[108,60],W:[118,48],E2:[90,62],W2:[84,78],K:[100,116],A:[100,147],T:[112,150],K2:[99,116],A2:[99,147],T2:[111,150]},
+        {H:[100,28],N:[100,41],P:[100,84],E:[92,62],W:[86,78],E2:[106,60],W2:[116,48],K:[126,86],A:[124,118],T:[134,122],K2:[99,116],A2:[99,147],T2:[111,150]}],
+ lv:{l:{n:'Marschieren',d:'Auf der Stelle gehen und die Knie dabei bewusst hochziehen. Arme schwingen mit.'},
+     m:{n:'Knieheben im Laufschritt',d:'Auf der Stelle laufen und die Knie bis etwa Hüfthöhe ziehen.'},
+     s:{n:'Schnelles Knieheben',d:'So schnell wie möglich, Knie hoch, leise auf den Fußballen landen.'}},
+ tips:['Oberkörper aufrecht, nicht nach hinten lehnen.','Arme arbeiten mit.','Leise landen.'],
+ errs:['Rücklage.','Laut auf den Fersen landen.'],
+ faq:[['Ich wohne nicht im Erdgeschoss.','Dann marschieren statt laufen – das ist leise und bringt den Kreislauf trotzdem in Schwung.']]}
 ];
 const byId=Object.fromEntries(EX.map(e=>[e.id,e]));
+const CATS=[['beine','Beine'],['po','Po & Hüfte'],['oben','Brust & Arme'],['ruecken','Rücken'],['bauch','Bauch'],['kreislauf','Kreislauf']];
+const CN=Object.fromEntries(CATS);
+const CAT={squat:['beine','po'],pushup:['oben','bauch'],lunge:['beine','po'],plank:['bauch'],bridge:['po','ruecken'],jacks:['kreislauf'],wall:['beine'],birddog:['ruecken','bauch'],calf:['beine'],
+ crunch:['bauch'],deadbug:['bauch'],climber:['kreislauf','bauch'],superman:['ruecken'],goodmorning:['ruecken','po'],dips:['oben'],wallangel:['ruecken','oben'],donkey:['po'],sidelift:['po'],sumo:['beine','po'],knees:['kreislauf']};
+EX.forEach(e=>e.cat=CAT[e.id]);
 
 const PRESETS=[
  {n:'Sanfter Einstieg',work:20,rest:40,sets:2,order:'block',plan:[['squat','l'],['pushup','l'],['bridge','l'],['plank','l'],['calf','l']]},
  {n:'Klassiker 30/30',work:30,rest:30,sets:2,order:'block',plan:[['squat','m'],['pushup','l'],['lunge','l'],['plank','m'],['bridge','m']]},
  {n:'Ganzkörper-Zirkel',work:40,rest:20,sets:3,order:'circuit',plan:[['jacks','m'],['squat','m'],['pushup','m'],['lunge','m'],['birddog','m'],['wall','m']]},
- {n:'Rücken & Büro',work:30,rest:30,sets:2,order:'block',plan:[['birddog','l'],['bridge','m'],['plank','l'],['wall','l']]}
+ {n:'Rücken & Büro',work:30,rest:30,sets:2,order:'block',plan:[['wallangel','l'],['birddog','l'],['superman','l'],['bridge','m'],['deadbug','l']]},
+ {n:'Alles dabei',work:30,rest:30,sets:2,order:'circuit',plan:[['knees','l'],['squat','l'],['pushup','l'],['superman','l'],['bridge','l'],['deadbug','l']]}
 ];
 
 /* ---------- Zustand ---------- */
@@ -468,18 +605,18 @@ function renderSettings(){
  $('tTicks').checked=S.ticks;$('tVoice').checked=S.voice;$('tVib').checked=S.vib;$('vol').value=S.vol;
 }
 /* ---------- Trainer-Check ---------- */
-const GRP={squat:['beine'],lunge:['beine'],wall:['beine'],calf:['beine'],pushup:['oben'],plank:['rumpf'],birddog:['ruecken','rumpf'],bridge:['ruecken','po'],jacks:['kreislauf']};
-const GN={beine:'Beine',oben:'Oberkörper',rumpf:'Rumpf',ruecken:'Rücken'};
+const GRP=CAT,GN=CN;
 function coach(){
  const P=S.plan;if(!P.length)return null;
  const has=g=>P.some(p=>GRP[p.id].includes(g)),notInPlan=id=>!P.some(p=>p.id===id);
  const N=[],add=(t,txt,fx,fl)=>N.push({t,txt,fx,fl});
  const tot=steps().reduce((a,x)=>a+x.d,0),hard=P.filter(p=>p.lv==='s').length,easy=P.every(p=>p.lv==='l');
- if(has('oben')&&!has('ruecken')){const id=notInPlan('birddog')?'birddog':'bridge';add('warn','Du trainierst Brust und Schultern, aber nichts für den Rücken. Das ist einseitig und zieht die Schultern auf Dauer nach vorn. Nimm eine Rückenübung als Ausgleich dazu.','add:'+id,'+ '+byId[id].name)}
- if(!has('oben')&&!has('rumpf')&&!has('ruecken')&&has('beine'))add('warn','Nur Beine. Die freuen sich, aber der Rest schläft. Ergänze etwas für Oberkörper oder Rumpf.','add:pushup','+ Liegestütze (leicht)');
+ if(has('oben')&&!has('ruecken')){const id=notInPlan('birddog')?'birddog':'superman';add('warn','Du trainierst Brust und Schultern, aber nichts für den Rücken. Das ist einseitig und zieht die Schultern auf Dauer nach vorn. Nimm eine Rückenübung als Ausgleich dazu.','add:'+id,'+ '+byId[id].name)}
+ if(!has('oben')&&!has('bauch')&&!has('ruecken')&&has('beine'))add('warn','Nur Unterkörper. Die Beine freuen sich, aber der Rest schläft. Ergänze etwas für Oberkörper, Bauch oder Rücken.','add:pushup','+ Liegestütze (leicht)');
  else if(!has('oben'))add('tip','Für Brust, Schultern und Arme ist nichts drin. Knie-Liegestütze wären ein guter Einstieg.','add:pushup','+ Liegestütze (leicht)');
  if(has('oben')&&!has('beine'))add('tip','Die Beine sind die größten Muskeln. Eine Kniebeuge bringt am meisten für deinen Alltag.','add:squat','+ Kniebeuge (leicht)');
- if(!has('rumpf')&&has('oben')&&has('beine'))add('tip','Für den Rumpf fehlt noch etwas. Der Unterarmstütz hält dir den Rücken stabil.','add:plank','+ Unterarmstütz (leicht)');
+ if(!has('bauch')&&has('oben')&&has('beine'))add('tip','Für den Bauch fehlt noch etwas. Ein starker Bauch hält dir den Rücken stabil.','add:plank','+ Unterarmstütz (leicht)');
+ if(has('bauch')&&!has('ruecken')&&!has('oben'))add('tip','Bauch ohne Rücken ist einseitig. Gönn dem Rücken eine Gegenübung.','add:'+(notInPlan('superman')?'superman':'birddog'),'+ '+byId[notInPlan('superman')?'superman':'birddog'].name);
  if(S.order==='block'&&S.sets>1)for(let i=1;i<P.length;i++)if(GRP[P[i].id][0]==='beine'&&GRP[P[i-1].id][0]==='beine'){add('tip',`${byId[P[i-1].id].name} und ${byId[P[i].id].name} beanspruchen beide die Beine, direkt hintereinander. Im Zirkel verteilt sich die Belastung besser.`,'order:circuit','Auf Zirkel stellen');break}
  const ji=P.findIndex(p=>p.id==='jacks');if(ji>0)add('tip','Der Hampelmann wärmt gut auf. Am Anfang bringt er mehr.','first:jacks','Nach vorn holen');
  if(S.work>=S.rest*2&&!easy)add('warn',`${S.work} s Belastung und nur ${S.rest} s Pause ist sportlich. Für Einsteiger gilt: ungefähr so viel Pause wie Belastung.`,'rest:'+Math.min(60,Math.round(S.work/5)*5),'Pause auf '+Math.min(60,Math.round(S.work/5)*5)+' s');
@@ -489,7 +626,7 @@ function coach(){
  const bad=N.filter(n=>n.t==='warn').length,tips=N.length-bad;
  const covered=Object.keys(GN).filter(has).map(g=>GN[g]);
  if(!N.length){
-  add('good',covered.length===4?'Beine, Oberkörper, Rumpf und Rücken sind dabei. Ausgewogener geht es kaum.':'Die Mischung passt zu deinen Einstellungen.');
+  add('good',covered.length===6?'Alle sechs Bereiche sind dabei. Ausgewogener geht es nicht.':covered.join(', ')+' sind dabei. Die Mischung passt.');
   if(S.rest>=S.work)add('good','Genug Pause, um sauber zu bleiben. Perfekt für den Einstieg.');
   else add('good',`${S.work}/${S.rest} ist knackig, passt aber zu deinen Stufen.`);
   if(tot<=6*60)add('good',`Mit ${mmss(tot)} kurz und schmerzlos. Hauptsache, du machst es regelmäßig.`);
@@ -511,6 +648,26 @@ function applyFix(f){
  S.dirty=true;renderSettings();renderPlan();
 }
 function renderCoach(){const c=coach();$('coach').innerHTML=c?coachHTML(c):''}
+let CUR='';
+function covState(){const got=new Set(S.plan.flatMap(p=>CAT[p.id]));return CATS.map(([k,n])=>({k,n,on:got.has(k)}))}
+function renderCov(){
+ const c=covState(),n=c.filter(x=>x.on).length,miss=c.filter(x=>!x.on);
+ $('cov').className='cov'+(n===6?' full':'');
+ $('cov').innerHTML=`<div class="covhd"><b>Ausgewogenheit</b><span>${n} von 6</span></div>
+ <div class="covbar" role="img" aria-label="${n} von 6 Bereichen abgedeckt">${c.map(x=>`<button class="seg6 ${x.on?'on':''}" data-cat="${x.k}" title="${esc(x.n)}"><i></i><span>${esc(x.n)}</span></button>`).join('')}</div>
+ <p class="covtxt">${n===6?'Komplett! Alles dabei, was in ein rundes Training gehört.':n===0?'Füg Übungen hinzu – die Leiste füllt sich mit jedem Bereich, den du abdeckst.':'Es fehlt noch: '+miss.map(x=>`<button class="miss" data-cat="${x.k}">${esc(x.n)}</button>`).join(' ')}</p>`;
+}
+function renderAdder(){
+ const c=covState();
+ if(!CUR)CUR=(c.find(x=>!x.on)||{k:'all'}).k;
+ const tabs=[['all','Alle'],...CATS];
+ $('cattabs').innerHTML=tabs.map(([k,n])=>{const st=c.find(x=>x.k===k);return `<button role="tab" aria-selected="${k===CUR}" class="ctab ${k===CUR?'on':''}" data-cat="${k}">${st&&!st.on?'<em></em>':''}${esc(n)} <small>${k==='all'?EX.length:EX.filter(e=>e.cat.includes(k)).length}</small></button>`}).join('');
+ const list=EX.filter(e=>CUR==='all'||e.cat.includes(CUR)).sort((a,b)=>(a.cat[0]===CUR?0:1)-(b.cat[0]===CUR?0:1));
+ $('adder').innerHTML=list.map(e=>{const inP=S.plan.some(p=>p.id===e.id);return `<div class="addc ${inP?'in':''}"><button class="addfig" data-open="${e.id}" data-lv="l" aria-label="${esc(e.name)} erklärt"><span class="af" data-af="${e.id}"></span></button>
+  <div class="addt"><button class="nm2" data-open="${e.id}" data-lv="l">${esc(e.name)}</button><div class="tags">${e.cat.map(k=>`<span>${esc(CN[k])}</span>`).join('')}</div></div>
+  ${inP?'<span class="inplan">Im Plan</span>':`<button class="addb" data-add="${e.id}" aria-label="${esc(e.name)} hinzufügen">+</button>`}</div>`}).join('');
+ list.forEach(e=>mount(document.querySelector(`[data-af="${e.id}"]`),e.id,'l',false));
+}
 function renderPlan(){
  const P=S.plan;
  $('presets').innerHTML=PRESETS.map((p,i)=>`<button class="chip" data-p="${i}">${esc(p.n)} <span style="opacity:.6;font-weight:500">${p.work}/${p.rest}</span></button>`).join('');
@@ -520,8 +677,7 @@ function renderPlan(){
   <div class="ctl"><button class="ic" data-mv="${i}" data-d="-1" ${i?'':'disabled'} aria-label="nach oben">↑</button><button class="ic" data-mv="${i}" data-d="1" ${i<P.length-1?'':'disabled'} aria-label="nach unten">↓</button><button class="ic" data-rm="${i}" aria-label="entfernen">✕</button></div></li>`).join('')
   :'<li class="empty">Noch leer. Füg unten eine Übung hinzu oder nimm eine Vorlage.</li>';
  P.forEach((p,i)=>mount(document.querySelector(`[data-f="${i}"]`),p.id,p.lv,false));
- const left=EX.filter(e=>!P.some(p=>p.id===e.id));
- $('adder').innerHTML=left.length?left.map(e=>`<button class="chip" data-add="${e.id}">+ ${esc(e.name)}</button>`).join(''):'<span class="sub">Alle Übungen sind drin. Ambitioniert.</span>';
+ renderCov();renderAdder();
  const st=steps(),tot=st.reduce((a,s)=>a+s.d,0),n=st.filter(s=>s.t==='work').length;
  $('total').textContent=mmss(tot);
  $('sumtxt').textContent=n?`${n} Intervalle à ${S.work} s, ${S.rest} s Pause, inkl. ${S.prep} s Vorlauf`:'Noch keine Übung im Plan';
@@ -531,13 +687,14 @@ function renderPlan(){
 }
 $('vPlan').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(!d.p&&!d.open&&!d.s&&b.id!=='go')S.dirty=true;
+ if(!d.p&&!d.open&&!d.s&&!d.cat&&b.id!=='go')S.dirty=true;
  if(d.fx)applyFix(d.fx);
  else if(d.p){S.dirty=false;const p=PRESETS[d.p];Object.assign(S,{work:p.work,rest:p.rest,sets:p.sets,order:p.order,plan:p.plan.map(([id,lv])=>({id,lv}))});renderSettings();renderPlan()}
  else if(d.l){S.plan[d.i].lv=d.l;renderPlan()}
  else if(d.mv){const i=+d.mv,j=i+ +d.d;[S.plan[i],S.plan[j]]=[S.plan[j],S.plan[i]];renderPlan()}
  else if(d.rm){S.plan.splice(+d.rm,1);renderPlan()}
  else if(d.add){S.plan.push({id:d.add,lv:'l'});renderPlan()}
+ else if(d.cat){const fromBar=!b.classList.contains('ctab');CUR=d.cat;renderAdder();if(fromBar)$('addh').scrollIntoView({behavior:'smooth',block:'start'})}
  else if(d.open)openEx(d.open,d.lv);
  else if(d.s)play(d.s);
  else if(b.closest('.step')){const k=b.closest('.step').dataset.k,[lo,hi,st]=LIM[k];S[k]=Math.min(hi,Math.max(lo,S[k]+st*d.d));renderSettings();renderPlan()}
@@ -558,7 +715,7 @@ function renderStats(){
 }
 
 /* ---------- Bibliothek ---------- */
-$('lib').innerHTML=EX.map(e=>`<button class="ex" data-open="${e.id}"><div class="stage" data-lf="${e.id}"></div><div class="t"><h3>${esc(e.name)}</h3><p>${esc(e.mus)}</p></div></button>`).join('');
+$('lib').innerHTML=CATS.map(([k,n])=>`<h3 class="libh">${esc(n)}</h3><div class="libg">${EX.filter(e=>e.cat[0]===k).map(e=>`<button class="ex" data-open="${e.id}"><div class="stage" data-lf="${e.id}"></div><div class="t"><h3>${esc(e.name)}</h3><p>${esc(e.mus)}</p></div></button>`).join('')}</div>`).join('');
 EX.forEach(e=>mount(document.querySelector(`[data-lf="${e.id}"]`),e.id,'m'));
 $('lib').onclick=e=>{const b=e.target.closest('[data-open]');if(b)openEx(b.dataset.open,'m')};
 let cur=null;
