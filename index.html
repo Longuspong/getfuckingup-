@@ -261,6 +261,13 @@ details.fold>.in{padding:0 14px 14px}
 .savebox .ck{display:flex;gap:12px;align-items:flex-start;margin-top:14px;font-weight:600}
 .savebox .ck input{width:26px;height:26px;flex:none;accent-color:var(--red);margin:2px 0 0}
 .savebox .ck small{display:block;font-weight:400;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:8px 2px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;flex:none}.ldot{width:10px;height:10px;border-radius:50%;background:var(--red)}.lbar{width:18px;height:4px;border-radius:2px;background:var(--red)}.lfar{width:18px;height:6px;border-radius:3px;background:var(--ink);opacity:.35}
+ol.how{margin:0 0 6px;padding-left:1.4em}ol.how li{margin:6px 0;padding-left:4px}ol.how li::marker{font:800 18px "Barlow Condensed",sans-serif;color:var(--red)}
+.facts{background:var(--woodl);border-radius:14px;padding:10px 14px;margin:14px 0 4px}.facts p{margin:4px 0}
+.fixit{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+.safe{border-left:4px solid var(--red);background:var(--panel);padding:10px 14px;border-radius:0 12px 12px 0;margin:16px 0 4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -290,7 +297,7 @@ details.fold>.in{padding:0 14px 14px}
     <ol class="plan" id="plan"></ol>
     <div class="chips" style="margin-top:10px"><button class="chip" id="saveP">Plan speichern</button></div>
     <div class="cov" id="cov"></div>
-    <details class="fold" id="addbox"><summary id="addh">+ Übung hinzufügen <small>20 zur Auswahl</small></summary><div class="in">
+    <details class="fold" id="addbox"><summary id="addh">+ Übung hinzufügen <small id="addn"></small></summary><div class="in">
      <div class="cattabs" id="cattabs" role="tablist"></div>
      <div class="adder" id="adder"></div>
     </div></details>
@@ -342,6 +349,7 @@ details.fold>.in{padding:0 14px 14px}
  <div class="dgrid">
   <div>
    <div class="bigstage" id="dFig"></div>
+   <p class="legend"><span><i class="ldot"></i>berührt Boden, Wand oder Stuhl</span><span><i class="lbar"></i>liegt flach auf</span><span><i class="lfar"></i>blass = Arm/Bein auf der anderen Seite</span></p>
    <div class="lvtabs" id="dLv"></div>
    <div class="lvbox" id="dLvBox"></div>
    <button class="chip addbtn" id="dAdd"></button>
@@ -575,12 +583,279 @@ const EX=[
  errs:['Rücklage.','Laut auf den Fersen landen.'],
  faq:[['Ich wohne nicht im Erdgeschoss.','Dann marschieren statt laufen – das ist leise und bringt den Kreislauf trotzdem in Schwung.']]}
 ];
+const CHAIRR='<path d="M150 70V151M150 119H113M116 119V151" fill="none" stroke="var(--prop)" stroke-width="5" stroke-linecap="round"/>';
+const STEP='<rect x="100" y="132" width="60" height="20" rx="3" fill="var(--prop)"/>';
+const FRONT={front:1,H:[100,28],N:[100,42],S:[91,46],S2:[109,46],P:[100,88]};
+EX.push(
+{id:'stepup',name:'Aufsteiger',mus:'Oberschenkel, Po, Gleichgewicht',per:2800,prop:STEP,
+ poses:[{H:[94,30],N:[92,43],P:[88,86],E:[96,64],W:[108,76],K:[114,100],A:[118,130],T:[130,131],K2:[86,118],A2:[84,147],T2:[96,150]},
+        {H:[117,12],N:[116,25],P:[116,68],E:[114,46],W:[116,68],K:[117,100],A:[118,130],T:[130,131],K2:[106,98],A2:[96,124],T2:[104,130]}],
+ lv:{l:{n:'Niedrige Stufe, mit Halt',d:'Unterste Treppenstufe, eine Hand am Geländer. Ein Fuß ganz auf die Stufe, hochdrücken, langsam wieder runter. Halbzeit: Seite wechseln.',sides:1},
+     m:{n:'Aufsteiger frei',d:'Ohne Festhalten. Fuß komplett auf die Stufe, über die Ferse hochdrücken, oben kurz aufrecht stehen, kontrolliert zurück. Halbzeit: Seite wechseln.',sides:1},
+     s:{n:'Mit Knieheben oben',d:'Oben das freie Knie bis Hüfthöhe ziehen, kurz balancieren, dann langsam runter. Halbzeit: Seite wechseln.',sides:1}},
+ tips:['Der ganze Fuß steht auf der Stufe – nicht nur die Zehen.','Drück dich mit dem oberen Bein hoch, nicht mit dem unteren abstoßen.','Knie zeigt Richtung Zehen.','Runter langsamer als hoch.'],
+ errs:['Nur die Fußspitze auf der Stufe.','Mit dem unteren Bein hochspringen.','Knie knickt nach innen.'],
+ fix:['Fuß so weit auf die Stufe, dass die Ferse ganz drauf ist.','Unteren Fuß nur als Stütze sehen – stell dir vor, er wäre aus Papier.','Knie bewusst leicht nach außen über den zweiten Zeh schieben.'],
+ how:['Stell dich vor die unterste Treppenstufe oder eine stabile Kiste (Höhe etwa bis zur Wadenmitte).','Setz einen Fuß komplett auf die Stufe.','Lehn dich leicht nach vorn und drück dich über die Ferse nach oben, bis das Bein gestreckt ist.','Oben kurz aufrecht stehen – das andere Bein kommt mit oder bleibt in der Luft.','Langsam, in etwa 2 Sekunden, mit dem gleichen Bein zurück nach unten.'],
+ feel:'Vorderseite des Oberschenkels und Po des Beins auf der Stufe.',
+ breath:'Hoch ausatmen, runter einatmen.',
+ safe:'Nur auf stabilem Untergrund. Keine Stühle mit Rollen, keine wackligen Hocker.',
+ faq:[['Wie hoch soll die Stufe sein?','Für den Anfang reicht eine normale Treppenstufe (15–20 cm). Höher wird es schwerer und belastet die Knie stärker.'],
+      ['Ich wackle oben.','Gut so – das trainiert das Gleichgewicht. Halt dich anfangs am Geländer fest.']]},
+{id:'sidelunge',name:'Seitlicher Ausfallschritt',mus:'Innen- und Außenseite der Oberschenkel, Po',per:3000,
+ poses:[{...FRONT,E:[88,66],W:[98,58],E2:[112,66],W2:[102,58],K:[86,118],A:[74,147],T:[66,150],K2:[114,118],A2:[126,147],T2:[134,150]},
+        {front:1,H:[86,48],N:[86,62],S:[77,66],S2:[95,66],P:[84,108],E:[74,84],W:[86,78],E2:[98,84],W2:[88,78],K:[60,124],A:[74,147],T:[66,150],K2:[105,128],A2:[126,147],T2:[134,150]}],
+ lv:{l:{n:'Klein und mit Halt',d:'Breiter Stand, Hände auf einer Stuhllehne. Gewicht nur ein Stück zu einer Seite verlagern und das Knie leicht beugen. Halbzeit: Seite wechseln.',sides:1},
+     m:{n:'Seitlicher Ausfallschritt',d:'Breiter Stand. Po nach hinten, ein Knie beugen, das andere Bein bleibt gestreckt. Zurückdrücken. Halbzeit: Seite wechseln.',sides:1},
+     s:{n:'Abwechselnd mit Schwung',d:'Abwechselnd links und rechts, tief runter, kräftig zurück in die Mitte. Kein Seitenwechsel nötig.'}},
+ tips:['Füße parallel oder leicht nach außen.','Po nach hinten schieben, als würdest du dich schräg hinsetzen.','Gebeugtes Knie über den Zehen, nicht davor nach innen.','Beide Fersen bleiben am Boden.','Brust bleibt offen, Blick nach vorn.'],
+ errs:['Knie schiebt weit über die Zehen nach vorn.','Rücken rundet sich.','Ferse des gestreckten Beins hebt ab.'],
+ fix:['Mehr Po nach hinten, weniger Knie nach vorn.','Hände vor die Brust, Brustbein nach vorn schieben.','Stand etwas schmaler, nicht ganz so tief.'],
+ how:['Stell dich breit hin, etwa doppelte Schulterbreite.','Verlagere das Gewicht auf ein Bein und schiebe dabei den Po nach hinten.','Beuge das Knie dieser Seite, das andere Bein bleibt gestreckt – du spürst Zug an der Innenseite.','Geh nur so tief, wie es angenehm ist.','Drück dich über die Ferse zurück in die Mitte.'],
+ feel:'Gebeugtes Bein: Oberschenkel und Po. Gestrecktes Bein: Dehnung an der Innenseite.',
+ breath:'Runter einatmen, zurück ausatmen.',
+ safe:'Bei Leistenproblemen nur klein bewegen.',
+ faq:[['Wofür ist das gut?','Im Alltag bewegen wir uns fast nur nach vorn. Seitliche Bewegungen stärken die Hüfte und machen dich stabiler, z. B. beim Ausweichen oder auf rutschigem Boden.']]},
+{id:'kickback',name:'Stehendes Beinstrecken',mus:'Po, hintere Oberschenkel',per:2400,prop:CHAIRR,
+ poses:[{H:[112,34],N:[108,46],P:[96,88],E:[126,62],W:[148,72],K:[98,118],A:[98,147],T:[110,150],K2:[96,118],A2:[95,147],T2:[107,150]},
+        {H:[118,40],N:[112,52],P:[96,90],E:[130,66],W:[148,72],K:[70,106],A:[44,116],T:[40,124],K2:[98,120],A2:[98,147],T2:[110,150]}],
+ lv:{l:{n:'Kleine Bewegung',d:'An der Stuhllehne festhalten, ein gestrecktes Bein nur ein kleines Stück nach hinten führen. Halbzeit: Seite wechseln.',sides:1},
+     m:{n:'Beinstrecken nach hinten',d:'Oberkörper leicht vor, Bein gestreckt nach hinten-oben führen, oben Po anspannen. Halbzeit: Seite wechseln.',sides:1},
+     s:{n:'Mit Halten oben',d:'Oben 2 Sekunden halten und das Bein langsam senken, ohne es abzusetzen. Halbzeit: Seite wechseln.',sides:1}},
+ tips:['Stabile Stuhllehne, Tisch oder Wand zum Festhalten.','Standbein leicht gebeugt.','Bewegung kommt aus dem Po, nicht aus dem Rücken.','Becken bleibt gerade – nicht aufdrehen.'],
+ errs:['Hohlkreuz, um das Bein höher zu bekommen.','Bein schwingt mit Schwung.'],
+ fix:['Bauch anspannen, Bein nur so hoch, wie das Kreuz ruhig bleibt.','Langsam: 2 Sekunden hoch, 2 Sekunden runter.'],
+ how:['Stell dich vor eine Stuhllehne und halte dich mit beiden Händen fest.','Beuge den Oberkörper leicht nach vorn, Rücken gerade.','Spann den Bauch an.','Führe ein gestrecktes Bein langsam nach hinten-oben, bis du den Po deutlich spürst.','Kurz halten und langsam zurück, Fuß nur antippen.'],
+ feel:'Po des bewegten Beins. Nicht im unteren Rücken.',
+ breath:'Bein hoch ausatmen, runter einatmen.',
+ safe:'Eine gute Alternative, wenn Hinknien oder Vierfüßlerstand unangenehm ist.',
+ faq:[['Warum nicht einfach den Eselstritt?','Gleiches Ziel, aber im Stehen – angenehmer für empfindliche Knie und Handgelenke.']]},
+{id:'wallpush',name:'Wand-Liegestütz',mus:'Brust, Schultern, Arme',per:2600,prop:WALLR,
+ poses:[{H:[95,35],N:[92,48],P:[81,89],E:[112,54],W:[133,60],K:[74,118],A:[66,147],T:[78,150]},
+        {H:[115,42],N:[110,54],P:[92,93],E:[118,72],W:[133,60],K:[79,120],A:[66,147],T:[78,150]}],
+ lv:{l:{n:'Nah an der Wand',d:'Füße nur einen kleinen Schritt von der Wand weg. Hände auf Schulterhöhe, Brust Richtung Wand, wegdrücken.'},
+     m:{n:'Weiter weg',d:'Füße einen großen Schritt weg. Je schräger du stehst, desto schwerer wird es.'},
+     s:{n:'An der Tischkante',d:'Hände auf eine stabile Tischkante oder Küchenarbeitsplatte. Das ist schon nah am Knie-Liegestütz.'}},
+ tips:['Hände etwa schulterbreit auf Schulterhöhe.','Körper bleibt eine gerade Linie – Po nicht nach hinten.','Ellbogen schräg nach hinten unten.','Fersen dürfen sich heben, wenn du weiter weg stehst.'],
+ errs:['Nur Kopf zur Wand, Körper bleibt hinten.','Ellbogen zeigen zur Seite.','Po streckt nach hinten raus.'],
+ fix:['Die Brust führt, nicht die Nase.','Ellbogen etwa 45° zum Körper.','Po und Bauch anspannen, Körper wie ein Brett.'],
+ how:['Stell dich mit dem Gesicht zur Wand, etwa eine Armlänge entfernt.','Leg die Hände in Schulterhöhe flach an die Wand, etwas breiter als die Schultern.','Spann Bauch und Po an – der Körper ist ein Brett.','Beug die Arme, bis die Brust fast die Wand berührt.','Drück dich kräftig zurück, bis die Arme gestreckt sind.'],
+ feel:'Brust, Vorderseite der Schultern, Rückseite der Oberarme.',
+ breath:'Zur Wand einatmen, wegdrücken ausatmen.',
+ safe:'Rutschfeste Schuhe oder barfuß – auf Socken kann man wegrutschen.',
+ faq:[['Ist das nicht zu leicht?','Für viele Einsteiger genau richtig. Wenn 20 saubere Wiederholungen leicht gehen, wechsle zur Tischkante, dann zum Knie-Liegestütz.']]},
+{id:'armcircle',name:'Armkreisen',mus:'Schultern, oberer Rücken',per:900,
+ poses:[{...FRONT,E:[70,47],W:[48,49],E2:[130,47],W2:[152,49],K:[96,118],A:[95,147],T:[88,150],K2:[104,118],A2:[105,147],T2:[112,150]},
+        {...FRONT,E:[70,42],W:[48,38],E2:[130,42],W2:[152,38],K:[96,118],A:[95,147],T:[88,150],K2:[104,118],A2:[105,147],T2:[112,150]}],
+ lv:{l:{n:'Kleine Kreise',d:'Arme seitlich auf Schulterhöhe, kleine Kreise nach vorn. Bei Halbzeit Richtung wechseln.',sides:1},
+     m:{n:'Große Kreise',d:'Größere Kreise, Arme bleiben gestreckt und auf Schulterhöhe. Halbzeit: Richtung wechseln.',sides:1},
+     s:{n:'Mit Wasserflaschen',d:'Eine kleine Wasserflasche in jeder Hand. Langsame, kontrollierte Kreise. Halbzeit: Richtung wechseln.',sides:1}},
+ tips:['Arme gestreckt, auf Schulterhöhe.','Schultern bleiben unten, weg von den Ohren.','Bauch leicht anspannen, kein Hohlkreuz.'],
+ errs:['Arme sinken langsam ab.','Schultern ziehen hoch.'],
+ fix:['Lieber kleinere Kreise und die Arme oben halten.','Bewusst ausatmen und die Schultern sinken lassen.'],
+ how:['Stell dich hüftbreit hin, Knie locker.','Streck die Arme seitlich auf Schulterhöhe aus, Handflächen nach unten.','Mach gleichmäßige Kreise nach vorn.','Bei Halbzeit piept es: Kreise nach hinten.'],
+ feel:'Seitliche Schultern – nach 20 Sekunden brennt es meist ordentlich.',
+ breath:'Ruhig und gleichmäßig weiteratmen.',
+ safe:'Bei Schulterschmerz nur kleine Kreise oder Arme tiefer halten.',
+ faq:[['Das brennt nach kurzer Zeit total.','Normal – die Schultermuskeln sind Ausdauer selten gewohnt. Arme kurz senken, ausschütteln, weiter.']]},
+{id:'catcow',name:'Katze-Kuh',mus:'Beweglichkeit der ganzen Wirbelsäule',per:4200,
+ poses:[{H:[155,92],N:[140,104],P:[92,116],E:[140,128],W:[140,150],K:[92,146],A:[60,148],T:[54,150]},
+        {H:[146,120],N:[138,106],P:[94,108],E:[140,128],W:[140,150],K:[92,146],A:[60,148],T:[54,150]}],
+ lv:{l:{n:'Klein bewegen',d:'Vierfüßlerstand, nur ein kleines Stück rund und wieder lang machen. Gut als Pause zwischen anstrengenden Übungen.'},
+     m:{n:'Katze-Kuh',d:'Rücken langsam ganz rund machen, Kopf sinkt. Dann Brust nach vorn, Blick leicht nach vorn, Rücken sanft durchhängen lassen.'},
+     s:{n:'Mit Halten',d:'In jeder Position 3 Sekunden halten und tief atmen.'}},
+ tips:['Hände unter den Schultern, Knie unter der Hüfte.','Langsam und fließend – das ist keine Kraftübung.','Bewegung Wirbel für Wirbel, vom Steißbein bis zum Kopf.'],
+ errs:['Zu schnell, mit Schwung.','Nacken knickt beim Hochschauen stark ab.'],
+ fix:['Eine Bewegung pro Atemzug.','Nur leicht nach vorn schauen, nicht zur Decke.'],
+ how:['Geh in den Vierfüßlerstand: Hände unter den Schultern, Knie unter der Hüfte.','Ausatmen: Bauchnabel einziehen, Rücken rund wie ein Katzenbuckel, Kopf locker hängen lassen.','Einatmen: Becken kippen, Bauch sinkt sanft Richtung Boden, Brustbein nach vorn, Blick leicht nach vorn.','Langsam hin und her wechseln.'],
+ feel:'Keine Anstrengung, eher ein wohliges Lösen entlang des Rückens.',
+ breath:'Rund werden beim Ausatmen, lang werden beim Einatmen.',
+ safe:'Bei Knieschmerzen ein Kissen unterlegen. Nicht ins Schmerzhafte bewegen.',
+ faq:[['Ist das überhaupt Training?','Ja, Mobilisation. Gerade nach langem Sitzen hilft es dem Rücken enorm – und es ist eine ideale „aktive Pause“.']]},
+{id:'row',name:'Vorgebeugtes Rudern',mus:'Oberer Rücken, hintere Schultern, Bizeps',per:2600,
+ poses:[{H:[134,49],N:[124,57],P:[92,86],E:[124,80],W:[125,102],K:[106,116],A:[100,147],T:[112,150]},
+        {H:[134,49],N:[124,57],P:[92,86],E:[104,66],W:[118,82],K:[106,116],A:[100,147],T:[112,150]}],
+ lv:{l:{n:'Ohne Gewicht',d:'Leicht vorgebeugt, Arme hängen. Ellbogen nach hinten ziehen und Schulterblätter zusammendrücken, als würdest du eine Walnuss dazwischen knacken.'},
+     m:{n:'Mit Wasserflaschen',d:'Eine volle Wasserflasche (0,5–1,5 l) in jeder Hand. Zur Hüfte ziehen, kontrolliert ablassen.'},
+     s:{n:'Mit Rucksack oder Halten',d:'Volle Flaschen oder ein gepackter Rucksack, oben 2 Sekunden halten.'}},
+ tips:['Knie leicht gebeugt, Po nach hinten, Rücken gerade.','Ellbogen eng am Körper vorbei nach hinten ziehen.','Schulterblätter zusammen und nach unten.','Nacken lang, Blick schräg nach unten.'],
+ errs:['Rücken rundet sich.','Schultern ziehen zu den Ohren.','Mit Schwung aus dem Oberkörper.'],
+ fix:['Weniger tief vorbeugen, Brust raus.','Erst Schulterblätter nach unten, dann ziehen.','Oberkörper bleibt still, nur die Arme bewegen sich.'],
+ how:['Stell dich hüftbreit hin, Knie leicht gebeugt.','Schieb den Po nach hinten und beuge den geraden Oberkörper etwa 45° nach vorn.','Lass die Arme senkrecht hängen.','Zieh die Ellbogen nach hinten oben, bis die Hände neben dem Bauch sind.','Schulterblätter zusammendrücken, kurz halten, langsam ablassen.'],
+ feel:'Zwischen den Schulterblättern und an der Rückseite der Schultern.',
+ breath:'Ziehen ausatmen, ablassen einatmen.',
+ safe:'Bei Rückenproblemen mit einer Hand auf einem Tisch abstützen und einarmig rudern.',
+ faq:[['Warum ist das wichtig?','Wer viel sitzt, hat oft runde Schultern. Rudern stärkt genau die Gegenspieler und richtet dich auf. Ideal als Ausgleich zu Liegestützen.']]},
+{id:'sideplank',name:'Seitstütz',mus:'Seitliche Bauchmuskeln, Hüfte, Schulter',per:3200,
+ poses:[{H:[141,126],N:[128,128],P:[85,143],E:[128,149],W:[150,150],E2:[126,106],W2:[126,84],K:[56,146],A:[26,147],T:[22,151]},
+        {H:[141,123],N:[128,126],P:[86,134],E:[128,149],W:[150,150],E2:[126,104],W2:[126,82],K:[56,140],A:[26,146],T:[22,151]}],
+ lv:{l:{n:'Auf den Knien',d:'Seitlich auf Unterarm und Knien, Knie angewinkelt. Hüfte heben, bis Knie, Hüfte und Schulter eine Linie bilden. Halbzeit: Seite wechseln.',sides:1,
+        poses:[{H:[141,126],N:[128,128],P:[86,143],E:[128,149],W:[150,150],E2:[126,106],W2:[126,84],K:[60,147],A:[36,136],T:[30,131]},
+               {H:[141,123],N:[128,126],P:[86,134],E:[128,149],W:[150,150],E2:[126,104],W2:[126,82],K:[60,146],A:[36,132],T:[30,127]}]},
+     m:{n:'Seitstütz',d:'Beine gestreckt, Füße übereinander oder voreinander. Hüfte hoch und halten. Halbzeit: Seite wechseln.',sides:1},
+     s:{n:'Mit Hüfte senken und heben',d:'Im Seitstütz die Hüfte langsam ein Stück senken und wieder heben. Halbzeit: Seite wechseln.',sides:1}},
+ tips:['Ellbogen direkt unter der Schulter.','Körper eine gerade Linie – von vorn und von oben gesehen.','Hüfte nach vorn schieben, nicht nach hinten abknicken.','Oberer Arm in die Luft oder an die Hüfte.'],
+ errs:['Hüfte sackt ab.','Po schiebt nach hinten.','Schulter sinkt zum Ohr.'],
+ fix:['Hüfte aktiv nach oben drücken oder auf die Knie-Variante wechseln.','Stell dir vor, du liegst zwischen zwei Glasscheiben.','Vom Boden wegdrücken, Hals lang.'],
+ how:['Leg dich auf die Seite und stütz dich auf den Unterarm, Ellbogen unter der Schulter.','Beine gestreckt, Füße übereinander (leichter: voreinander).','Spann Bauch und Po an und heb die Hüfte, bis der Körper eine Linie ist.','Ruhig weiteratmen und halten.','Bei Halbzeit piept es: Seite wechseln.'],
+ feel:'Seitlicher Bauch der unteren Seite und die Hüfte.',
+ breath:'Ruhig und gleichmäßig weiteratmen, nicht pressen.',
+ safe:'Bei Schulterschmerzen auf die Knie-Variante gehen oder pausieren.',
+ faq:[['Der Ellbogen tut weh.','Leg ein gefaltetes Handtuch oder Kissen drunter.'],['Ich kippe ständig nach vorn.','Stell den oberen Fuß vor den unteren – das gibt mehr Halt.']]},
+{id:'legraise',name:'Beinsenken',mus:'Unterer Bauch, Hüftbeuger',per:3000,
+ poses:[{H:[40,140],N:[53,143],P:[98,143],E:[75,147],W:[97,148],K:[100,111],A:[102,80],T:[110,76]},
+        {H:[40,140],N:[53,143],P:[98,143],E:[75,147],W:[97,148],K:[126,127],A:[152,112],T:[158,104]}],
+ lv:{l:{n:'Fußtippen mit gebeugten Knien',d:'Rückenlage, Knie über der Hüfte gebeugt. Einen Fuß langsam zum Boden tippen, zurück, dann den anderen.',
+        poses:[{H:[40,140],N:[53,143],P:[98,143],E:[75,147],W:[97,148],K:[100,111],A:[130,111],T:[134,105]},
+               {H:[40,140],N:[53,143],P:[98,143],E:[75,147],W:[97,148],K:[116,116],A:[138,140],T:[146,140],K2:[100,111],A2:[130,111],T2:[134,105]}]},
+     m:{n:'Beinsenken gebeugt',d:'Beide Beine leicht gebeugt nach oben, gemeinsam langsam Richtung Boden senken, nur so weit, wie der Rücken unten bleibt.'},
+     s:{n:'Beinsenken gestreckt',d:'Beine gestreckt, langsam senken, kurz über dem Boden stoppen, wieder hoch.'}},
+ tips:['Unterer Rücken bleibt die ganze Zeit am Boden.','Hände flach neben oder unter dem Po.','Langsam senken – das ist die eigentliche Arbeit.'],
+ errs:['Hohlkreuz, wenn die Beine tief sind.','Beine fallen schnell runter.'],
+ fix:['Nur so tief, wie der Rücken flach bleibt. Hand unter den Rücken legen und prüfen, ob er draufdrückt.','3 Sekunden runter zählen.'],
+ how:['Leg dich auf den Rücken, Arme neben dem Körper, Handflächen nach unten.','Drück den unteren Rücken sanft in den Boden.','Heb die Beine, bis sie über der Hüfte sind.','Senk sie langsam Richtung Boden – nur so weit, wie der Rücken unten bleibt.','Wieder hoch und wiederholen.'],
+ feel:'Unterer Bauch. Wenn es nur in den Leisten zieht: weniger tief.',
+ breath:'Beim Senken einatmen, beim Heben ausatmen.',
+ safe:'Bei Rückenbeschwerden nur die leichte Variante mit gebeugten Knien.',
+ faq:[['Mein Rücken hebt sich immer.','Dann sind die Beine zu tief. Knie beugen und kürzer bewegen – das ist viel wirksamer als tief mit Hohlkreuz.']]},
+{id:'shadowbox',name:'Schattenboxen',mus:'Kreislauf, Schultern, Rumpf',per:800,
+ poses:[{H:[100,28],N:[100,41],P:[98,84],E:[110,62],W:[118,44],E2:[106,64],W2:[114,46],K:[104,116],A:[110,147],T:[122,150],K2:[94,116],A2:[86,147],T2:[98,150]},
+        {H:[103,28],N:[102,41],P:[98,84],E:[124,42],W:[146,40],E2:[106,64],W2:[114,46],K:[104,116],A:[110,147],T:[122,150],K2:[94,116],A2:[86,147],T2:[98,150]}],
+ lv:{l:{n:'Locker boxen',d:'Schrittstellung, abwechselnd locker nach vorn boxen. Füße bleiben am Boden.'},
+     m:{n:'Boxen mit Tippeln',d:'Zügig abwechselnd boxen und dabei leicht auf den Fußballen tippeln.'},
+     s:{n:'Kombinationen',d:'Schnelle Doppel-Schläge, Haken und kleine Ausweichbewegungen, die ganze Zeit in Bewegung bleiben.'}},
+ tips:['Fäuste locker vor dem Kinn (Deckung).','Arm nicht ganz durchstrecken – kein Schnappen im Ellbogen.','Schlag kommt aus der Hüftdrehung.','Nach jedem Schlag zurück in die Deckung.'],
+ errs:['Ellbogen schnappt durch.','Arme hängen nach ein paar Sekunden runter.'],
+ fix:['Kurz vor dem Strecken abbremsen.','Langsamer boxen, aber die Fäuste oben halten.'],
+ how:['Stell dich in Schrittstellung, ein Fuß etwas vor, Knie locker.','Fäuste vors Kinn, Ellbogen nah am Körper.','Boxe abwechselnd mit links und rechts nach vorn und dreh dabei die Hüfte leicht mit.','Nach jedem Schlag sofort zurück in die Deckung.'],
+ feel:'Puls geht hoch, Schultern werden warm.',
+ breath:'Bei jedem Schlag kurz ausatmen.',
+ safe:'Genug Platz um dich herum lassen – besonders mit Kindern in der Nähe.',
+ faq:[['Leise genug für die Wohnung?','Ja, die leichte Variante ganz ohne Hüpfen ist komplett leise.']]},
+{id:'burpee',name:'Burpee (Einsteiger)',mus:'Ganzkörper, Kreislauf',per:2200,
+ poses:[{H:[134,86],N:[126,96],P:[92,118],E:[130,120],W:[132,148],K:[120,120],A:[104,147],T:[116,150]},
+        {H:[143,99],N:[132,104],P:[95,120],E:[132,127],W:[132,150],K:[68,132],A:[42,143],T:[37,150]}],
+ lv:{l:{n:'An der Tischkante',d:'Hände auf eine stabile Tischkante, Beine nacheinander nach hinten in den Stütz steppen, wieder heran, aufrichten.'},
+     m:{n:'Burpee ohne Sprung',d:'In die Hocke, Hände auf den Boden, Füße nacheinander nach hinten in den Stütz steppen, zurück in die Hocke, aufstehen.'},
+     s:{n:'Klassischer Burpee',d:'Füße gemeinsam nach hinten springen, zurückspringen, Strecksprung mit Armen nach oben. Optional Liegestütz unten.'}},
+ tips:['Im Stütz Körper gerade – Hüfte nicht durchhängen lassen.','Hände schulterbreit, direkt unter den Schultern.','Lieber steppen als schlampig springen.','Eigenes Tempo – Pausen sind erlaubt.'],
+ errs:['Hohlkreuz im Stütz.','Rundrücken beim Runtergehen.','Zu schnell, Form geht verloren.'],
+ fix:['Bauch anspannen, Füße etwas breiter.','In die Knie gehen, Po nach hinten – wie bei der Kniebeuge.','Tempo raus, saubere Wiederholungen zählen.'],
+ how:['Stell dich hüftbreit hin.','Geh in die Hocke und stell die Hände vor den Füßen auf den Boden.','Stepp (oder spring) die Füße nach hinten, bis du im Liegestütz-Stütz bist.','Stepp die Füße wieder zu den Händen.','Richte dich auf – in der schweren Variante mit Strecksprung.'],
+ feel:'Alles. Vor allem der Puls.',
+ breath:'Nicht die Luft anhalten – im Stütz ausatmen, beim Aufrichten einatmen.',
+ safe:'Bei Bluthochdruck oder Schwindel die Tischkanten-Variante wählen und langsam aufrichten.',
+ faq:[['Burpees sind doch der Horror?','Die klassische Version schon. Die Einsteiger-Varianten sind machbar und bringen den Kreislauf trotzdem in Schwung.']]},
+{id:'buttkicks',name:'Anfersen',mus:'Kreislauf, hintere Oberschenkel',per:800,
+ poses:[{H:[103,28],N:[102,41],P:[99,84],E:[110,62],W:[118,48],E2:[92,64],W2:[86,80],K:[101,116],A:[80,92],T:[78,104],K2:[98,116],A2:[97,147],T2:[109,150]},
+        {H:[103,28],N:[102,41],P:[99,84],E:[92,64],W:[86,80],E2:[110,62],W2:[118,48],K:[100,116],A:[99,147],T:[111,150],K2:[98,116],A2:[78,92],T2:[76,104]}],
+ lv:{l:{n:'Im Gehen',d:'Auf der Stelle gehen und abwechselnd eine Ferse Richtung Po ziehen.'},
+     m:{n:'Anfersen locker',d:'Auf der Stelle laufen, Fersen abwechselnd zum Po.'},
+     s:{n:'Schnelles Anfersen',d:'So schnell wie möglich, Fersen tippen fast den Po, leise auf den Ballen.'}},
+ tips:['Oberkörper aufrecht.','Knie zeigen nach unten, nicht nach vorn.','Leise auf den Fußballen landen.','Arme schwingen mit.'],
+ errs:['Knie wandern nach vorn.','Rücklage, Hohlkreuz.'],
+ fix:['Oberschenkel bleibt senkrecht, nur der Unterschenkel klappt nach hinten.','Leicht nach vorn lehnen, Bauch anspannen.'],
+ how:['Stell dich aufrecht, hüftbreit.','Zieh eine Ferse Richtung Po, Knie bleibt unten.','Wechsle zügig die Seite – wie Laufen auf der Stelle.','Arme locker mitschwingen.'],
+ feel:'Puls geht hoch, Rückseite der Oberschenkel arbeitet.',
+ breath:'Locker und gleichmäßig atmen.',
+ safe:'Für Nachbarn unten: Variante „im Gehen“ ist leise.',
+ faq:[['Unterschied zum Knieheben?','Beim Knieheben arbeitet die Vorderseite, beim Anfersen die Rückseite der Beine. Beides zusammen ist ein guter Kreislauf-Mix.']]}
+);
 const byId=Object.fromEntries(EX.map(e=>[e.id,e]));
 const CATS=[['beine','Beine'],['po','Po & Hüfte'],['oben','Brust & Arme'],['ruecken','Rücken'],['bauch','Bauch'],['kreislauf','Kreislauf']];
 const CN=Object.fromEntries(CATS);
 const CAT={squat:['beine','po'],pushup:['oben','bauch'],lunge:['beine','po'],plank:['bauch'],bridge:['po','ruecken'],jacks:['kreislauf'],wall:['beine'],birddog:['ruecken','bauch'],calf:['beine'],
- crunch:['bauch'],deadbug:['bauch'],climber:['kreislauf','bauch'],superman:['ruecken'],goodmorning:['ruecken','po'],dips:['oben'],wallangel:['ruecken','oben'],donkey:['po'],sidelift:['po'],sumo:['beine','po'],knees:['kreislauf']};
+ crunch:['bauch'],deadbug:['bauch'],climber:['kreislauf','bauch'],superman:['ruecken'],goodmorning:['ruecken','po'],dips:['oben'],wallangel:['ruecken','oben'],donkey:['po'],sidelift:['po'],sumo:['beine','po'],knees:['kreislauf'],
+ stepup:['beine','po'],sidelunge:['beine','po'],kickback:['po'],wallpush:['oben'],armcircle:['oben'],catcow:['ruecken'],row:['ruecken','oben'],sideplank:['bauch'],legraise:['bauch'],shadowbox:['kreislauf','oben'],burpee:['kreislauf','beine'],buttkicks:['kreislauf']};
 EX.forEach(e=>e.cat=CAT[e.id]);
+/* Ausführliche Erklärungen: Schritt für Schritt, Gefühl, Atmung, Korrektur pro Fehler, Vorsicht */
+const DETAIL={
+squat:{how:['Stell dich hin, Füße etwa schulterbreit, Fußspitzen leicht nach außen.','Spann den Bauch leicht an, als würde gleich jemand hineinpieksen.','Schieb den Po nach hinten und beuge gleichzeitig die Knie – wie beim Hinsetzen auf einen Stuhl.','Nimm die Arme nach vorn, das hilft beim Gleichgewicht.','Geh so tief, wie der Rücken gerade bleibt und die Fersen am Boden sind.','Drück dich über die ganzen Füße wieder hoch, bis du aufrecht stehst.'],
+ feel:'Vorderseite der Oberschenkel und Po. Nicht im Knie oder im Rücken.',breath:'Runter einatmen, hoch ausatmen.',
+ safe:'Stechender Schmerz im Knie: weniger tief und mit Stuhl üben. Leichtes Muskelbrennen ist dagegen genau richtig.',
+ fix:['Knie bewusst nach außen über den zweiten Zeh schieben.','Gewicht mehr auf die Fersen, weniger tief gehen.','Weniger tief, Brust raus, Blick nach vorn.']},
+pushup:{how:['Geh in den Vierfüßlerstand und stell die Hände etwas breiter als die Schultern auf.','Streck die Beine nach hinten (oder bleib auf den Knien) – der Körper bildet eine gerade Linie.','Spann Bauch und Po an.','Beug die Arme, die Ellbogen gehen schräg nach hinten, bis die Brust kurz über dem Boden ist.','Drück dich wieder hoch, bis die Arme gestreckt sind – aber nicht ins Gelenk „einrasten“.'],
+ feel:'Brust, Vorderseite der Schultern, Rückseite der Oberarme. Der Bauch hält mit.',breath:'Runter einatmen, hochdrücken ausatmen.',
+ safe:'Bei Schulterschmerzen auf Wand- oder Tischkanten-Variante wechseln.',
+ fix:['Po anspannen und Bauchnabel leicht einziehen.','Hüfte senken, bis Schulter, Hüfte und Knie/Fuß eine Linie sind.','Die Brust geht zum Boden, der Kopf bleibt in Verlängerung.']},
+lunge:{how:['Stell dich hüftbreit hin, Hände an die Hüfte oder an eine Stuhllehne.','Mach einen großen Schritt nach hinten und setz den Fuß auf dem Ballen ab.','Senk das hintere Knie senkrecht Richtung Boden, beide Knie etwa 90°.','Der Oberkörper bleibt aufrecht.','Drück dich über die vordere Ferse zurück in den Stand.'],
+ feel:'Vorderes Bein: Oberschenkel und Po. Hinteres Bein: Dehnung vorn an der Hüfte.',breath:'Runter einatmen, hoch ausatmen.',
+ safe:'Wackelig? Festhalten ist keine Schande – lieber stabil als gestürzt.',
+ fix:['Schritt größer machen.','Knie bewusst über den zweiten Zeh führen.','Brust raus, Blick nach vorn, Bauch fest.']},
+plank:{how:['Leg dich auf den Bauch und stell die Unterarme auf, Ellbogen direkt unter den Schultern.','Stell die Zehen auf (oder bleib auf den Knien).','Heb den Körper an, bis er eine gerade Linie von Kopf bis Fuß bildet.','Spann Po und Bauch an, drück dich aktiv vom Boden weg.','Halten und ruhig weiteratmen.'],
+ feel:'Bauch, Schultern, Po. Nicht im unteren Rücken.',breath:'Ruhig und gleichmäßig atmen – laut ausatmen hilft, die Luft nicht anzuhalten.',
+ safe:'Rückenschmerz ist ein Zeichen, dass die Hüfte durchhängt: sofort ablegen und auf die Knie.',
+ fix:['Po anspannen und Becken leicht einrollen.','Hüfte senken, bis der Körper gerade ist.','Laut ausatmen oder leise mitzählen.']},
+bridge:{how:['Leg dich auf den Rücken, Knie angewinkelt, Füße hüftbreit und flach auf dem Boden.','Arme liegen locker neben dem Körper, Handflächen nach unten.','Drück die Fersen in den Boden und heb das Becken an.','Oben bilden Knie, Hüfte und Schultern eine Linie – Po fest anspannen.','Wirbel für Wirbel langsam wieder ablegen.'],
+ feel:'Po und Rückseite der Oberschenkel.',breath:'Hoch ausatmen, runter einatmen.',
+ safe:'Nackenschmerz: Kopf liegt locker, nicht hochdrücken.',
+ fix:['Nur bis zur geraden Linie hoch, Rippen unten lassen.','Knie hüftbreit halten, evtl. ein Kissen zwischen die Knie klemmen.','Fersen fest in den Boden drücken und den Po bewusst anspannen.']},
+jacks:{how:['Stell dich aufrecht hin, Füße zusammen, Arme neben dem Körper.','Spring mit den Füßen auseinander und führ gleichzeitig die Arme seitlich über den Kopf.','Spring zurück: Füße zusammen, Arme nach unten.','Leicht und federnd auf den Fußballen landen.'],
+ feel:'Puls geht hoch, Waden und Schultern werden warm.',breath:'Locker im Rhythmus atmen.',
+ safe:'Ohne Springen geht es auch: abwechselnd ein Bein zur Seite tippen (leichte Stufe) – kniefreundlich und leise.',
+ fix:['Knie beim Landen leicht beugen und abfedern.','Auf den Fußballen landen, Fersen setzen nur kurz auf.']},
+wall:{how:['Stell dich mit dem Rücken an eine Wand.','Geh mit den Füßen etwa zwei Fußlängen nach vorn, hüftbreit.','Rutsch mit dem Rücken an der Wand nach unten, bis die Knie etwa 90° gebeugt sind.','Knie sind über den Knöcheln, Rücken und Hinterkopf an der Wand.','Halten – Arme locker hängen lassen.'],
+ feel:'Vorderseite der Oberschenkel, ordentlich brennend.',breath:'Weiteratmen! Bei Halteübungen hält man gern unbewusst die Luft an.',
+ safe:'Knieschmerz: höher sitzen (Knie weniger gebeugt).',
+ fix:['Füße weiter nach vorn, bis die Knie über den Knöcheln sind.','Arme locker hängen lassen oder vor der Brust verschränken.']},
+birddog:{how:['Geh in den Vierfüßlerstand: Hände unter den Schultern, Knie unter der Hüfte.','Rücken gerade wie ein Tisch, Blick zum Boden.','Streck langsam den rechten Arm nach vorn und das linke Bein nach hinten aus.','Arm und Bein höchstens bis zur Waagerechten, kurz halten.','Langsam zurück und Seite wechseln.'],
+ feel:'Rückenstrecker, Po und tiefe Bauchmuskeln – eher Stabilität als Brennen.',breath:'Beim Ausstrecken ausatmen, beim Zurückholen einatmen.',
+ safe:'Bei Handgelenkschmerz auf Fäusten oder Unterarmen abstützen.',
+ fix:['Bein nur bis waagerecht, Bauch fest.','Stell dir ein Wasserglas auf deinem Rücken vor, das nicht umkippen darf.','Langsam strecken und 2 Sekunden halten.']},
+calf:{how:['Stell dich hüftbreit hin, Füße gerade nach vorn.','Halt dich bei Bedarf an Wand oder Stuhllehne fest.','Drück dich langsam auf die Zehenspitzen hoch – so hoch es geht.','Oben eine Sekunde halten.','Langsam wieder absenken, bis die Fersen den Boden berühren.'],
+ feel:'Waden, deutlich spürbar nach 20 Sekunden.',breath:'Hoch ausatmen, runter einatmen.',
+ safe:'Bei Achillessehnenbeschwerden langsam und ohne Stufe üben.',
+ fix:['Langsam: 2 Sekunden hoch, 1 halten, 2 runter.','Druck auf den großen Zeh lenken, Knöchel gerade halten.']},
+crunch:{how:['Leg dich auf den Rücken, Knie angewinkelt, Füße flach am Boden.','Fingerspitzen locker an die Schläfen oder Arme vor der Brust kreuzen.','Roll Kopf und Schultern langsam vom Boden ab – nur so weit, bis die Schulterblätter abheben.','Oben kurz halten, langsam zurückrollen.'],
+ feel:'Gerader Bauch, vor allem oberhalb des Nabels.',breath:'Hochrollen ausatmen, ablegen einatmen.',
+ safe:'Nackenschmerz: Hände stützen nur den Kopf, ziehen nicht. Blick schräg zur Decke.',
+ fix:['Hände nur an den Schläfen, Ellbogen bleiben weit.','Langsam hochrollen, 2 Sekunden.','Nur Schulterblätter abheben, unterer Rücken bleibt am Boden.']},
+deadbug:{how:['Leg dich auf den Rücken und streck die Arme senkrecht zur Decke.','Heb die Beine an, Knie 90° gebeugt über der Hüfte.','Drück den unteren Rücken sanft in den Boden.','Streck langsam den rechten Arm nach hinten und das linke Bein nach vorn aus, ohne dass der Rücken abhebt.','Zurück in die Mitte, dann die andere Seite.'],
+ feel:'Tief im Bauch – eher ein Halten als ein Brennen.',breath:'Beim Ausstrecken lang ausatmen.',
+ safe:'Eine der rückenfreundlichsten Bauchübungen überhaupt.',
+ fix:['Arm und Bein nicht so weit ausstrecken, Hand unter den Rücken legen und prüfen.','Langsam: 3 Sekunden raus, 3 zurück.']},
+climber:{how:['Geh in den Liegestütz-Stütz, Hände unter den Schultern.','Körper gerade, Bauch fest.','Zieh abwechselnd ein Knie Richtung Brust und stell den Fuß wieder zurück.','Schneller werden, wie Laufen im Stütz.'],
+ feel:'Puls, Bauch, Schultern.',breath:'Kurz und rhythmisch atmen.',
+ safe:'Handgelenke empfindlich? Hände auf eine Stuhlkante oder Couchlehne.',
+ fix:['Hüfte tiefer, auf Schulterhöhe.','Schultern bleiben über den Händen.']},
+superman:{how:['Leg dich auf den Bauch, Arme nach vorn gestreckt, Stirn auf dem Boden.','Spann Po und Bauch an.','Heb Arme, Brust und Beine gleichzeitig ein paar Zentimeter an.','Blick bleibt zum Boden.','Kurz halten, langsam ablegen.'],
+ feel:'Ganzer Rücken entlang der Wirbelsäule, Po.',breath:'Hoch ausatmen, ablegen einatmen.',
+ safe:'Ein paar Zentimeter reichen völlig – höher bringt nur Druck im Kreuz.',
+ fix:['Blick zum Boden, Nacken lang.','Langsam heben, 2 Sekunden halten.']},
+goodmorning:{how:['Stell dich hüftbreit hin, Hände an die Schläfen oder vor die Brust.','Knie leicht beugen und so lassen.','Schieb den Po nach hinten und kipp den geraden Oberkörper nach vorn.','Geh so weit, bis du hinten an den Oberschenkeln Zug spürst.','Über den Po wieder aufrichten.'],
+ feel:'Rückseite der Oberschenkel (Dehnung), Po, unterer Rücken.',breath:'Runter einatmen, hoch ausatmen.',
+ safe:'Bei Bandscheibenproblemen vorher ärztlich abklären und nur klein bewegen.',
+ fix:['Weniger tief, Brust raus, Rücken flach wie ein Brett.','Knie leicht gebeugt lassen.']},
+dips:{how:['Setz dich auf die Kante eines stabilen Stuhls und greif die Kante neben dem Po.','Rutsch mit dem Po nach vorn vom Stuhl, Füße stehen vor dir.','Beug die Ellbogen nach hinten und senk den Körper ab.','Drück dich hoch, bis die Arme fast gestreckt sind.'],
+ feel:'Rückseite der Oberarme (Trizeps).',breath:'Runter einatmen, hoch ausatmen.',
+ safe:'Stuhl gegen die Wand stellen, damit er nicht wegrutscht. Keine Bürostühle mit Rollen!',
+ fix:['Nur so tief, bis die Oberarme waagerecht sind.','Ellbogen zeigen nach hinten.']},
+wallangel:{how:['Stell dich mit dem Rücken an die Wand, Füße eine Fußlänge davor.','Po, Rücken und Hinterkopf berühren die Wand.','Arme in W-Form: Oberarme auf Schulterhöhe, Unterarme nach oben.','Schieb die Arme langsam an der Wand nach oben in ein Y.','Langsam zurück ins W.'],
+ feel:'Zwischen den Schulterblättern, Dehnung vorn an der Brust.',breath:'Hoch ausatmen, runter einatmen.',
+ safe:'Wenn es in der Schulter zwickt: kleinere Bewegung.',
+ fix:['Bauch anspannen, Rippen nach unten – lieber Arme etwas weg von der Wand.','Schultern bewusst runterziehen, bevor du die Arme hebst.']},
+donkey:{how:['Geh in den Vierfüßlerstand, Hände unter den Schultern, Knie unter der Hüfte.','Bauch leicht anspannen.','Heb ein Bein mit 90° gebeugtem Knie an und drück die Fußsohle Richtung Decke.','Oben Po fest anspannen.','Langsam zurück, Knie nicht ganz ablegen.'],
+ feel:'Po des bewegten Beins.',breath:'Hoch ausatmen, runter einatmen.',
+ safe:'Bei Knieschmerzen ein Kissen unterlegen oder die Stehend-Variante (Stehendes Beinstrecken) wählen.',
+ fix:['Nur bis Oberschenkel waagerecht, Bauch fest.','Beide Hüftknochen zeigen zum Boden.']},
+sidelift:{how:['Leg dich auf die Seite, Kopf auf dem unteren Arm.','Oberer Arm stützt vor dem Bauch.','Körper in einer Linie, Hüfte senkrecht übereinander.','Heb das obere, gestreckte Bein langsam an, Fußspitze zeigt nach vorn.','Langsam senken, ohne das Bein abzulegen.'],
+ feel:'Außenseite der Hüfte, seitlicher Po.',breath:'Hoch ausatmen, runter einatmen.',
+ safe:'Bei Hüftschmerzen nur kleine Bewegung.',
+ fix:['Fußspitze leicht nach unten drehen, Ferse führt.','Langsam: 2 Sekunden hoch, 2 runter.']},
+sumo:{how:['Stell dich breit hin, Fußspitzen etwa 45° nach außen.','Hände vor der Brust falten.','Beug die Knie und schieb sie dabei nach außen, Oberkörper bleibt aufrecht.','Geh runter, bis die Oberschenkel fast waagerecht sind.','Über die Fersen hochdrücken.'],
+ feel:'Innenseite der Oberschenkel und Po.',breath:'Runter einatmen, hoch ausatmen.',
+ safe:'Leistenzwicken: Stand etwas schmaler.',
+ fix:['Knie aktiv nach außen drücken.','Brust raus, Blick nach vorn.']},
+knees:{how:['Stell dich aufrecht hin.','Zieh abwechselnd ein Knie Richtung Hüfthöhe.','Die Arme schwingen gegengleich mit, wie beim Laufen.','Leise auf den Fußballen aufsetzen.'],
+ feel:'Puls geht hoch, Vorderseite der Hüfte und Bauch arbeiten.',breath:'Locker und gleichmäßig.',
+ safe:'Für Nachbarn unten oder empfindliche Knie: Marschier-Variante.',
+ fix:['Aufrecht bleiben, Bauch leicht fest.','Auf den Ballen landen, leise sein.']}
+};
+for(const id in DETAIL)Object.assign(byId[id],DETAIL[id]);
+/* Wo berührt der Körper Wand, Stuhl oder Stufe? (Boden wird automatisch erkannt) */
+Object.assign(byId.wallpush,{touch:['W']});Object.assign(byId.kickback,{touch:['W']});Object.assign(byId.dips,{touch:['W']});
+Object.assign(byId.wall,{touch:['N','P']});Object.assign(byId.stepup,{touch:['A-T']});byId.calf.lv.l.touch=['W'];
+
 
 const PRESETS=[
  {n:'Sanfter Einstieg',work:20,rest:40,sets:2,order:'block',plan:[['squat','l'],['pushup','l'],['bridge','l'],['plank','l'],['calf','l']]},
@@ -613,21 +888,42 @@ const posesOf=(id,lv)=>lvOf(id,lv).poses||byId[id].poses;
 const propOf=(id,lv)=>lvOf(id,lv).prop||byId[id].prop||'';
 function full(p){const q={...p};for(const k of['E','W','K','A','T'])if(!q[k+'2'])q[k+'2']=[p[k][0]-5,p[k][1]-1];q.S=q.S||p.N;q.S2=q.S2||p.N;return q}
 function lerp(a,b,t){a=full(a);b=full(b);const o={front:a.front};for(const k in a)if(Array.isArray(a[k]))o[k]=[a[k][0]+(b[k][0]-a[k][0])*t,a[k][1]+(b[k][1]-a[k][1])*t];return o}
-function body(p){
+const touchOf=(id,lv)=>lvOf(id,lv).touch||byId[id].touch||[];
+/* Kontaktstellen: rote Punkte (Zehen, Knie, Hand …) und Balken (flache Sohle, Unterarm, Rücken) */
+function contacts(p,touch){
+ const pts=[],bars=[],G=144,f=n=>n.toFixed(1);
+ const dot=q=>{if(!pts.some(o=>Math.hypot(o[0]-q[0],o[1]-q[1])<7))pts.push(q)};
+ const bar=(a,b,y)=>{const x1=Math.min(a,b),x2=Math.max(a,b);if(!bars.some(o=>Math.abs(o[0]-x1)<7&&Math.abs(o[1]-x2)<7))bars.push([x1,x2,y])};
+ for(const s of['','2']){const A=p['A'+s],T=p['T'+s],K=p['K'+s],E=p['E'+s],W=p['W'+s];
+  if(A[1]>=G&&T[1]>=G)bar(A[0],T[0],156);else if(T[1]>=146)dot(T);else if(A[1]>=146)dot(A);
+  if(K[1]>=G)dot(K);
+  if(E[1]>=G&&W[1]>=G)bar(E[0],W[0],156);else if(W[1]>=145)dot(W);else if(E[1]>=146)dot(E);}
+ if(p.N[1]>=136&&p.P[1]>=136)bar(Math.min(p.H[0],p.N[0],p.P[0]),Math.max(p.H[0],p.N[0],p.P[0]),156);
+ else if(p.P[1]>=138)dot(p.P);else if(p.N[1]>=136)dot(p.N);
+ for(const k of touch){if(k.includes('-')){const [a,b]=k.split('-');bar(p[a][0],p[b][0],p[a][1]+4)}else dot(p[k])}
+ return `<g class="ct">${bars.map(([a,b,y])=>`<line x1="${f(a)}" y1="${f(y)}" x2="${f(b)}" y2="${f(y)}" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/>`).join('')}${pts.map(q=>`<circle cx="${f(q[0])}" cy="${f(q[1])}" r="4.6" fill="var(--red)" stroke="var(--bg)" stroke-width="1.6"/>`).join('')}</g>`;
+}
+/* Hand: liegt sie auf, flach nach vorn; sonst in Verlängerung des Unterarms – so sieht man gestreckte Arme */
+function hand(E,W,fw){
+ let dx,dy;if(W[1]>=145){dx=fw*8;dy=0}else{const l=Math.hypot(W[0]-E[0],W[1]-E[1])||1;dx=(W[0]-E[0])/l*7;dy=(W[1]-E[1])/l*7}
+ return `<line x1="${W[0].toFixed(1)}" y1="${W[1].toFixed(1)}" x2="${(W[0]+dx).toFixed(1)}" y2="${(W[1]+dy).toFixed(1)}" stroke-width="6.5"/>`;
+}
+function body(p,touch=[]){
+ const fw=p.front?1:(p.H[0]>=p.P[0]?1:-1);
  const L=(a,b,w)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke-width="${w}"/>`;
  const far=p.front?'':' opacity=".4"';
  return `<ellipse cx="${p.P[0].toFixed(1)}" cy="153" rx="46" ry="3.5" fill="currentColor" opacity=".12"/>
  <g stroke="currentColor" stroke-linecap="round" fill="currentColor">
- <g${far}>${L(p.S2,p.E2,10)}${L(p.E2,p.W2,8.5)}<circle cx="${p.W2[0].toFixed(1)}" cy="${p.W2[1].toFixed(1)}" r="4.5" stroke="none"/>${L(p.P,p.K2,13)}${L(p.K2,p.A2,10.5)}${L(p.A2,p.T2,7)}</g>
+ <g${far}>${L(p.S2,p.E2,10)}${L(p.E2,p.W2,8.5)}${hand(p.E2,p.W2,fw)}${L(p.P,p.K2,13)}${L(p.K2,p.A2,10.5)}${L(p.A2,p.T2,7)}</g>
  ${L(p.H,p.N,7)}${L(p.N,p.P,17)}<circle cx="${p.H[0].toFixed(1)}" cy="${p.H[1].toFixed(1)}" r="10" stroke="none"/>
- ${L(p.P,p.K,13)}${L(p.K,p.A,10.5)}${L(p.A,p.T,7)}${L(p.S,p.E,10)}${L(p.E,p.W,8.5)}<circle cx="${p.W[0].toFixed(1)}" cy="${p.W[1].toFixed(1)}" r="4.5" stroke="none"/></g>`;
+ ${L(p.P,p.K,13)}${L(p.K,p.A,10.5)}${L(p.A,p.T,7)}${L(p.S,p.E,10)}${L(p.E,p.W,8.5)}${hand(p.E,p.W,fw)}</g>${contacts(p,touch)}`;
 }
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const live=new Map();
 function mount(el,id,lv,anim=true){
  el.innerHTML=`<svg class="fig" viewBox="0 0 200 160" preserveAspectRatio="xMidYMax meet" aria-label="${esc(byId[id].name)}"><g class="pr">${propOf(id,lv)}</g><line x1="4" y1="152" x2="196" y2="152" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/><g class="bd"></g></svg>`;
  const st={id,lv,g:el.querySelector('.bd'),off:Math.random()*1000};
- const [a,b]=posesOf(id,lv);st.g.innerHTML=body(lerp(a,b,anim?0:.85));
+ const [a,b]=posesOf(id,lv);st.tc=touchOf(id,lv);st.g.innerHTML=body(lerp(a,b,anim?0:.85),st.tc);
  if(anim)live.set(el,st);else live.delete(el);
 }
 function frame(now){
@@ -636,7 +932,7 @@ function frame(now){
   if(!el.offsetParent&&el.id!=='hero')continue;
   const per=byId[s.id].per,x=((now+s.off)%per)/per,tri=x<.5?x*2:2-2*x;
   let k=Math.min(1,Math.max(0,(tri-.12)/.76));k=RM.matches?.85:k*k*(3-2*k);
-  const [a,b]=posesOf(s.id,s.lv);s.g.innerHTML=body(lerp(a,b,k));
+  const [a,b]=posesOf(s.id,s.lv);s.g.innerHTML=body(lerp(a,b,k),s.tc);
  }
  requestAnimationFrame(frame);
 }
@@ -844,8 +1140,11 @@ let cur=null,ovPushed=false;
 function openEx(id,lv){
  const e=byId[id];cur={id,lv};
  $('dName').textContent=e.name;$('dMus').textContent='Trainiert: '+e.mus;
- $('dTxt').innerHTML=`<h4>Darauf achten</h4><ul class="good">${e.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
-  <h4>Typische Fehler</h4><ul class="bad">${e.errs.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ $('dTxt').innerHTML=`${e.how?`<h4>So geht's – Schritt für Schritt</h4><ol class="how">${e.how.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
+  ${e.feel||e.breath?`<div class="facts">${e.feel?`<p><b>Hier spürst du es:</b> ${esc(e.feel)}</p>`:''}${e.breath?`<p><b>Atmung:</b> ${esc(e.breath)}</p>`:''}</div>`:''}
+  <h4>Darauf achten</h4><ul class="good">${e.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <h4>Typische Fehler – und wie du sie korrigierst</h4><ul class="bad">${e.errs.map((t,i)=>`<li>${esc(t)}${e.fix&&e.fix[i]?`<span class="fixit">→ ${esc(e.fix[i])}</span>`:''}</li>`).join('')}</ul>
+  ${e.safe?`<div class="safe"><b>Vorsicht:</b> ${esc(e.safe)}</div>`:''}
   <h4>Häufige Fragen</h4>${e.faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`;
  renderLv();$('ov').classList.add('open');$('ov').scrollTop=0;document.body.style.overflow='hidden';$('dX').focus();
  if(location.hash!=='#uebung'){ovPushed=true;location.hash='#uebung'}
@@ -1055,6 +1354,7 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Escape'&&$('ov').classList.contains('open'))closeOvUI();
 });
 
+$('addn').textContent=EX.length+' zur Auswahl';
 renderSettings();renderPlan();renderStats();restoreRun();
 if(location.hash==='#lauf'||location.hash==='#uebung')location.replace('#training');
 route();renderResume();

@@ -9,11 +9,11 @@ Eine Web-App ohne Installation und ohne Abhängigkeiten. Nur `index.html` im Bro
   - eigener Ton für „Pause“ und für „Los!“
   - dreifaches Piepen bei Halbzeit: „Seite wechseln“ (bei einseitigen Übungen)
   - Fanfare am Ende
-- **20 Übungen mit animierter SVG-Figur** in sechs Kategorien (Beine, Po & Hüfte, Brust & Arme, Rücken, Bauch, Kreislauf),
+- **32 Übungen mit animierter SVG-Figur** (rote Markierungen zeigen, was Boden, Wand oder Stuhl berührt) in sechs Kategorien (Beine, Po & Hüfte, Brust & Arme, Rücken, Bauch, Kreislauf),
   dazu eine Leiste „Ausgewogenheit“, die sich füllt, wenn alle Bereiche im Plan sind, und ein Trainer-Check mit Tipps. Darunter u. a.: Kniebeuge, Liegestütze, Ausfallschritt, Unterarmstütz,
-  Beckenheben, Hampelmann, Wandsitzen, Vierfüßler-Diagonal und Wadenheben.
+  Beckenheben, Seitstütz, Wand-Liegestütz, Rudern, Aufsteiger, Katze-Kuh und Burpee.
 - **Jede Übung in drei Stufen** (leicht / normal / schwer), z. B. Knie-Liegestütz, Stuhl-Kniebeuge, Step-Jack.
-- **Erklärungen für Einsteiger**: worauf du achten solltest, typische Fehler und häufige Fragen
+- **Erklärungen für Einsteiger**: Schritt-für-Schritt-Anleitung, wo man es spüren soll, Atmung, Fehler mit Korrektur, Vorsicht-Hinweise, worauf du achten solltest, typische Fehler und häufige Fragen
   („Darf die Ferse abheben?“, „Dürfen die Knie über die Zehen?“ …).
 - Vorlagen, eigener Plan, Reihenfolge „Übung für Übung“ oder „Zirkel“, Sprachansage, Vibration,
   Bildschirm bleibt an (Wake Lock), Serien-Zähler. Alles wird nur lokal im Browser gespeichert.
