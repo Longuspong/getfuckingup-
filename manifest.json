@@ -1,7 +1,7 @@
 {
   "name": "Steh auf – Intervalltraining",
   "short_name": "Steh auf",
-  "description": "Intervalltraining für Alltagsmenschen. Keine Geräte, kein Studio.",
+  "description": "Intervalltraining für Alltagsmenschen. Mit und ohne Geräte, kein Studio.",
   "lang": "de",
   "start_url": "./",
   "display": "standalone",
