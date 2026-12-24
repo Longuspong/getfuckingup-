@@ -1,10 +1,16 @@
 {
   "name": "Steh auf – Intervalltraining",
   "short_name": "Steh auf",
+  "description": "Intervalltraining für Alltagsmenschen. Keine Geräte, kein Studio.",
   "lang": "de",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#fbf7f0",
   "theme_color": "#2140b5",
-  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }

@@ -1,6 +1,6 @@
 # Steh auf. – Intervalltraining für Alltagsmenschen
 
-Eine Web-App ohne Installation und ohne Abhängigkeiten. Nur `index.html` im Browser öffnen.
+Eine Web-App ohne Installation, ohne Build-Schritt und ohne fremde Server. Nur `index.html` im Browser öffnen.
 
 ## Was sie kann
 - **Intervall-Timer** mit Belastung, Pause und Durchgängen (z. B. 30 s Kniebeuge, 30 s Pause, nochmal).
@@ -9,7 +9,7 @@ Eine Web-App ohne Installation und ohne Abhängigkeiten. Nur `index.html` im Bro
   - eigener Ton für „Pause“ und für „Los!“
   - dreifaches Piepen bei Halbzeit: „Seite wechseln“ (bei einseitigen Übungen)
   - Fanfare am Ende
-- **32 Übungen mit animierter SVG-Figur** (rote Markierungen zeigen, was Boden, Wand oder Stuhl berührt) in sechs Kategorien (Beine, Po & Hüfte, Brust & Arme, Rücken, Bauch, Kreislauf),
+- **32 Übungen mit animierter SVG-Figur** (Markierungen zeigen, was Boden, Wand oder Stuhl berührt – rot, im Training goldgelb) in sechs Kategorien (Beine, Po & Hüfte, Brust & Arme, Rücken, Bauch, Kreislauf),
   dazu eine Leiste „Ausgewogenheit“, die sich füllt, wenn alle Bereiche im Plan sind, und ein Trainer-Check mit Tipps. Darunter u. a.: Kniebeuge, Liegestütze, Ausfallschritt, Unterarmstütz,
   Beckenheben, Seitstütz, Wand-Liegestütz, Rudern, Aufsteiger, Katze-Kuh und Burpee.
 - **Jede Übung in drei Stufen** (leicht / normal / schwer), z. B. Knie-Liegestütz, Stuhl-Kniebeuge, Step-Jack.
@@ -21,11 +21,19 @@ Eine Web-App ohne Installation und ohne Abhängigkeiten. Nur `index.html` im Bro
 - **Meine Workouts**: Pläne speichern und als „Daran arbeite ich“ markieren – die stehen dann oben.
 - **Zurück-Taste sicher**: Sie pausiert das Training und führt zum Startbildschirm. Von dort geht es mit „Fortsetzen“ an derselben Stelle weiter, auch nach dem Schließen der App.
 - **Laute Signale** (2–3 kHz, mit Kompressor) und getrennte Regler für Signal- und Stimme-Lautstärke.
+- **Stoppuhr im Training**: Der Ring läuft mit der Zeit ab, die Farbe zeigt die Phase (Rot = Belastung, Blau = Pause).
 - Läuft als installierbare App (PWA) und nach dem ersten Aufruf auch offline.
 
 ## Aufs Handy
 Über GitHub Pages (oder einen beliebigen statischen Host) ausliefern, auf dem Handy öffnen und
 „Zum Home-Bildschirm hinzufügen“ wählen. iPhone: Ist der Lautlos-Schalter an, bleiben die Töne stumm.
+
+## Aufbau
+- `index.html` – die komplette App (Stil, Übungsdaten, Logik)
+- `fonts/` – Barlow und Barlow Condensed, selbst ausgeliefert (SIL Open Font License, siehe `fonts/OFL.txt`)
+- `icons/`, `icon.svg`, `manifest.json` – App-Symbole und Installation
+- `sw.js` – Offline-Cache. Die App startet aus dem Cache und lädt Änderungen im Hintergrund; eine neue Version ist
+  ab dem nächsten Öffnen aktiv. Wer Dateien in `fonts/` oder `icons/` ändert, erhöht dort die Versionsnummer.
 
 ## Hinweis
 Die App ersetzt keine ärztliche Beratung. Bei Schmerzen aufhören.
