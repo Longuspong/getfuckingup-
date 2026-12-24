@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Intervalltraining für Alltagsmenschen: 32 erklärte Übungen, Timer mit Tönen, ohne Geräte und ohne Anmeldung.">
+<meta name="description" content="Intervalltraining für Alltagsmenschen: 69 erklärte Übungen mit und ohne Geräte, Timer mit Tönen, ohne Anmeldung.">
 <meta name="theme-color" content="#2140b5">
 <title>Steh auf – Intervalltraining</title>
 <link rel="manifest" href="manifest.json">
@@ -24,15 +24,19 @@
 @font-face{font-family:Barlow;font-weight:700;font-display:swap;src:url(fonts/barlow-700.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-800.woff2) format("woff2")}
+/* Ersatzschriften in gleicher Breite, damit beim Laden nichts umbricht */
+@font-face{font-family:BarlowE;font-weight:400;src:local("Arial"),local("Roboto");size-adjust:97%}
+@font-face{font-family:BarlowE;font-weight:600 700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold");size-adjust:93%}
+@font-face{font-family:BarlowCE;font-weight:700 800;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold");size-adjust:77%}
 :root{color-scheme:light dark;
  --bg:light-dark(#fbf7f0,#0c1230);--ink:light-dark(#161a2e,#f1ede4);--mute:light-dark(#5b6076,#a8adc4);
  --mat:#2140b5;--go:#d62b22;--gold:#ffd28a;--wood:light-dark(#e4b46e,#a87838);--woodl:light-dark(#f7e8cf,#232a52);
- --red:light-dark(#e1322a,#ff5b48);--panel:light-dark(#ffffff,#141b42);--rule:light-dark(#e7dfd0,#283163);--prop:light-dark(#b98a4e,#8e6a3a);--ct:var(--red);--shadow:0 1px 2px rgba(20,26,60,.05),0 8px 24px rgba(20,26,60,.06)}
+ --red:light-dark(#e1322a,#ff5b48);--panel:light-dark(#ffffff,#141b42);--rule:light-dark(#e7dfd0,#283163);--prop:light-dark(#b98a4e,#8e6a3a);--ct:var(--red);--db:light-dark(#2140b5,#8ea2ff);--shadow:0 1px 2px rgba(20,26,60,.05),0 8px 24px rgba(20,26,60,.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,BarlowE,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",BarlowCE,sans-serif;line-height:1.05;margin:0}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 button:not(:disabled):active{transform:scale(.96)}
 .i{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none;vertical-align:-.22em;flex:none;pointer-events:none}
@@ -54,6 +58,8 @@ nav{position:sticky;top:0;z-index:14;background:var(--mat);color:#fff;padding:ma
 nav .wrap{display:flex;gap:6px}
 nav button{border:0;background:rgba(255,255,255,.14);color:#fff;padding:10px 18px;transition:background .15s;border-radius:999px;min-height:44px;font-weight:600}
 nav button[aria-current=true]{background:#fff;color:var(--mat)}
+/* Erst zeigen, wenn der Plan eingetragen ist – sonst rutscht beim Laden alles nach unten */
+.boot main,.boot .gobar{visibility:hidden}
 main{min-height:100vh;min-height:100svh}
 section{animation:show .2s ease-out}
 @keyframes show{from{opacity:0;transform:translateY(8px)}}
@@ -95,17 +101,17 @@ h3{font-size:22px;font-weight:700}
 .row.fix,.row:has(.sw){flex-wrap:nowrap}.row.fix .step{flex:none}
 .step{display:inline-flex;align-items:center;border:1.5px solid var(--rule);border-radius:12px}
 .step button{border:0;background:transparent;width:50px;height:50px;font-size:20px}
-.step output{min-width:3.1em;text-align:center;font:700 22px "Barlow Condensed",sans-serif;white-space:nowrap}
+.step output{min-width:3.1em;text-align:center;font:700 22px "Barlow Condensed",BarlowCE,sans-serif;white-space:nowrap}
 .sw{appearance:none;width:52px;height:30px;border-radius:999px;background:var(--rule);position:relative;cursor:pointer;margin:0;flex:none}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .sw:checked{background:var(--mat)}.sw:checked::after{left:25px}
 input[type=range]{accent-color:var(--mat);width:160px;height:44px}
 @media(max-width:900px){.sum{display:none!important}}/* Handy: Gesamtzeit steht schon in der Start-Leiste */
-.sum{--ct:var(--gold);display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;background:var(--mat);color:#fff;border-radius:18px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden}
+.sum{--ct:var(--gold);--db:var(--gold);--prop:#e9bf80;display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center;background:var(--mat);color:#fff;border-radius:18px;padding:20px;margin-bottom:18px;position:relative;overflow:hidden}
 .sum .big{font-size:clamp(56px,9vw,84px);font-weight:800;white-space:nowrap}
 .sum p{margin:2px 0;opacity:.9;font-size:15px}
 .sum .stage{height:120px;color:#fff;background:rgba(255,255,255,.08);border-radius:14px}
-.start{width:100%;border:0;background:var(--go);color:#fff;font:800 30px "Barlow Condensed",sans-serif;padding:16px;border-radius:16px;min-height:64px;letter-spacing:.02em;box-shadow:0 5px 0 #8c1711}
+.start{width:100%;border:0;background:var(--go);color:#fff;font:800 30px "Barlow Condensed",BarlowCE,sans-serif;padding:16px;border-radius:16px;min-height:64px;letter-spacing:.02em;box-shadow:0 5px 0 #8c1711}
 .start:active{transform:translateY(3px);box-shadow:0 2px 0 #8c1711}
 .start:disabled{opacity:.4}
 .hint{font-size:14px;color:var(--mute);margin:12px 0 0}
@@ -117,7 +123,7 @@ input[type=range]{accent-color:var(--mat);width:160px;height:44px}
 /* Ausgewogenheit */
 .cov{margin:18px 0 0;padding:14px 16px;border-radius:16px;background:var(--woodl)}
 .covhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.covhd b{font:700 22px "Barlow Condensed",sans-serif}.covhd span{font:700 20px "Barlow Condensed",sans-serif;color:var(--mute)}
+.covhd b{font:700 22px "Barlow Condensed",BarlowCE,sans-serif}.covhd span{font:700 20px "Barlow Condensed",BarlowCE,sans-serif;color:var(--mute)}
 .cov.full .covhd span{color:#2f9e5b}
 .covbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:10px 0 6px}
 .seg6{border:0;background:none;padding:0;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-height:44px;text-align:center}
@@ -128,6 +134,11 @@ input[type=range]{accent-color:var(--mat);width:160px;height:44px}
 .seg6.on span{color:var(--ink)}
 .covtxt{margin:6px 0 0;font-size:15px}
 .miss{border:1.5px dashed var(--red);background:var(--panel);color:var(--red);border-radius:999px;padding:4px 12px;min-height:36px;font-weight:700;font-size:14px;margin:3px 2px}
+.eqbar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;margin-bottom:8px;scrollbar-width:none}
+.eqbar button{flex:none;border:0;background:var(--woodl);border-radius:10px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px;white-space:nowrap}
+.eqbar button[aria-pressed=true]{background:var(--mat);color:#fff}
+.tags .eqt,.ex .eqt{background:var(--mat);color:#fff}
+.ex .eqt{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;margin-top:6px}
 .cattabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:thin}
 .ctab{flex:none;border:1.5px solid var(--rule);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .ctab small{opacity:.55;font-weight:600}
@@ -168,8 +179,8 @@ svg.fig{display:block;width:100%;height:100%}
 .coach{border-radius:18px;padding:16px 18px;margin:0 0 18px;background:var(--panel);border:2px solid var(--rule);position:relative}
 .coach.good{border-color:#2f9e5b}.coach.tip{border-color:var(--wood)}.coach.warn{border-color:var(--red)}
 .coach .who{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.coach .who b{font:700 22px/1.1 "Barlow Condensed",sans-serif}
-.coach .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font:800 18px "Barlow Condensed",sans-serif}
+.coach .who b{font:700 22px/1.1 "Barlow Condensed",BarlowCE,sans-serif}
+.coach .av{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font:800 18px "Barlow Condensed",BarlowCE,sans-serif}
 .coach.good .av{background:#2f9e5b}.coach.tip .av{background:var(--wood);color:#3a2706}.coach.warn .av{background:var(--red)}
 .coach ul{margin:6px 0 0;padding:0;list-style:none}
 .coach li{padding:6px 0 6px 26px;position:relative;font-size:16px;line-height:1.45}
@@ -194,7 +205,7 @@ svg.fig{display:block;width:100%;height:100%}
 .lvbox{background:var(--woodl);border-radius:14px;padding:14px 16px}
 .lvbox h3{margin-bottom:4px}
 .lvbox p{margin:0}
-.dgrid h4{font:700 20px "Barlow Condensed",sans-serif;margin:0 0 6px}
+.dgrid h4{font:700 20px "Barlow Condensed",BarlowCE,sans-serif;margin:0 0 6px}
 .dgrid ul{margin:0 0 18px;padding-left:1.2em}
 .dgrid li{margin:4px 0}
 .dgrid ul.bad li::marker{content:"✕  ";color:var(--red)}
@@ -205,7 +216,7 @@ details p{margin:6px 0 0}
 .chip.addbtn{margin-top:14px;width:100%;min-height:54px;font-size:17px;background:var(--mat);border-color:var(--mat);color:#fff}
 .chip.addbtn.in{background:transparent;color:inherit;border-color:var(--rule)}
 /* Training: Stoppuhr mit Zifferblatt, das abläuft */
-#run{--ct:var(--gold);position:fixed;inset:0;z-index:30;display:none;color:#fff;background:#232945;transition:background .35s;flex-direction:column;overflow:hidden;padding:max(12px,env(safe-area-inset-top)) max(4vw,14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom))}
+#run{--ct:var(--gold);--db:var(--gold);--prop:#e9bf80;position:fixed;inset:0;z-index:30;display:none;color:#fff;background:#232945;transition:background .35s;flex-direction:column;overflow:hidden;padding:max(12px,env(safe-area-inset-top)) max(4vw,14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom))}
 #run.open{display:flex}
 #run::before{content:"";position:absolute;right:-22vmax;bottom:-22vmax;width:70vmax;height:70vmax;border:max(6px,.8vmax) solid rgba(255,255,255,.07);border-radius:50%;pointer-events:none}
 #rIn{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
@@ -218,19 +229,20 @@ details p{margin:6px 0 0}
 #rEl{font-variant-numeric:tabular-nums;white-space:nowrap}
 .rx{border:0;background:rgba(255,255,255,.18);color:#fff;width:48px;height:48px;border-radius:50%;font-size:20px;line-height:1;flex:none}
 .rmid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;min-height:0;overflow:hidden;text-align:center}
-.phase{font:800 clamp(30px,6vw,52px)/1.1 "Barlow Condensed",sans-serif}
+.phase{font:800 clamp(30px,6vw,52px)/1.1 "Barlow Condensed",BarlowCE,sans-serif}
 .phase small{opacity:.75;font-size:.6em;white-space:nowrap}
-.rname{font:700 clamp(22px,4.5vw,38px)/1.15 "Barlow Condensed",sans-serif;opacity:.95}
+.rname{font:700 clamp(22px,4.5vw,38px)/1.15 "Barlow Condensed",BarlowCE,sans-serif;opacity:.95}
+.gear{display:inline-block;margin-top:6px;background:var(--gold);color:#3a2706;font-weight:700;font-size:15px;padding:3px 12px;border-radius:999px}
 .watch{--w:min(38vw,56vh,460px);position:relative;width:var(--w);aspect-ratio:200/212;margin:10px auto 0}
 .watch svg{position:absolute;inset:0;width:100%;height:100%}
 .watch circle{fill:none;stroke:#fff}
 .watch .wt{stroke-width:11;stroke-opacity:.22}
 .watch .wk{stroke-width:6;stroke-opacity:.5;stroke-dasharray:.4 4.6;stroke-dashoffset:.2}
 .watch .wp{stroke-width:11;stroke-dasharray:1 1}
-.timer{font:800 clamp(90px,22vmin,200px)/.9 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.timer{font:800 clamp(90px,22vmin,200px)/.9 "Barlow Condensed",BarlowCE,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .watch .timer{position:absolute;inset:5.6% 0 0;display:grid;place-items:center;font-size:calc(var(--w)*.56);line-height:1}
 .watch .timer.long{font-size:calc(var(--w)*.38)}
-.side{position:absolute;left:50%;bottom:0;transform:translateX(-50%);background:#fff;color:var(--go);font:800 26px/1.2 "Barlow Condensed",sans-serif;padding:6px 16px;border-radius:12px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.side{position:absolute;left:50%;bottom:0;transform:translateX(-50%);background:#fff;color:var(--go);font:800 26px/1.2 "Barlow Condensed",BarlowCE,sans-serif;padding:6px 16px;border-radius:12px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .side[hidden]{display:none}
 .cue{font-size:17px;line-height:1.45;max-width:46ch;margin:12px auto 0;opacity:.95;text-wrap:balance}
 .rfig{height:100%;min-height:100px;max-height:60vh}
@@ -249,26 +261,26 @@ details p{margin:6px 0 0}
 .donebox .phase{font-size:clamp(44px,10vw,72px)}
 .donebox .rfig{height:clamp(130px,30vh,280px)}
 .dstat{display:flex;justify-content:center;gap:10px;margin:14px 0}
-.dstat div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px;min-width:96px}.dstat b{display:block;font:800 40px/1 "Barlow Condensed",sans-serif}.dstat span{font-size:14px;opacity:.9}
+.dstat div{background:rgba(255,255,255,.12);border-radius:14px;padding:10px 16px;min-width:96px}.dstat b{display:block;font:800 40px/1 "Barlow Condensed",BarlowCE,sans-serif}.dstat span{font-size:14px;opacity:.9}
 .chip.inv{color:#fff;border-color:rgba(255,255,255,.6)}
 #toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;z-index:40;box-shadow:0 8px 30px rgba(0,0,0,.3);transition:opacity .3s;max-width:90vw;text-align:center;pointer-events:none}
 /* Kleine Handys und Querformat */
-@media(max-width:600px) and (max-height:600px){.watch{--w:26vh}.rfig{min-height:0}.rmid .cue{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.rb{height:64px}.donebox .rfig{height:100px}.dstat{gap:6px}.dstat div{min-width:0;flex:1;padding:8px 6px}}
+@media(max-width:600px) and (max-height:600px){.watch{--w:26vh}.rfig{min-height:0}.gear{font-size:13px;margin-top:3px}.rmid .cue{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.rb{height:64px}.donebox .rfig{height:100px}.dstat{gap:6px}.dstat div{min-width:0;flex:1;padding:8px 6px}}
 @media(max-height:480px) and (orientation:landscape){.rmid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.rmid>div:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 18px;align-items:center;text-align:left}.rmid>div:first-child>*{grid-column:2}.rmid>div:first-child>.watch{--w:min(38vw,50vh);grid-area:1/1/9/2;margin:0}.phase{font-size:28px;align-self:end}.rname{font-size:21px}.cue{font-size:15px;margin:4px 0 0}.rbar{margin-bottom:4px}#run .rb{height:52px}.side{font-size:20px;padding:4px 12px}.coachmsg{display:none}.donebox .rfig{display:none}.donebox .phase{font-size:36px}.dstat{margin:8px 0}.dstat div{padding:6px 14px}.dstat b{font-size:30px}.donebox .cue{display:none}.donebox .rbot{flex-wrap:nowrap}}
 /* Start-Leiste unten */
 .gobar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--rule);box-shadow:0 -6px 20px rgba(10,14,40,.08);padding:10px max(4vw,14px) max(14px,env(safe-area-inset-bottom))}
 .gobar>div{max-width:1240px;margin:0 auto;display:flex;gap:14px;align-items:center}
-.gobar .gt{flex:none;line-height:1.1}.gobar .gt b{display:block;font:800 34px "Barlow Condensed",sans-serif}.gobar .gt span{font-size:13px;color:var(--mute)}
+.gobar .gt{flex:none;line-height:1.1}.gobar .gt b{display:block;font:800 34px "Barlow Condensed",BarlowCE,sans-serif}.gobar .gt span{font-size:13px;color:var(--mute)}
 .gobar .start{flex:1;max-width:520px;margin-left:auto;font-size:28px;min-height:60px;padding:10px}
 .gobar[hidden]{display:none}
 main.band{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 /* Aufklapper */
 details.fold{margin-top:20px;border:1.5px solid var(--rule);border-radius:16px;background:var(--panel)}
-details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;min-height:60px;font:700 22px "Barlow Condensed",sans-serif;user-select:none}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;min-height:60px;font:700 22px "Barlow Condensed",BarlowCE,sans-serif;user-select:none}
 details.fold>summary::-webkit-details-marker{display:none}
 details.fold>summary::after{content:"";width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);transition:transform .2s;margin:-6px 4px 0 0;flex:none}
 details.fold[open]>summary::after{transform:rotate(225deg);margin-top:6px}
-details.fold>summary small{font:400 14px Barlow,sans-serif;color:var(--mute);margin-left:auto}
+details.fold>summary small{font:400 14px Barlow,BarlowE,sans-serif;color:var(--mute);margin-left:auto}
 details.fold>.in{padding:0 14px 14px}
 .card details.fold{background:transparent}
 .settings{margin-top:18px}
@@ -287,9 +299,9 @@ details.fold>.in{padding:0 14px 14px}
 .flag{display:inline-block;background:var(--go);color:#fff;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;letter-spacing:.02em;vertical-align:2px}
 .resume{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--go);color:#fff;border-radius:18px;padding:14px 16px;margin-bottom:20px}
 .resume[hidden]{display:none}
-.resume p{margin:0;flex:1 1 220px}.resume p b{font:800 24px "Barlow Condensed",sans-serif;display:block}
+.resume p{margin:0;flex:1 1 220px}.resume p b{font:800 24px "Barlow Condensed",BarlowCE,sans-serif;display:block}
 .resume button{border:0;border-radius:999px;min-height:52px;padding:8px 20px;font-weight:700;font-size:16px}
-.resume .go3{background:#fff;color:var(--go);font:800 22px "Barlow Condensed",sans-serif}
+.resume .go3{background:#fff;color:var(--go);font:800 22px "Barlow Condensed",BarlowCE,sans-serif}
 .resume .no{background:rgba(255,255,255,.18);color:#fff}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
 .hcard{content-visibility:auto;contain-intrinsic-size:auto 210px;background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
@@ -302,7 +314,7 @@ details.fold>.in{padding:0 14px 14px}
 .hcard .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .hcard .chip.del{color:var(--red)}
 .hstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 8px}
-.hstat div{background:var(--mat);color:#fff;border-radius:14px;padding:12px 14px}.hstat b{display:block;font:800 40px "Barlow Condensed",sans-serif;line-height:1}
+.hstat div{background:var(--mat);color:#fff;border-radius:14px;padding:12px 14px}.hstat b{display:block;font:800 40px "Barlow Condensed",BarlowCE,sans-serif;line-height:1}
 .hstat span{font-size:14px;opacity:.9}
 .vh{font-size:30px;margin:28px 0 6px}.vh:first-child{margin-top:0}
 .ab{color:var(--red);font-weight:700}
@@ -315,19 +327,19 @@ details.fold>.in{padding:0 14px 14px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:8px 2px 0}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{display:inline-block;flex:none}.ldot{width:10px;height:10px;border-radius:50%;background:var(--red)}.lbar{width:18px;height:4px;border-radius:2px;background:var(--red)}.lfar{width:18px;height:6px;border-radius:3px;background:var(--ink);opacity:.35}
-ol.how{margin:0 0 6px;padding-left:1.4em}ol.how li{margin:6px 0;padding-left:4px}ol.how li::marker{font:800 18px "Barlow Condensed",sans-serif;color:var(--red)}
+ol.how{margin:0 0 6px;padding-left:1.4em}ol.how li{margin:6px 0;padding-left:4px}ol.how li::marker{font:800 18px "Barlow Condensed",BarlowCE,sans-serif;color:var(--red)}
 .facts{background:var(--woodl);border-radius:14px;padding:10px 14px;margin:14px 0 4px}.facts p{margin:4px 0}
 .fixit{display:block;color:var(--mute);font-size:15px;margin-top:2px}
 .safe{border-left:4px solid var(--red);background:var(--panel);padding:10px 14px;border-radius:0 12px 12px 0;margin:16px 0 4px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body>
+<body class="boot">
 <header class="band">
  <div class="wrap top">
   <div>
    <h1>Steh auf<span>.</span></h1>
-   <p class="tag">Intervalltraining für Leute, deren letzter Sport der Bundesjugendspiele-Weitsprung war. Keine Geräte, kein Studio, nur du, der Boden und ein Piepton.</p>
+   <p class="tag">Intervalltraining für Leute, deren letzter Sport der Bundesjugendspiele-Weitsprung war. Kein Studio, nur du, der Boden und ein Piepton. Geräte? Gern, kein Muss.</p>
   </div>
   <div class="stats" id="stats"></div>
  </div>
@@ -347,6 +359,7 @@ ol.how{margin:0 0 6px;padding-left:1.4em}ol.how li{margin:6px 0;padding-left:4px
     <div class="chips" style="margin-top:10px"><button class="chip" id="saveP">Plan speichern</button></div>
     <div class="cov" id="cov"></div>
     <details class="fold" id="addbox"><summary id="addh">+ Übung hinzufügen <small id="addn"></small></summary><div class="in">
+     <div class="eqbar" id="eqbar" role="group" aria-label="Geräte"></div>
      <div class="cattabs" id="cattabs" role="tablist"></div>
      <div class="adder" id="adder"></div>
     </div></details>
@@ -398,7 +411,7 @@ ol.how{margin:0 0 6px;padding-left:1.4em}ol.how li{margin:6px 0;padding-left:4px
  <div class="dgrid">
   <div>
    <div class="bigstage" id="dFig"></div>
-   <p class="legend"><span><i class="ldot"></i>berührt Boden, Wand oder Stuhl</span><span><i class="lbar"></i>liegt flach auf</span><span><i class="lfar"></i>blass = Arm/Bein auf der anderen Seite</span></p>
+   <p class="legend"><span><i class="ldot"></i>berührt Boden, Wand oder Gerät</span><span><i class="lbar"></i>liegt flach auf</span><span><i class="lfar"></i>blass = Arm/Bein auf der anderen Seite</span></p>
    <div class="lvtabs" id="dLv"></div>
    <div class="lvbox" id="dLvBox"></div>
    <button class="chip addbtn" id="dAdd"></button>
@@ -438,10 +451,10 @@ const EX=[
       ['Meine Knie knacken.','Knacken ohne Schmerz ist harmlos. Bei Schmerz: weniger tief, langsamer, und wenn es bleibt, ärztlich abklären lassen.']]},
 {id:'pushup',name:'Liegestütze',mus:'Brust, Schultern, Arme, Rumpf',per:2600,
  poses:[{H:[143,99],N:[132,104],P:[95,120],E:[132,127],W:[132,150],K:[68,132],A:[42,143],T:[37,150]},
-        {H:[138,134],N:[126,135],P:[92,138],E:[107,139],W:[132,150],K:[66,141],A:[42,143],T:[37,150]}],
+        {H:[138,133],N:[126,134],P:[92,137],E:[107,138],W:[132,150],K:[66,141],A:[42,143],T:[37,150]}],
  lv:{l:{n:'Knie-Liegestütz',d:'Knie auf dem Boden (gern auf ein Kissen), Füße in der Luft. Der Körper bildet trotzdem eine Linie von Knie bis Kopf. Noch zu schwer? Mach sie stehend an der Wand oder mit den Händen auf einer Tischkante.',
         poses:[{H:[142,98],N:[132,104],P:[90,128],E:[132,127],W:[132,150],K:[60,146],A:[38,134],T:[31,130]},
-               {H:[138,134],N:[126,136],P:[90,141],E:[107,139],W:[132,150],K:[60,146],A:[38,134],T:[31,130]}]},
+               {H:[138,133],N:[126,134],P:[90,137],E:[107,138],W:[132,150],K:[60,146],A:[38,134],T:[31,130]}]},
      m:{n:'Klassischer Liegestütz',d:'Auf Händen und Zehenspitzen, Körper gerade wie ein Brett. Brust kontrolliert Richtung Boden, dann wegdrücken.'},
      s:{n:'Langsame Liegestütze',d:'3 Sekunden runter, kurz über dem Boden halten, zügig hoch. Später: Füße auf eine Stufe.'}},
  tips:['Hände etwa schulterbreit, direkt unter den Schultern.','Ellbogen schräg nach hinten (ca. 45°), nicht wie ein T zur Seite.','Bauch und Po anspannen – der Körper ist ein Brett.','Blick auf den Boden kurz vor die Hände, Nacken lang.','Lieber 5 saubere als 15 halbe.'],
@@ -811,13 +824,520 @@ EX.push(
  safe:'Für Nachbarn unten: Variante „im Gehen“ ist leise.',
  faq:[['Unterschied zum Knieheben?','Beim Knieheben arbeitet die Vorderseite, beim Anfersen die Rückseite der Beine. Beides zusammen ist ein guter Kreislauf-Mix.']]}
 );
+/* Geräte zum Zeichnen: Bodenbarren (x = Mitte), Stange von vorn, Stange von der Seite (x/y = Stange, px = Pfosten) */
+const PAR=x=>`<path d="M${x-17} 136H${x+17}M${x-11} 137V151M${x+11} 137V151" fill="none" stroke="var(--prop)" stroke-width="5" stroke-linecap="round"/>`;
+const BAR='<path d="M34 151V-14M166 151V-14" fill="none" stroke="var(--prop)" stroke-width="5" stroke-linecap="round" opacity=".55"/><path d="M28 -14H172" stroke="var(--prop)" stroke-width="6" stroke-linecap="round"/>';
+const RACK=(x,y,px)=>`<path d="M${px} 151V${y}H${x}" fill="none" stroke="var(--prop)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/><circle cx="${x}" cy="${y}" r="5" fill="var(--prop)"/>`;
+/* Klassiker ohne Geräte */
+EX.push(
+{id:'situp',name:'Sit-up',mus:'Bauch, Hüftbeuger',cat:['bauch'],per:2800,
+ poses:[{H:[40,140],N:[53,143],P:[98,143],E:[58,128],W:[42,134],K:[126,118],A:[136,147],T:[148,150]},
+       {H:[114,87],N:[109,100],P:[98,143],E:[126,99],W:[120,84],K:[126,118],A:[136,147],T:[148,150]}],
+ lv:{l:{n:'Mit Armschwung',d:'Arme liegen lang über dem Kopf. Schwing sie nach vorn und nutz den Schwung, um hochzukommen.',
+        poses:[{H:[40,140],N:[53,143],P:[98,143],E:[31,146],W:[9,147],K:[126,118],A:[136,147],T:[148,150]},
+         {H:[116,88],N:[110,101],P:[98,143],E:[131,108],W:[152,112],K:[126,118],A:[136,147],T:[148,150]}]},
+     m:{n:'Klassischer Sit-up',d:'Fingerspitzen an die Schläfen. Rolle dich Wirbel für Wirbel hoch, bis du aufrecht sitzt, und genauso langsam zurück.'},
+     s:{n:'Langsam ablassen',d:'Zügig hoch, dann 4 Sekunden zurück bis kurz über den Boden. Mit Kurzhantel vor der Brust wird es noch schwerer.'}},
+ tips:['Knie etwa 90° gebeugt, Füße fest am Boden.','Rücken rund einrollen, nicht am Stück hochreißen.','Der Bauch zieht dich hoch, nicht der Nacken.','Heben die Füße ab? Klemm sie unters Sofa.'],
+ errs:['Hände reißen am Kopf.','Mit Schwung hochgeschleudert, runter fallen gelassen.','Füße heben ständig ab.'],
+ fix:['Fingerspitzen nur anlegen oder die Arme vor der Brust kreuzen.','Runter doppelt so lange brauchen wie hoch.','Füße unters Sofa klemmen oder näher zum Po stellen.'],
+ how:['Leg dich auf den Rücken, stell die Füße auf, Knie etwa 90°.','Leg die Fingerspitzen an die Schläfen, Ellbogen zeigen nach außen.','Zieh den Bauch fest und roll erst Kopf, dann Schultern, dann den Rücken vom Boden.','Komm hoch, bis du aufrecht sitzt.','Roll dich langsam wieder ab, bis die Schultern den Boden berühren.'],
+ feel:'Der ganze Bauch, oben auch vorn an der Hüfte.',breath:'Hochkommen ausatmen, ablegen einatmen.',safe:'Bei Rückenbeschwerden lieber Crunch oder Unterarmstütz – die belasten die Lendenwirbel weniger.',
+ faq:[['Sit-up oder Crunch?','Beim Crunch heben nur die Schultern ab, das ist reine Bauchsache. Beim Sit-up kommst du ganz hoch, da arbeiten die Hüftbeuger mit. Für Einsteiger ist der Crunch der leichtere Start.'],['Bekomme ich davon ein Sixpack?','Die Bauchmuskeln werden stärker, ja. Sichtbar werden sie erst, wenn der Körperfettanteil sinkt – das entscheidet vor allem die Ernährung.']]},
+{id:'bicycle',name:'Fahrrad-Crunch',mus:'Gerader und schräger Bauch',cat:['bauch'],per:2200,
+ poses:[{H:[50,120],N:[60,130],P:[98,143],E:[72,113],W:[56,114],K:[84,114],A:[113,125],T:[122,119],E2:[48,112],W2:[53,122],K2:[129,135],A2:[159,128],T2:[168,123]},
+       {H:[50,120],N:[60,130],P:[98,143],E:[48,112],W:[53,122],K:[129,135],A:[159,128],T:[168,123],E2:[72,113],W2:[56,114],K2:[84,114],A2:[113,125],T2:[122,119]}],
+ lv:{l:{n:'Füße tippen auf',d:'Schultern oben. Abwechselnd ein Knie heranziehen, der andere Fuß bleibt am Boden stehen.',
+        poses:[{H:[50,120],N:[60,130],P:[98,143],E:[72,113],W:[56,114],K:[84,114],A:[113,125],T:[122,119],E2:[48,112],W2:[53,122],K2:[124,120],A2:[136,147],T2:[148,150]},
+         {H:[50,120],N:[60,130],P:[98,143],E:[48,112],W:[53,122],K:[124,120],A:[136,147],T:[148,150],E2:[72,113],W2:[56,114],K2:[84,114],A2:[113,125],T2:[122,119]}]},
+     m:{n:'Fahrrad-Crunch',d:'Beine in der Luft wie beim Radfahren. Rechter Ellbogen Richtung linkes Knie, dann andersherum.'},
+     s:{n:'Langsam mit Halten',d:'Jede Seite 2 Sekunden halten, das gestreckte Bein ganz knapp über dem Boden.'}},
+ tips:['Die Schulter dreht sich zum Knie, nicht nur der Ellbogen.','Unterer Rücken bleibt am Boden.','Langsam! Tempo macht es leichter, nicht besser.','Ellbogen bleiben weit außen.'],
+ errs:['Hektisches Strampeln ohne Drehung.','Hände ziehen den Kopf nach vorn.','Hohlkreuz beim gestreckten Bein.'],
+ fix:['Pro Seite bis zwei zählen.','Fingerspitzen nur antippen, Blick zur Decke.','Das Bein höher strecken, bis der Rücken wieder aufliegt.'],
+ how:['Leg dich auf den Rücken, Fingerspitzen an die Schläfen.','Heb Kopf und Schultern vom Boden, Beine angewinkelt in die Luft.','Zieh ein Knie heran und dreh die gegenüberliegende Schulter dorthin.','Streck dabei das andere Bein lang aus.','Wechsle fließend die Seite.'],
+ feel:'Seitlicher Bauch und die Mitte.',breath:'Bei jeder Drehung ausatmen.',safe:'Zieht es im Nacken, leg den Kopf ab und beweg nur die Beine.',
+ faq:[['Wie schnell soll ich treten?','Langsam. Eine Seite dauert etwa eine Sekunde. Wer schneller tritt, macht meist nur noch Beinarbeit.']]},
+{id:'twist',name:'Russian Twist',mus:'Schräger Bauch, Rumpf',cat:['bauch'],per:2000,
+ poses:[{front:1,H:[95,82],N:[97,96],S:[88,102],P:[100,140],S2:[106,99],E:[65,101],W:[62,124],E2:[87,113],W2:[68,126],K:[86,118],A:[90,146],T:[86,150],K2:[114,118],A2:[110,146],T2:[114,150]},
+       {front:1,H:[105,82],N:[103,96],S:[94,99],P:[100,140],S2:[112,102],E:[118,116],W:[132,126],E2:[128,110],W2:[138,124],K:[86,118],A:[90,146],T:[86,150],K2:[114,118],A2:[110,146],T2:[114,150]}],
+ lv:{l:{n:'Füße am Boden',d:'Setz dich hin, Füße aufgestellt, Oberkörper leicht zurück. Dreh die Hände langsam von einer Seite zur anderen.'},
+     m:{n:'Mit Bodentippen',d:'Lehn dich weiter zurück und tipp mit beiden Händen neben der Hüfte auf den Boden.'},
+     s:{n:'Mit Kurzhantel, Füße hoch',d:'Halte eine Kurzhantel mit beiden Händen vor dem Bauch, Füße knapp über dem Boden. Ohne Hantel geht auch eine volle Flasche.',db:'v',
+        poses:[{front:1,H:[95,82],N:[97,96],S:[88,102],P:[100,140],S2:[106,99],E:[65,99],W:[64,122],E2:[92,117],W2:[70,124],K:[84,112],A:[92,134],T:[88,139],K2:[116,112],A2:[108,134],T2:[112,139]},
+         {front:1,H:[105,82],N:[103,96],S:[94,99],P:[100,140],S2:[112,102],E:[116,114],W:[130,124],E2:[128,109],W2:[136,122],K:[84,112],A:[92,134],T:[88,139],K2:[116,112],A2:[108,134],T2:[112,139]}]}},
+ tips:['Die Brust dreht mit, nicht nur die Arme.','Rücken lang und gerade, kein runder Buckel.','Bauch fest, Schultern weg von den Ohren.','Blick folgt den Händen.'],
+ errs:['Nur die Arme schwingen hin und her.','Der Rücken wird rund.','Zu schnell mit Schwung.'],
+ fix:['Stell dir vor, dein Brustbein ist eine Taschenlampe – leuchte nach links und rechts.','Weniger weit zurücklehnen, Brust raus.','An jeder Seite kurz stoppen.'],
+ how:['Setz dich auf den Boden, Knie gebeugt, Füße aufgestellt.','Lehn den geraden Oberkörper zurück, bis der Bauch anspringt.','Nimm die Hände vor der Brust zusammen.','Dreh Schultern und Hände zu einer Seite, kurz stoppen.','Dreh über die Mitte zur anderen Seite.'],
+ feel:'Seitlich am Bauch und tief in der Mitte.',breath:'Beim Drehen ausatmen, in der Mitte einatmen.',safe:'Bei Bandscheibenproblemen besser Seitstütz oder Toter Käfer machen – Drehen unter Last ist dann nichts.',
+ faq:[['Wie schwer sollte die Hantel sein?','Fang mit 2 bis 4 kg an. Erst wenn du langsam und mit geradem Rücken drehst, darf es mehr werden.']]},
+{id:'flutter',name:'Beinschlag (Flutter Kicks)',mus:'Unterer Bauch, Hüftbeuger',cat:['bauch'],per:1000,
+ poses:[{H:[40,140],N:[53,143],P:[98,143],E:[75,147],W:[97,148],K:[129,133],A:[158,122],T:[168,117],K2:[130,142],A2:[161,140],T2:[171,137]},
+       {H:[40,140],N:[53,143],P:[98,143],E:[75,147],W:[97,148],K:[130,142],A:[161,140],T:[171,137],K2:[129,133],A2:[158,122],T2:[168,117]}],
+ lv:{l:{n:'Beine höher',d:'Beine schräg nach oben und kleine Schläge. Je höher die Beine, desto leichter für den Rücken.',
+        poses:[{H:[40,140],N:[53,143],P:[98,143],E:[75,147],W:[97,148],K:[113,115],A:[127,87],T:[134,79],K2:[121,121],A2:[143,99],T2:[151,92]},
+         {H:[40,140],N:[53,143],P:[98,143],E:[75,147],W:[97,148],K:[121,121],A:[143,99],T:[151,92],K2:[113,115],A2:[127,87],T2:[134,79]}]},
+     m:{n:'Beinschlag flach',d:'Gestreckte Beine knapp über dem Boden, abwechselnd kurz auf und ab wie beim Kraulen.'},
+     s:{n:'Mit Kopf und Schultern oben',d:'Zusätzlich Kopf und Schultern anheben und oben halten. Der Bauch hat keine Sekunde Pause.',
+        poses:[{H:[45,122],N:[57,130],P:[98,143],E:[78,134],W:[100,130],K:[129,133],A:[158,122],T:[168,117],K2:[130,142],A2:[161,140],T2:[171,137]},
+         {H:[45,122],N:[57,130],P:[98,143],E:[78,134],W:[100,130],K:[130,142],A:[161,140],T:[171,137],K2:[129,133],A2:[158,122],T2:[168,117]}]}},
+ tips:['Unterer Rücken bleibt fest am Boden.','Kleine Schläge aus der Hüfte, Knie fast gestreckt.','Zehen lang machen.','Hände unter den Po, wenn der Rücken abhebt.'],
+ errs:['Hohlkreuz.','Große, schwungvolle Tritte.','Luft anhalten.'],
+ fix:['Beine höher nehmen oder Hände unter den Po schieben.','Nur etwa eine Handbreit auf und ab.','Laut mitzählen, dann atmest du automatisch.'],
+ how:['Leg dich auf den Rücken, Arme neben den Körper.','Drück den unteren Rücken in den Boden.','Heb beide gestreckten Beine ein Stück an.','Schlag die Beine abwechselnd klein auf und ab.','Halt den Rücken unten, bis die Zeit um ist.'],
+ feel:'Unterer Bauch und vorn an der Hüfte.',breath:'Ruhig weiteratmen, etwa vier Schläge pro Atemzug.',safe:'Zwickt der untere Rücken, sofort die Beine höher nehmen.',
+ faq:[['Mein Rücken hebt immer ab.','Dann sind die Beine zu tief. Nimm sie so weit hoch, bis der Rücken aufliegt. Tiefer geht es, wenn der Bauch stärker ist.']]},
+{id:'hollow',name:'Hollow Hold (Schiffchen)',mus:'Ganzer Bauch, Körperspannung',cat:['bauch'],per:3000,
+ poses:[{H:[45,123],N:[57,131],P:[98,143],E:[36,121],W:[15,112],K:[129,136],A:[159,128],T:[169,124]},
+       {H:[45,121],N:[57,129],P:[98,143],E:[36,118],W:[15,109],K:[129,134],A:[159,125],T:[169,121]}],
+ lv:{l:{n:'Knie angezogen',d:'Knie über der Hüfte, Arme nach vorn neben die Knie. Schultern vom Boden und halten.',
+        poses:[{H:[46,122],N:[58,130],P:[98,143],E:[80,124],W:[102,119],K:[112,114],A:[142,120],T:[151,114]},
+         {H:[46,120],N:[58,128],P:[98,143],E:[80,122],W:[102,117],K:[112,113],A:[142,118],T:[151,112]}]},
+     m:{n:'Hollow Hold',d:'Arme lang über den Kopf, Beine gestreckt knapp über dem Boden. Dein Körper ist eine flache Schale.'},
+     s:{n:'Schaukeln (Hollow Rock)',d:'Form halten und wie ein Schaukelstuhl vor und zurück wippen, ohne dass sich etwas verbiegt.',
+        poses:[{H:[47,113],N:[58,123],P:[98,143],E:[38,111],W:[19,99],K:[130,142],A:[161,140],T:[171,138]},
+         {H:[43,132],N:[55,138],P:[98,143],E:[33,133],W:[11,127],K:[128,131],A:[155,116],T:[164,110]}]}},
+ tips:['Unterer Rücken klebt am Boden – das ist das Wichtigste.','Bauchnabel nach innen, Rippen nach unten.','Schultern vom Boden, Kinn leicht zur Brust.','Lieber Knie anziehen als Hohlkreuz.'],
+ errs:['Unterer Rücken hebt ab.','Luft anhalten.','Kopf hängt nach hinten.'],
+ fix:['Beine höher oder Knie anziehen, bis der Rücken aufliegt.','Kurz und flach weiteratmen.','Blick zu den Knien.'],
+ how:['Leg dich auf den Rücken und drück den unteren Rücken in den Boden.','Heb Kopf und Schultern ein Stück an.','Heb die gestreckten Beine knapp über den Boden.','Streck die Arme lang nach hinten.','Halten und ruhig weiteratmen.'],
+ feel:'Der ganze Bauch von oben bis unten. Zittern ist normal.',breath:'Flach und gleichmäßig weiteratmen.',safe:'Ein Hohlkreuz ist hier das Stoppsignal: Knie anziehen oder kurz ablegen.',
+ faq:[['Wofür brauche ich das?','Für Körperspannung. Genau die hilft dir bei Klimmzug, L-Sitz und Liegestütz.']]},
+{id:'jackknife',name:'Klappmesser',mus:'Bauch, Hüftbeuger',cat:['bauch'],per:2600,
+ poses:[{H:[40,141],N:[53,143],P:[98,143],E:[31,145],W:[9,146],K:[130,142],A:[161,143],T:[171,139]},
+       {H:[71,92],N:[77,104],P:[98,143],E:[99,97],W:[121,90],K:[118,118],A:[138,94],T:[146,87]}],
+ lv:{l:{n:'Päckchen',d:'Knie zur Brust ziehen und gleichzeitig den Oberkörper aufrichten. Hände neben die Schienbeine.',
+        poses:[{H:[40,141],N:[53,143],P:[98,143],E:[75,147],W:[97,148],K:[130,142],A:[161,143],T:[171,139]},
+         {H:[76,90],N:[82,102],P:[98,143],E:[104,108],W:[124,119],K:[110,113],A:[139,124],T:[148,118]}]},
+     m:{n:'Klappmesser',d:'Arme und gestreckte Beine gleichzeitig hoch, oben berühren die Hände die Schienbeine oder Füße.'},
+     s:{n:'Ohne Ablegen',d:'Unten Schultern und Fersen nicht ganz ablegen. Der Bauch bleibt die ganze Zeit fest.'}},
+ tips:['Hände und Füße treffen sich in der Mitte.','Runter langsamer als hoch.','Beine so gestreckt, wie es geht – leicht gebeugt ist in Ordnung.','Bauch schon anspannen, bevor du startest.'],
+ errs:['Mit den Armen Schwung holen.','Runter krachen lassen.','Nur die Beine kommen hoch.'],
+ fix:['Kurz am Boden anhalten, dann erst hoch.','Beim Ablassen bis drei zählen.','Schultern bewusst zuerst abheben, notfalls Päckchen-Variante.'],
+ how:['Leg dich lang auf den Rücken, Arme über dem Kopf.','Spann den Bauch an und drück den Rücken in den Boden.','Klapp Arme und Beine gleichzeitig nach oben.','Berühr oben Schienbeine oder Füße.','Senk beides langsam wieder ab.'],
+ feel:'Der ganze Bauch und vorn an der Hüfte.',breath:'Hochklappen ausatmen, ablassen einatmen.',safe:'Anspruchsvoll. Erst machen, wenn Sit-up und Beinsenken ohne Rückenzwicken klappen.',
+ faq:[['Ich komme nicht bis zu den Füßen.','Musst du nicht. Schienbeine oder Knie reichen völlig. Die Beweglichkeit kommt mit der Zeit.']]},
+{id:'pike',name:'Pike-Liegestütz',mus:'Schultern, Trizeps',cat:['oben'],per:2800,
+ poses:[{H:[120,122],N:[112,111],P:[86,77],E:[126,131],W:[140,150],K:[76,107],A:[64,136],T:[70,149]},
+       {H:[133,130],N:[126,118],P:[102,84],E:[119,140],W:[140,150],K:[84,111],A:[64,136],T:[70,149]}],
+ lv:{l:{n:'Kleine Bewegung',d:'Po hoch, Knie ruhig leicht gebeugt. Beug die Arme nur ein Stück und drück dich wieder hoch.'},
+     m:{n:'Pike-Liegestütz',d:'Dein Körper ist ein umgedrehtes V. Der Kopf geht schräg nach vorn Richtung Boden, dann wegdrücken.'},
+     s:{n:'Füße erhöht',d:'Füße auf einen stabilen Stuhl oder die Sofakante. So drückst du fast das ganze Gewicht mit den Schultern.'}},
+ tips:['Po ist der höchste Punkt – die ganze Zeit.','Kopf geht vor die Hände, nicht genau dazwischen.','Ellbogen schräg nach hinten, nicht zur Seite.','Fersen dürfen in der Luft sein.'],
+ errs:['Po sinkt ab, es wird ein normaler Liegestütz.','Ellbogen klappen weit nach außen.','Kopf knallt auf den Boden.'],
+ fix:['Füße näher zu den Händen laufen.','Ellbogen Richtung Füße zeigen lassen.','Nur so tief, wie du bremsen kannst. Ein Kissen unterlegen hilft der Nase.'],
+ how:['Geh in den Liegestütz und lauf mit den Füßen Richtung Hände, bis der Po hoch oben ist.','Hände schulterbreit, Finger gespreizt.','Beug die Arme und führ den Kopf schräg nach vorn Richtung Boden.','Stopp kurz vor dem Boden.','Drück dich kräftig zurück ins umgedrehte V.'],
+ feel:'Schultern und Rückseite der Oberarme.',breath:'Runter einatmen, hochdrücken ausatmen.',safe:'Bei Schulterschmerzen oder hohem Blutdruck auslassen – der Kopf hängt nach unten.',
+ faq:[['Wofür ist das gut?','Es ist die beste Schulterübung ohne Geräte und die Vorstufe zum Handstand-Liegestütz.']]},
+{id:'narrowpush',name:'Enge Liegestütze',mus:'Trizeps, Brust',cat:['oben'],per:2600,
+ poses:[{H:[143,99],N:[132,104],P:[95,120],E:[130,127],W:[128,150],K:[68,132],A:[42,143],T:[37,150]},
+       {H:[138,133],N:[126,134],P:[92,137],E:[104,130],W:[122,146],K:[66,141],A:[42,143],T:[37,150]}],
+ lv:{l:{n:'Auf den Knien',d:'Knie am Boden, Hände schmaler als die Schultern. Ellbogen streifen beim Beugen den Körper.',
+        poses:[{H:[142,98],N:[132,104],P:[90,128],E:[130,127],W:[128,150],K:[60,146],A:[38,134],T:[31,130]},
+         {H:[138,133],N:[126,134],P:[90,137],E:[104,130],W:[122,147],K:[60,146],A:[38,134],T:[31,130]}]},
+     m:{n:'Enge Liegestütze',d:'Hände direkt unter der Brust, Ellbogen eng am Körper nach hinten.'},
+     s:{n:'Diamant-Liegestütze',d:'Daumen und Zeigefinger beider Hände berühren sich und bilden eine Raute unter der Brust.'}},
+ tips:['Ellbogen bleiben am Körper und zeigen nach hinten.','Körper gerade wie ein Brett.','Hände unter der Brust, nicht unter dem Gesicht.','Oben die Arme fast ganz strecken.'],
+ errs:['Ellbogen wandern zur Seite.','Hüfte hängt durch.','Hände zu weit vorn.'],
+ fix:['Stell dir vor, du klemmst links und rechts ein Buch unter die Achseln.','Po und Bauch anspannen oder auf die Knie gehen.','Hände Richtung Brustbein zurücksetzen.'],
+ how:['Geh in den Liegestütz und stell die Hände schmaler als die Schultern auf.','Spann Bauch und Po an.','Beug die Arme, die Ellbogen streifen am Körper entlang.','Brust bis kurz über die Hände.','Drück dich hoch, bis die Arme fast gestreckt sind.'],
+ feel:'Rückseite der Oberarme, dazu die innere Brust.',breath:'Runter einatmen, hoch ausatmen.',safe:'Bei Handgelenkschmerzen Hände etwas breiter oder auf Barren-Griffen abstützen.',
+ faq:[['Warum ist das so viel schwerer?','Der Trizeps ist kleiner als die Brust und muss hier die Hauptarbeit machen. Auf den Knien anfangen ist völlig in Ordnung.']]},
+{id:'shouldertap',name:'Schultertippen',mus:'Rumpf, Schultern',cat:['bauch','oben'],per:1800,
+ poses:[{H:[143,99],N:[132,104],P:[95,118],E:[132,127],W:[132,150],K:[68,131],A:[42,143],T:[37,150]},
+       {H:[143,99],N:[132,104],P:[95,118],E:[147,121],W:[134,107],K:[68,131],A:[42,143],T:[37,150],E2:[127,126],W2:[127,149]}],
+ lv:{l:{n:'Auf den Knien',d:'Liegestützposition mit Knien am Boden. Abwechselnd eine Hand zur gegenüberliegenden Schulter.',
+        poses:[{H:[142,98],N:[132,104],P:[90,126],E:[132,127],W:[132,150],K:[60,146],A:[38,134],T:[31,130]},
+         {H:[142,98],N:[132,104],P:[90,126],E:[147,121],W:[134,107],K:[60,146],A:[38,134],T:[31,130],E2:[127,126],W2:[127,149]}]},
+     m:{n:'Schultertippen',d:'Hohe Liegestützposition, abwechselnd die gegenüberliegende Schulter antippen. Die Hüfte bleibt ruhig.'},
+     s:{n:'Füße eng, langsam',d:'Füße zusammen und jede Berührung 2 Sekunden halten.'}},
+ tips:['Füße etwas breiter stellen, dann wackelt es weniger.','Hüfte bleibt still und parallel zum Boden.','Die Stützhand drückt den Boden weg.','Langsam und kontrolliert.'],
+ errs:['Hüfte schaukelt von Seite zu Seite.','Po wandert nach oben.','Zu schnelles Klatschen.'],
+ fix:['Füße breiter, langsamer tippen.','Bauch und Po fest, Körper lang machen.','Pro Tipp bis zwei zählen.'],
+ how:['Geh in die hohe Liegestützposition, Hände unter den Schultern.','Füße etwas breiter als hüftbreit.','Spann Bauch und Po an.','Heb eine Hand und tipp die gegenüberliegende Schulter an.','Hand zurück, dann die andere Seite.'],
+ feel:'Der ganze Rumpf arbeitet gegen das Kippen, dazu die Schulter der Stützhand.',breath:'Ruhig weiteratmen.',safe:'Schmerzt das Handgelenk, auf Fäusten oder Barren-Griffen stützen.',
+ faq:[['Woran merke ich, dass ich es richtig mache?','Stell dir ein Glas Wasser auf deinem Rücken vor. Bleibt es stehen, passt alles.']]},
+{id:'jumpsquat',name:'Sprungkniebeuge',mus:'Oberschenkel, Po, Waden, Kreislauf',cat:['beine','kreislauf'],per:1700,
+ poses:[{H:[125,71],N:[117,83],P:[91,116],E:[139,86],W:[160,78],K:[122,122],A:[100,147],T:[113,150]},
+       {H:[101,12],N:[100,25],P:[100,68],E:[92,47],W:[84,68],K:[101,100],A:[98,130],T:[105,141]}],
+ lv:{l:{n:'Zehenstand statt Sprung',d:'Runter in die Kniebeuge, dann zügig hoch bis auf die Zehenspitzen. Leise und gelenkschonend.',
+        poses:[{H:[125,71],N:[117,83],P:[91,116],E:[139,86],W:[160,78],K:[122,122],A:[100,147],T:[113,150]},
+         {H:[101,20],N:[100,33],P:[100,76],E:[92,55],W:[84,76],K:[101,108],A:[102,139],T:[112,150]}]},
+     m:{n:'Sprungkniebeuge',d:'Aus der halben Kniebeuge kräftig abspringen, weich landen und direkt in die nächste.'},
+     s:{n:'Tief mit Pause',d:'Ganz tief, unten 2 Sekunden halten, dann so hoch springen wie möglich.'}},
+ tips:['Leise landen, zuerst Vorfuß, dann Ferse.','Knie federn mit und zeigen Richtung Zehen.','Arme schwingen mit nach oben.','Lieber wenige saubere als viele müde Sprünge.'],
+ errs:['Knie knicken beim Landen nach innen.','Mit gestreckten Beinen landen.','Oberkörper klappt nach vorn.'],
+ fix:['Knie aktiv nach außen drücken, notfalls ohne Sprung.','Stell dir vor, du willst niemanden wecken.','Brust raus, Blick geradeaus.'],
+ how:['Stell dich schulterbreit hin.','Geh in eine halbe Kniebeuge, Arme nach vorn.','Spring kräftig nach oben, die Arme ziehen mit.','Lande weich auf dem Vorfuß und geh direkt wieder in die Knie.','Kurz stabil werden, dann der nächste Sprung.'],
+ feel:'Oberschenkel, Po und schnell auch die Puste.',breath:'Beim Sprung ausatmen, beim Landen einatmen.',safe:'Bei Knie-, Hüft- oder Rückenproblemen die Variante mit Zehenstand nehmen.',
+ faq:[['Die Nachbarn unter mir …','Nimm die leichte Stufe. Die ist lautlos und bringt trotzdem Kraft.']]},
+{id:'skater',name:'Skater-Sprünge',mus:'Po, Oberschenkel, Gleichgewicht, Kreislauf',cat:['kreislauf','beine'],per:1700,
+ poses:[{front:1,H:[88,42],N:[86,55],S:[77,60],S2:[95,58],P:[80,98],E:[62,78],W:[72,98],E2:[112,72],W2:[92,84],K:[74,124],A:[72,147],T:[65,150],K2:[100,122],A2:[62,134],T2:[53,137]},
+       {front:1,H:[112,42],N:[114,55],S:[105,58],S2:[123,60],P:[120,98],E:[88,72],W:[108,84],E2:[138,78],W2:[128,98],K:[100,122],A:[138,134],T:[147,137],K2:[126,124],A2:[128,147],T2:[135,150]}],
+ lv:{l:{n:'Seitschritt mit Tippen',d:'Großer Schritt zur Seite statt Sprung, der andere Fuß tippt hinten auf. Dann zurück.'},
+     m:{n:'Skater-Sprünge',d:'Von Bein zu Bein seitlich springen wie beim Eisschnelllauf, das freie Bein schwingt hinten vorbei.'},
+     s:{n:'Weit und tief',d:'So weit wie möglich springen, tief landen und jede Landung 1 Sekunde halten.'}},
+ tips:['Weich auf einem Bein landen, Knie gebeugt.','Oberkörper leicht vorgebeugt, Rücken gerade.','Arme schwingen gegengleich mit.','Erst sicher stehen, dann weiter springen.'],
+ errs:['Landeknie knickt nach innen.','Steif und laut landen.','Nur trippeln statt zur Seite abdrücken.'],
+ fix:['Kürzer springen, Knie über den Fuß.','Tiefer ins Knie federn.','Mit dem Standbein bewusst nach außen wegdrücken.'],
+ how:['Stell dich hin, Knie leicht gebeugt, Oberkörper leicht vor.','Drück dich mit einem Bein kräftig zur Seite ab.','Lande weich auf dem anderen Bein.','Das freie Bein schwingt hinter dem Standbein vorbei.','Sofort zur anderen Seite zurück.'],
+ feel:'Po und Außenseite der Beine, dazu die Puste.',breath:'Bei jedem Sprung ausatmen.',safe:'Auf rutschfestem Boden und nicht in Socken. Bei Knieproblemen nur Schritte.',
+ faq:[['Wie weit soll ich springen?','So weit, dass du die Landung noch halten kannst, ohne zu wackeln.']]},
+{id:'bulgarian',name:'Bulgarische Kniebeuge',mus:'Oberschenkel, Po, Gleichgewicht',cat:['beine','po'],per:2800,prop:CHAIR,touch:['T2'],
+ poses:[{H:[121,28],N:[120,41],P:[118,84],E:[106,61],W:[121,78],K:[126,115],A:[128,147],T:[140,150],K2:[112,115],A2:[83,111],T2:[77,117]},
+       {H:[117,54],N:[114,67],P:[108,110],E:[98,86],W:[112,104],K:[136,118],A:[128,147],T:[140,150],K2:[102,140],A2:[82,115],T2:[76,118]}],
+ lv:{l:{n:'Mit Festhalten',d:'Hinterer Fuß auf dem Stuhl, eine Hand an der Wand. Nur halb runtergehen. Halbzeit: Seite wechseln.',sides:1},
+     m:{n:'Bulgarische Kniebeuge',d:'Hinterer Fußrücken liegt auf dem Stuhl. Senk das hintere Knie Richtung Boden, Gewicht auf dem vorderen Fuß. Halbzeit: Seite wechseln.',sides:1},
+     s:{n:'Mit Kurzhanteln',d:'In jeder Hand eine Hantel, unten 2 Sekunden halten. Halbzeit: Seite wechseln.',sides:1,db:'p',
+        poses:[{H:[121,28],N:[120,41],P:[118,84],E:[121,64],W:[122,87],K:[126,115],A:[128,147],T:[140,150],K2:[112,115],A2:[83,111],T2:[77,117]},
+         {H:[117,54],N:[114,67],P:[108,110],E:[115,90],W:[116,113],K:[136,118],A:[128,147],T:[140,150],K2:[102,140],A2:[82,115],T2:[76,118]}]}},
+ tips:['Fast das ganze Gewicht liegt auf dem vorderen Bein.','Vorderer Fuß weit genug vor dem Stuhl.','Oberkörper leicht nach vorn geneigt ist in Ordnung.','Vordere Ferse bleibt am Boden.'],
+ errs:['Vorderer Fuß steht zu nah am Stuhl.','Vorderes Knie knickt nach innen.','Mit dem hinteren Bein hochdrücken.'],
+ fix:['Einen halben Schritt weiter nach vorn.','Knie über den zweiten Zeh führen, langsamer werden.','Hinteren Fuß nur ablegen, nicht drücken.'],
+ how:['Stell dich etwa einen großen Schritt vor einen stabilen Stuhl, Rücken zum Stuhl.','Leg den Fußrücken eines Beins hinten auf die Sitzfläche.','Beug das vordere Knie und senk das hintere Richtung Boden.','Stopp kurz vor dem Boden.','Drück dich über die vordere Ferse wieder hoch.'],
+ feel:'Oberschenkel und Po des vorderen Beins. Hinten vorn an der Hüfte eine Dehnung.',breath:'Runter einatmen, hoch ausatmen.',safe:'Der Stuhl darf nicht wegrutschen – am besten steht er an der Wand.',
+ faq:[['Ich verliere das Gleichgewicht.','Stell den vorderen Fuß etwas weiter zur Seite, nicht genau vor den Stuhl. Und halt dich ruhig an der Wand fest.']]},
+{id:'standwaage',name:'Standwaage',mus:'Hintere Oberschenkel, Po, Gleichgewicht',cat:['po','ruecken'],per:3200,
+ poses:[{H:[101,28],N:[100,41],P:[100,84],K:[101,116],A:[100,147],T:[113,150],E:[101,64],W:[103,87],K2:[97,116],A2:[93,145],T2:[104,149]},
+       {H:[153,80],N:[140,82],P:[98,86],E:[141,105],W:[142,128],K:[104,117],A:[100,147],T:[113,150],K2:[66,85],A2:[35,85],T2:[26,92]}],
+ lv:{l:{n:'Mit Festhalten',d:'Eine Hand an Wand oder Stuhl. Bein nach hinten heben, Oberkörper kippt nach vorn. Halbzeit: Seite wechseln.',sides:1},
+     m:{n:'Standwaage frei',d:'Kipp aus der Hüfte, bis Oberkörper und hinteres Bein fast waagerecht sind. Halbzeit: Seite wechseln.',sides:1},
+     s:{n:'Mit Kurzhanteln',d:'Einbeiniges Kreuzheben mit Hanteln in den Händen, unten kurz halten. Halbzeit: Seite wechseln.',sides:1,db:'p'}},
+ tips:['Standbein leicht gebeugt.','Kopf bis Ferse eine lange Linie.','Beide Hüftknochen zeigen zum Boden.','Such dir einen festen Punkt am Boden zum Anschauen.'],
+ errs:['Hüfte dreht auf.','Rücken wird rund.','Standbein ist durchgedrückt.'],
+ fix:['Zehen des hinteren Fußes zeigen zum Boden.','Weniger tief, Brust raus.','Knie minimal beugen und so lassen.'],
+ how:['Stell dich auf ein Bein, Knie leicht gebeugt.','Kipp den geraden Oberkörper aus der Hüfte nach vorn.','Das freie Bein geht gleichzeitig nach hinten hoch.','Stopp, wenn Oberkörper und Bein fast waagerecht sind.','Zieh dich über Po und hinteren Oberschenkel wieder hoch.'],
+ feel:'Rückseite des Standbeins und Po. Der Fuß arbeitet kräftig mit.',breath:'Runter einatmen, hoch ausatmen.',safe:'Stell dich so, dass du dich im Notfall festhalten kannst.',
+ faq:[['Ich wackle wie verrückt.','Das gehört dazu und wird schnell besser. Barfuß geht es leichter, weil du den Boden spürst.']]},
+{id:'ropejump',name:'Seilspringen ohne Seil',mus:'Waden, Ausdauer',cat:['kreislauf','beine'],per:750,
+ poses:[{H:[101,30],N:[100,43],P:[99,86],E:[94,65],W:[113,77],K:[104,117],A:[100,145],T:[112,150]},
+       {H:[101,20],N:[100,33],P:[100,76],E:[94,55],W:[115,62],K:[102,108],A:[99,137],T:[107,143]}],
+ lv:{l:{n:'Fersen im Wechsel',d:'Nicht springen: abwechselnd eine Ferse heben, Hände kreisen, als hätten sie ein Seil.'},
+     m:{n:'Beidbeinig hüpfen',d:'Kleine, schnelle Hüpfer auf dem Vorfuß. Nur so hoch, dass ein Seil darunter durchpasst.'},
+     s:{n:'Im Laufschritt',d:'Von Fuß zu Fuß springen, Knie etwas höher, Tempo rauf.'}},
+ tips:['Nur ein paar Zentimeter hoch.','Auf dem Vorfuß landen, Knie weich.','Handgelenke kreisen, Oberarme bleiben ruhig.','Aufrecht und locker bleiben.'],
+ errs:['Viel zu hoch springen.','Auf der ganzen Sohle landen.','Schultern hochziehen.'],
+ fix:['Stell dir eine niedrige Decke vor.','Fersen berühren den Boden nur kurz.','Schultern fallen lassen, Ellbogen nah am Körper.'],
+ how:['Stell dich hin, Füße eng zusammen.','Ellbogen an den Körper, Hände seitlich auf Hüfthöhe.','Hüpf klein und locker auf dem Vorfuß.','Dreh dabei die Handgelenke wie mit einem Seil.','Find einen Rhythmus, den du halten kannst.'],
+ feel:'Waden und Puls.',breath:'Gleichmäßig durch Nase und Mund.',safe:'Bei Achillessehnen- oder Fußproblemen die Variante ohne Sprung nehmen. Schuhe helfen.',
+ faq:[['Warum nicht gleich mit Seil?','Geht natürlich auch. Ohne Seil bleibst du nicht hängen und die Lampe bleibt ganz.']]},
+{id:'bear',name:'Bärenstütz',mus:'Rumpf, Schultern, Oberschenkel',cat:['bauch','oben'],per:2200,
+ poses:[{H:[151,99],N:[138,104],P:[96,108],E:[140,127],W:[140,150],K:[106,137],A:[78,141],T:[72,150]},
+       {H:[151,98],N:[138,103],P:[96,107],E:[140,126],W:[140,150],K:[106,136],A:[78,140],T:[72,150]}],
+ lv:{l:{n:'Bärenstütz halten',d:'Vierfüßlerstand, dann die Knie eine Handbreit vom Boden heben. Halten und atmen.'},
+     m:{n:'Bärengang',d:'Kleine Schritte vor und zurück, immer rechte Hand mit linkem Fuß und umgekehrt. Knie bleiben tief.',
+        poses:[{H:[151,99],N:[138,104],P:[96,108],E:[148,125],W:[150,148],K:[102,138],A:[72,142],T:[66,150],E2:[133,126],W2:[130,149],K2:[112,134],A2:[84,138],T2:[80,149]},
+         {H:[151,99],N:[138,104],P:[96,108],E:[133,126],W:[130,150],K:[112,135],A:[84,139],T:[80,150],E2:[146,125],W2:[148,147],K2:[102,137],A2:[72,141],T2:[66,149]}]},
+     s:{n:'Mit Schultertippen',d:'Im Bärenstütz abwechselnd eine Hand zur Schulter, ohne dass die Hüfte kippt.',
+        poses:[{H:[151,99],N:[138,104],P:[96,108],E:[140,127],W:[140,150],K:[106,137],A:[78,141],T:[72,150]},
+         {H:[151,99],N:[138,104],P:[96,108],E:[152,122],W:[140,107],K:[106,137],A:[78,141],T:[72,150],E2:[134,127],W2:[134,149]}]}},
+ tips:['Rücken flach wie ein Tisch.','Knie nur eine Handbreit über dem Boden.','Hände unter den Schultern.','Boden aktiv wegdrücken.'],
+ errs:['Po ragt nach oben.','Rücken hängt durch.','Luft anhalten.'],
+ fix:['Knie wieder tiefer, Hüfte auf Schulterhöhe.','Bauchnabel einziehen.','Laut mitzählen.'],
+ how:['Geh in den Vierfüßlerstand, Zehen aufgestellt.','Hände unter die Schultern, Knie unter die Hüfte.','Spann den Bauch an.','Heb die Knie eine Handbreit vom Boden.','Halten oder kleine Schritte machen.'],
+ feel:'Bauch, Schultern und schnell auch die Oberschenkel.',breath:'Ruhig weiteratmen.',safe:'Bei Handgelenkschmerzen auf Fäusten oder Barren-Griffen stützen.',
+ faq:[['Sieht albern aus. Bringt das was?','Und wie. Schultern, Bauch und Beine arbeiten gleichzeitig, ohne dass es auf die Gelenke geht.']]}
+);
+/* Mit Geräten: eq = Gerät, db = Hantel (p quer zum Unterarm, o von der Seite, v eine senkrecht, n nur vordere Hand), top = Platz nach oben */
+const EQ={hantel:'Kurzhanteln',barren:'Bodenbarren',stange:'Klimmzugstange'};
+EX.push(
+/* ---------- Kurzhanteln ---------- */
+{id:'curl',name:'Bizeps-Curl',mus:'Bizeps, Unterarme',cat:['oben'],eq:'hantel',db:'p',per:2600,
+ poses:[{H:[101,28],N:[100,41],P:[100,84],K:[101,116],A:[100,147],T:[113,150],E:[100,64],W:[102,87]},
+       {H:[101,28],N:[100,41],P:[100,84],K:[101,116],A:[100,147],T:[113,150],E:[102,64],W:[116,46]}],
+ lv:{l:{n:'Im Wechsel',d:'Leichte Hanteln, erst rechts, dann links. So bleibt der Körper leichter ruhig.'},
+     m:{n:'Bizeps-Curl',d:'Beide Hanteln gleichzeitig zu den Schultern beugen. Handflächen zeigen oben zu dir.'},
+     s:{n:'Hammer-Curl, langsam ab',d:'Handflächen zeigen zueinander wie an einem Hammerstiel. Zügig hoch, 4 Sekunden runter.'}},
+ tips:['Ellbogen bleiben an der Seite.','Nur die Unterarme bewegen sich.','Unten fast ganz strecken.','Handgelenke gerade halten.'],
+ errs:['Mit dem Rücken Schwung holen.','Ellbogen wandern nach vorn.','Hanteln runterfallen lassen.'],
+ fix:['Leichtere Hanteln oder mit dem Rücken an die Wand stellen.','Ellbogen in die Taille drücken.','Beim Ablassen bis drei zählen.'],
+ how:['Stell dich hüftbreit hin, in jeder Hand eine Hantel, Arme hängen.','Bauch fest, Schultern nach hinten unten.','Beug die Ellbogen und führ die Hanteln zu den Schultern.','Dreh die Handflächen dabei nach oben.','Senk die Hanteln langsam wieder ab.'],
+ feel:'Vorderseite der Oberarme.',breath:'Hoch ausatmen, runter einatmen.',safe:'Sticht es im Ellbogen, leichter werden und Hammer-Griff nehmen.',
+ faq:[['Wie schwer?','Nimm das Gewicht, mit dem die letzten Wiederholungen anstrengend, aber noch sauber sind. Zum Einstieg passen oft 3 bis 6 kg pro Hand.']]},
+{id:'press',name:'Schulterdrücken',mus:'Schultern, Trizeps',cat:['oben'],eq:'hantel',db:'p',per:2800,top:22,
+ poses:[{front:1,H:[100,28],N:[100,42],S:[91,46],P:[100,88],S2:[109,46],E:[75,62],W:[73,39],E2:[125,62],W2:[127,39],K:[95,118],A:[92,147],T:[85,150],K2:[105,118],A2:[108,147],T2:[115,150]},
+       {front:1,H:[100,28],N:[100,42],S:[91,46],P:[100,88],S2:[109,46],E:[79,27],W:[82,4],E2:[121,27],W2:[118,4],K:[95,118],A:[92,147],T:[85,150],K2:[105,118],A2:[108,147],T2:[115,150]}],
+ lv:{l:{n:'Im Wechsel oder im Sitzen',d:'Einen Arm nach dem anderen strecken. Im Sitzen auf einem Stuhl wird es noch stabiler.'},
+     m:{n:'Schulterdrücken',d:'Beide Hanteln von den Schultern gerade nach oben drücken, bis die Arme fast gestreckt sind.'},
+     s:{n:'Langsam mit Pause',d:'Oben 1 Sekunde halten, in 4 Sekunden ablassen. Bauch bleibt die ganze Zeit fest.'}},
+ tips:['Unterarme stehen senkrecht unter den Hanteln.','Bauch und Po fest, kein Hohlkreuz.','Oben die Schultern nicht zu den Ohren ziehen.','Ellbogen leicht vor dem Körper.'],
+ errs:['Starkes Hohlkreuz beim Drücken.','Hanteln wandern nach vorn.','Zu tief ablassen, bis es in der Schulter zieht.'],
+ fix:['Po anspannen oder im Sitzen üben, notfalls leichter werden.','Drück gerade nach oben, Hände über den Ellbogen.','Stopp, wenn die Hanteln auf Ohrhöhe sind.'],
+ how:['Stell dich hüftbreit hin, Hanteln auf Schulterhöhe, Handflächen nach vorn.','Spann Bauch und Po an.','Drück beide Hanteln senkrecht nach oben.','Arme fast strecken, kurz halten.','Langsam zurück auf Ohr- bis Schulterhöhe.'],
+ feel:'Schultern und Rückseite der Oberarme.',breath:'Hochdrücken ausatmen, ablassen einatmen.',safe:'Bei Schulterschmerzen Handflächen zueinander drehen oder die Übung auslassen.',
+ faq:[['Wie schwer?','Nimm das Gewicht, mit dem die letzten Wiederholungen anstrengend, aber noch sauber sind. Starte lieber leicht, oft 3 bis 5 kg pro Hand. Über Kopf ist weniger mehr.']]},
+{id:'lateral',name:'Seitheben',mus:'Seitliche Schultern',cat:['oben'],eq:'hantel',db:'o',per:2800,
+ poses:[{front:1,H:[100,28],N:[100,42],S:[91,46],P:[100,88],S2:[109,46],E:[86,68],W:[83,91],E2:[114,68],W2:[117,91],K:[95,118],A:[92,147],T:[85,150],K2:[105,118],A2:[108,147],T2:[115,150]},
+       {front:1,H:[100,28],N:[100,42],S:[91,46],P:[100,88],S2:[109,46],E:[69,44],W:[46,43],E2:[131,44],W2:[154,43],K:[95,118],A:[92,147],T:[85,150],K2:[105,118],A2:[108,147],T2:[115,150]}],
+ lv:{l:{n:'Mit gebeugten Armen',d:'Ellbogen 90° gebeugt, nur die Oberarme zur Seite heben. Der kürzere Hebel macht es leichter.',
+        poses:[{front:1,H:[100,28],N:[100,42],S:[91,46],P:[100,88],S2:[109,46],E:[86,68],W:[80,89],E2:[114,68],W2:[120,89],K:[95,118],A:[92,147],T:[85,150],K2:[105,118],A2:[108,147],T2:[115,150]},
+         {front:1,H:[100,28],N:[100,42],S:[91,46],P:[100,88],S2:[109,46],E:[69,45],W:[60,64],E2:[131,45],W2:[140,64],K:[95,118],A:[92,147],T:[85,150],K2:[105,118],A2:[108,147],T2:[115,150]}]},
+     m:{n:'Seitheben',d:'Fast gestreckte Arme seitlich bis auf Schulterhöhe heben und langsam ablassen.'},
+     s:{n:'Mit Halten oben',d:'Auf Schulterhöhe 2 Sekunden halten, in 4 Sekunden ablassen.'}},
+ tips:['Nur bis Schulterhöhe.','Ellbogen minimal gebeugt lassen.','Schultern bleiben unten.','Die Ellbogen führen, nicht die Hände.'],
+ errs:['Mit Schwung aus den Knien.','Schultern ziehen zu den Ohren.','Zu schwere Hanteln.'],
+ fix:['Leichter werden und den Körper still halten.','Erst Schultern runter, dann heben.','Halbier das Gewicht – hier reicht wirklich wenig.'],
+ how:['Stell dich hüftbreit hin, Hanteln neben den Oberschenkeln.','Schultern nach hinten unten, Bauch fest.','Heb die Arme seitlich, Ellbogen leicht gebeugt.','Stopp auf Schulterhöhe.','Langsam wieder ablassen, ohne unten zu entspannen.'],
+ feel:'Außenseite der Schultern. Es brennt schnell, das ist richtig.',breath:'Heben ausatmen, senken einatmen.',safe:'Zwickt die Schulter, heb nur bis knapp unter Schulterhöhe und etwas weiter vorn.',
+ faq:[['Wie schwer?','Leichter als du denkst: 1 bis 4 kg pro Hand sind für den Anfang genug.']]},
+{id:'dbrow',name:'Einarmiges Hantelrudern',mus:'Breiter Rücken, Bizeps',cat:['ruecken','oben'],eq:'hantel',db:'n',per:2600,prop:CHAIRR,touch:['W2'],
+ poses:[{H:[125,58],N:[114,65],P:[76,86],E:[110,87],W:[106,109],K:[94,113],A:[84,147],T:[97,150],E2:[121,87],W2:[126,111],K2:[86,117],A2:[74,146],T2:[87,149]},
+       {H:[125,57],N:[114,64],P:[76,86],E:[92,64],W:[100,85],K:[94,113],A:[84,147],T:[97,150],E2:[121,87],W2:[126,111],K2:[86,117],A2:[74,146],T2:[87,149]}],
+ lv:{l:{n:'Leicht, mit Stütze',d:'Eine Hand stützt auf dem Stuhl, die andere zieht eine leichte Hantel zur Hüfte. Halbzeit: Seite wechseln.',sides:1},
+     m:{n:'Einarmiges Rudern',d:'Hantel eng am Körper zur Hüfte ziehen, oben kurz das Schulterblatt nach hinten. Halbzeit: Seite wechseln.',sides:1},
+     s:{n:'Schwer mit Halten',d:'Schwerere Hantel, oben 2 Sekunden halten, langsam ablassen. Halbzeit: Seite wechseln.',sides:1}},
+ tips:['Rücken gerade und fast waagerecht.','Ellbogen zieht zur Hüfte, nicht zur Seite.','Schultern bleiben auf einer Höhe.','Unten den Arm ganz lang werden lassen.'],
+ errs:['Oberkörper dreht sich mit auf.','Hantel wird zur Brust gerissen.','Rücken rundet sich.'],
+ fix:['Beide Schultern zeigen zum Boden, leichter werden.','Zieh Richtung Hosentasche.','Brust raus, Blick schräg nach vorn auf den Boden.'],
+ how:['Stütz eine Hand auf einen stabilen Stuhl, Füße versetzt.','Rücken gerade, Oberkörper weit nach vorn geneigt.','Lass die Hantel am langen Arm hängen.','Zieh den Ellbogen eng am Körper nach hinten oben.','Kurz halten, dann langsam ablassen.'],
+ feel:'Seitlich am Rücken unter der Achsel, dazu der Bizeps.',breath:'Ziehen ausatmen, ablassen einatmen.',safe:'Der Stuhl darf nicht rutschen. Bei Rückenproblemen leicht anfangen.',
+ faq:[['Ich spüre nur den Arm.','Denk nicht ans Hochheben der Hand, sondern ans Zurückziehen des Ellbogens. Die Hand ist nur ein Haken.'],['Wie schwer?','Nimm das Gewicht, mit dem die letzten Wiederholungen anstrengend, aber noch sauber sind. Rudern verträgt mehr als Curls, oft 5 bis 10 kg.']]},
+{id:'floorpress',name:'Bankdrücken am Boden',mus:'Brust, Trizeps, Schultern',cat:['oben'],eq:'hantel',db:'p',per:2800,
+ poses:[{H:[40,140],N:[53,143],P:[98,143],K:[126,118],A:[136,147],T:[148,150],E:[60,147],W:[59,124]},
+       {H:[40,140],N:[53,143],P:[98,143],K:[126,118],A:[136,147],T:[148,150],E:[56,120],W:[57,97]}],
+ lv:{l:{n:'Leicht und langsam',d:'Rückenlage, leichte Hanteln. Ellbogen berühren unten kurz den Boden.'},
+     m:{n:'Bankdrücken am Boden',d:'Hanteln über der Brust nach oben drücken, bis die Arme fast gestreckt sind.'},
+     s:{n:'Mit Pause unten',d:'Oberarme unten 2 Sekunden locker ablegen, dann ohne Schwung hochdrücken.'}},
+ tips:['Ellbogen etwa 45° vom Körper weg.','Handgelenke gerade über den Ellbogen.','Schulterblätter zusammenziehen.','Füße aufgestellt, unterer Rücken entspannt.'],
+ errs:['Ellbogen weit außen wie ein T.','Ellbogen knallen auf den Boden.','Hanteln wandern Richtung Gesicht.'],
+ fix:['Ellbogen etwas zum Körper ziehen.','Runter doppelt so langsam wie hoch.','Hanteln enden über der Brustmitte.'],
+ how:['Setz dich hin, Hanteln auf die Oberschenkel, und roll dich mit ihnen auf den Rücken.','Stell die Füße auf, Oberarme liegen auf dem Boden.','Unterarme stehen senkrecht, Handflächen zeigen zu den Füßen.','Drück die Hanteln über der Brust nach oben.','Langsam ablassen, bis die Ellbogen den Boden berühren.'],
+ feel:'Brust und Rückseite der Oberarme.',breath:'Drücken ausatmen, ablassen einatmen.',safe:'Zum Aufhören die Hanteln erst auf die Brust, dann seitlich ablegen – nie über dem Gesicht loslassen.',
+ faq:[['Brauche ich keine Bank?','Nein. Der Boden stoppt die Ellbogen, das schont die Schultern. Für den Einstieg ist das sogar besser.'],['Wie schwer?','Nimm das Gewicht, mit dem die letzten Wiederholungen anstrengend, aber noch sauber sind. Oft passen 5 bis 10 kg pro Hand.']]},
+{id:'goblet',name:'Goblet-Kniebeuge',mus:'Oberschenkel, Po, Rumpf',cat:['beine','po'],eq:'hantel',db:'v',per:2800,
+ poses:[{H:[101,28],N:[100,41],P:[100,84],E:[95,63],W:[115,52],K:[101,116],A:[100,147],T:[113,150]},
+       {H:[122,66],N:[115,79],P:[91,115],E:[112,102],W:[131,89],K:[122,121],A:[100,147],T:[113,150]}],
+ lv:{l:{n:'Auf den Stuhl',d:'Leichte Hantel vor der Brust. Setz dich langsam, bis der Po den Stuhl antippt, dann wieder hoch.',prop:CHAIR},
+     m:{n:'Goblet-Kniebeuge',d:'Eine Hantel senkrecht mit beiden Händen vor der Brust halten und tief in die Hocke gehen.'},
+     s:{n:'Tief mit Pause',d:'Schwerere Hantel, unten 3 Sekunden halten, dann kräftig hoch.'}},
+ tips:['Hantel bleibt dicht an der Brust.','Ellbogen zeigen nach unten, unten zwischen die Knie.','Fersen bleiben am Boden.','Brust raus, Rücken gerade.'],
+ errs:['Hantel zieht dich nach vorn.','Knie fallen nach innen.','Fersen heben ab.'],
+ fix:['Hantel näher an den Körper, Brust raus.','Mit den Ellbogen die Knie sanft nach außen drücken.','Füße breiter und weiter auswärts stellen.'],
+ how:['Halte eine Hantel senkrecht vor der Brust, beide Hände unter der oberen Scheibe.','Füße etwas breiter als schulterbreit, Fußspitzen leicht nach außen.','Schieb den Po nach hinten und geh in die Hocke.','So tief, wie der Rücken gerade bleibt.','Drück dich über den ganzen Fuß wieder hoch.'],
+ feel:'Oberschenkel, Po und der Bauch als Stütze.',breath:'Runter einatmen, hoch ausatmen.',safe:'Bei Knieschmerzen weniger tief und mit Stuhl.',
+ faq:[['Warum das Gewicht vorn?','Es wirkt als Gegengewicht. Viele kommen damit sogar tiefer und aufrechter runter als ganz ohne.'],['Wie schwer?','Nimm das Gewicht, mit dem die letzten Wiederholungen anstrengend, aber noch sauber sind. Zum Einstieg passen oft 6 bis 10 kg.']]},
+{id:'rdl',name:'Rumänisches Kreuzheben',mus:'Hintere Oberschenkel, Po, unterer Rücken',cat:['po','ruecken'],eq:'hantel',db:'p',per:3000,
+ poses:[{H:[101,28],N:[100,41],P:[100,84],K:[101,116],A:[100,147],T:[113,150],E:[102,64],W:[106,86]},
+       {H:[137,58],N:[126,65],P:[88,86],E:[125,88],W:[121,110],K:[103,115],A:[100,147],T:[113,150]}],
+ lv:{l:{n:'Bis zum Knie',d:'Leichte Hanteln, nur bis auf Kniehöhe vorbeugen. Rücken bleibt lang.'},
+     m:{n:'Rumänisches Kreuzheben',d:'Hanteln eng an den Beinen bis zur Schienbeinmitte führen, dann die Hüfte nach vorn schieben.'},
+     s:{n:'Langsam ablassen',d:'Schwerere Hanteln, 4 Sekunden runter, unten kurz halten.'}},
+ tips:['Die Bewegung kommt aus der Hüfte, nicht aus den Knien.','Hanteln streifen fast die Beine.','Rücken gerade wie ein Brett.','Knie leicht gebeugt und dann so lassen.'],
+ errs:['Rücken wird rund.','Es wird eine Kniebeuge daraus.','Hanteln hängen weit vor dem Körper.'],
+ fix:['Weniger tief, Brust raus, Schulterblätter zurück.','Po nach hinten schieben, als wolltest du eine Tür zudrücken.','An den Beinen entlangführen wie beim Rasieren.'],
+ how:['Stell dich hüftbreit hin, Hanteln vor den Oberschenkeln.','Knie leicht beugen, Schulterblätter nach hinten.','Schieb den Po weit nach hinten, der Oberkörper kippt nach vorn.','Senk die Hanteln eng an den Beinen, bis es hinten zieht.','Schieb die Hüfte kräftig nach vorn in den Stand.'],
+ feel:'Dehnung hinten am Oberschenkel, beim Hochkommen der Po.',breath:'Runter einatmen, hoch ausatmen.',safe:'Bei akuten Rückenschmerzen auslassen. Erst die Hüftbeuge ohne Gewicht sauber lernen.',
+ faq:[['Wie tief?','So tief, wie der Rücken gerade bleibt. Bei vielen ist das knapp unter dem Knie – der Boden ist nicht das Ziel.'],['Wie schwer?','Nimm das Gewicht, mit dem die letzten Wiederholungen anstrengend, aber noch sauber sind. Oft 6 bis 12 kg pro Hand.']]},
+{id:'dblunge',name:'Ausfallschritt mit Hanteln',mus:'Oberschenkel, Po, Griffkraft',cat:['beine','po'],eq:'hantel',db:'p',per:2800,
+ poses:[{H:[100,28],N:[100,41],P:[100,84],E:[101,64],W:[102,87],K:[100,116],A:[100,147],T:[112,150],K2:[98,116],A2:[96,147],T2:[108,150]},
+       {H:[100,60],N:[100,73],P:[100,116],E:[101,96],W:[102,119],K:[127,116],A:[126,147],T:[138,150],K2:[88,146],A2:[58,140],T2:[54,150]}],
+ lv:{l:{n:'Eine Hantel, eine Hand frei',d:'Hantel auf der Seite des hinteren Beins, die andere Hand hält sich fest. Halbzeit: Seite wechseln.',sides:1},
+     m:{n:'Rückwärts mit zwei Hanteln',d:'Hanteln hängen neben dem Körper, großer Schritt nach hinten, Knie Richtung Boden. Halbzeit: Seite wechseln.',sides:1},
+     s:{n:'Mit Pause unten',d:'Unten 2 Sekunden halten, dann kräftig über die vordere Ferse hoch. Halbzeit: Seite wechseln.',sides:1}},
+ tips:['Hanteln hängen ruhig neben dir.','Oberkörper aufrecht.','Füße hüftbreit wie auf Schienen.','Vordere Ferse drückt in den Boden.'],
+ errs:['Hanteln schwingen mit.','Vorderes Knie knickt nach innen.','Schultern hängen nach vorn.'],
+ fix:['Langsamer werden, Arme lang und ruhig.','Knie über den zweiten Zeh führen.','Schulterblätter nach hinten unten.'],
+ how:['Stell dich hüftbreit hin, in jeder Hand eine Hantel.','Mach einen großen Schritt nach hinten auf den Ballen.','Senk das hintere Knie senkrecht Richtung Boden.','Kurz vor dem Boden stoppen.','Drück dich über die vordere Ferse zurück in den Stand.'],
+ feel:'Vorderes Bein und Po, dazu die Unterarme vom Halten.',breath:'Runter einatmen, hoch ausatmen.',safe:'Erst ohne Hanteln sicher stehen, dann Gewicht dazu.',
+ faq:[['Wie schwer?','Nimm das Gewicht, mit dem die letzten Wiederholungen anstrengend, aber noch sauber sind. Oft 4 bis 8 kg pro Hand. Lässt der Griff zuerst nach, ist das normal und wird besser.']]},
+{id:'triceps',name:'Trizepsdrücken über Kopf',mus:'Trizeps',cat:['oben'],eq:'hantel',db:'v',per:2600,top:26,
+ poses:[{H:[101,28],N:[100,41],P:[100,84],K:[101,116],A:[100,147],T:[113,150],E:[106,19],W:[85,24],E2:[102,19],W2:[83,24]},
+       {H:[101,28],N:[100,41],P:[100,84],K:[101,116],A:[100,147],T:[113,150],E:[105,18],W:[101,-3],E2:[102,18],W2:[99,-3]}],
+ lv:{l:{n:'Im Sitzen',d:'Setz dich auf einen Stuhl mit Lehne. Eine leichte Hantel mit beiden Händen hinter den Kopf senken und hochdrücken.'},
+     m:{n:'Beidhändig im Stehen',d:'Hantel mit beiden Händen über dem Kopf, Ellbogen beugen, bis die Hantel hinter dem Kopf ist, dann strecken.'},
+     s:{n:'Einarmig',d:'Ein Arm arbeitet, die andere Hand stützt den Ellbogen. Halbzeit: Seite wechseln.',sides:1}},
+ tips:['Oberarme bleiben neben den Ohren.','Nur die Unterarme bewegen sich.','Bauch fest, kein Hohlkreuz.','Oben ganz strecken.'],
+ errs:['Ellbogen klappen nach außen.','Hohlkreuz.','Hantel stößt an den Kopf.'],
+ fix:['Ellbogen bewusst nach vorn zeigen lassen.','Po anspannen oder hinsetzen.','Ellbogen etwas weiter nach vorn, langsamer senken.'],
+ how:['Fass eine Hantel mit beiden Händen unter der oberen Scheibe.','Streck die Arme über den Kopf.','Senk die Hantel langsam hinter den Kopf, die Oberarme bleiben stehen.','Stopp, wenn die Unterarme etwa waagerecht sind.','Streck die Arme wieder nach oben.'],
+ feel:'Rückseite der Oberarme.',breath:'Senken einatmen, strecken ausatmen.',safe:'Prüf vor dem Start, ob die Scheiben fest sitzen – die Hantel ist über deinem Kopf.',
+ faq:[['Wie schwer?','Nimm das Gewicht, mit dem die letzten Wiederholungen anstrengend, aber noch sauber sind. Für beide Hände zusammen oft 4 bis 8 kg.']]},
+{id:'revfly',name:'Reverse Flys',mus:'Hintere Schultern, oberer Rücken',cat:['ruecken','oben'],eq:'hantel',db:'o',per:2800,
+ poses:[{front:1,H:[100,62],N:[100,70],S:[88,68],P:[100,86],S2:[112,68],E:[85,91],W:[89,113],E2:[115,91],W2:[111,113],K:[92,117],A:[90,147],T:[83,150],K2:[108,117],A2:[110,147],T2:[117,150]},
+       {front:1,H:[100,62],N:[100,70],S:[88,68],P:[100,86],S2:[112,68],E:[66,62],W:[44,57],E2:[134,62],W2:[156,57],K:[92,117],A:[90,147],T:[83,150],K2:[108,117],A2:[110,147],T2:[117,150]}],
+ lv:{l:{n:'Im Sitzen',d:'Vorn auf der Stuhlkante sitzen, Oberkörper zu den Knien neigen und die Arme zur Seite öffnen.'},
+     m:{n:'Reverse Flys',d:'Im Stehen vorgebeugt die fast gestreckten Arme zur Seite heben, bis sie auf Schulterhöhe sind.'},
+     s:{n:'Mit Halten oben',d:'Oben 2 Sekunden halten und die Schulterblätter zusammendrücken.'}},
+ tips:['Rücken gerade, Oberkörper weit nach vorn geneigt.','Schulterblätter zusammenziehen.','Ellbogen leicht gebeugt.','Wenig Gewicht, viel Kontrolle.'],
+ errs:['Mit dem Oberkörper Schwung holen.','Schultern ziehen zu den Ohren.','Rücken rundet sich.'],
+ fix:['Leichter werden oder im Sitzen üben.','Schultern erst nach unten, dann öffnen.','Knie mehr beugen, Brust raus.'],
+ how:['Stell dich hüftbreit hin, Knie leicht gebeugt.','Schieb den Po nach hinten, Oberkörper weit nach vorn.','Hanteln hängen unter den Schultern.','Öffne die Arme zur Seite wie Flügel.','Kurz halten, langsam zurück.'],
+ feel:'Zwischen den Schulterblättern und hinten an der Schulter.',breath:'Öffnen ausatmen, senken einatmen.',safe:'Ermüdet der untere Rücken, wechsle auf die sitzende Variante.',
+ faq:[['Wozu das Ganze?','Der perfekte Ausgleich zu Schreibtisch, Handy und Liegestützen. 1 bis 4 kg pro Hand reichen meistens.']]},
+{id:'thruster',name:'Thruster',mus:'Beine, Po, Schultern, Kreislauf',cat:['kreislauf','beine','oben'],eq:'hantel',db:'p',per:2600,top:26,
+ poses:[{H:[121,66],N:[114,79],P:[91,115],E:[131,95],W:[127,72],K:[122,121],A:[100,147],T:[113,150]},
+       {H:[101,28],N:[100,41],P:[100,84],K:[101,116],A:[100,147],T:[113,150],E:[104,18],W:[103,-5]}],
+ lv:{l:{n:'In zwei Schritten',d:'Erst Kniebeuge, aufrecht hinstellen, dann drücken. Leichte Hanteln.'},
+     m:{n:'Thruster',d:'Aus der Kniebeuge hochkommen und den Schwung direkt nutzen, um die Hanteln über den Kopf zu drücken.'},
+     s:{n:'Ohne Pause',d:'Fließend und zügig, die Hanteln werden zwischendurch nicht abgesetzt.'}},
+ tips:['Hanteln unten auf den Schultern.','Der Schwung kommt aus den Beinen.','Oben Bauch und Po fest.','Fersen bleiben beim Beugen am Boden.'],
+ errs:['Zu früh mit den Armen drücken.','Hohlkreuz über Kopf.','Knie fallen nach innen.'],
+ fix:['Erst fast ganz aufstehen, dann drücken.','Po anspannen, Rippen nach unten.','Knie nach außen drücken, leichter werden.'],
+ how:['Stell dich schulterbreit hin, Hanteln auf Schulterhöhe.','Geh in die Kniebeuge, Brust bleibt oben.','Drück dich kräftig hoch.','Nutz den Schwung und streck die Arme über den Kopf.','Hanteln zurück zu den Schultern, direkt wieder runter.'],
+ feel:'Alles. Vor allem Oberschenkel, Schultern und Puls.',breath:'Runter einatmen, beim Hochdrücken ausatmen.',safe:'Bei Schulterproblemen nur die Goblet-Kniebeuge machen.',
+ faq:[['Wie schwer?','Richte dich nach den Schultern: das Gewicht vom Schulterdrücken oder etwas leichter.']]},
+{id:'farmer',name:'Koffertragen (Farmer’s Walk)',mus:'Griffkraft, Schultern, Rumpf',cat:['kreislauf','ruecken'],eq:'hantel',db:'p',per:1500,
+ poses:[{H:[101,28],N:[100,41],P:[100,84],E:[101,64],W:[103,87],K:[113,113],A:[116,144],T:[128,147],K2:[96,116],A2:[79,142],T2:[84,150]},
+       {H:[101,28],N:[100,41],P:[100,84],E:[101,64],W:[103,87],K:[96,116],A:[79,142],T:[84,150],K2:[113,113],A2:[116,144],T2:[128,147]}],
+ lv:{l:{n:'Auf der Stelle',d:'Hanteln halten und auf der Stelle marschieren, Knie nur leicht heben.'},
+     m:{n:'Koffertragen',d:'Mit einer Hantel in jeder Hand langsam durch die Wohnung gehen, aufrecht wie ein König.'},
+     s:{n:'Einseitig',d:'Nur eine Hantel tragen, ohne zur Seite zu kippen. Halbzeit: Seite wechseln.',sides:1}},
+ tips:['Schultern nach hinten unten.','Kleine, ruhige Schritte.','Hanteln fest greifen.','Blick geradeaus.'],
+ errs:['Schultern hängen nach vorn.','Zur Seite kippen.','Hetzen.'],
+ fix:['Brust raus, stell dir einen Faden am Scheitel vor.','Bauch fest, leichter werden.','Ein Schritt pro Sekunde reicht.'],
+ how:['Stell die Hanteln neben die Füße und heb sie mit geradem Rücken auf.','Richte dich ganz auf.','Schultern zurück, Bauch fest.','Geh kleine, kontrollierte Schritte.','Zum Schluss aus den Knien absetzen, nicht aus dem Rücken.'],
+ feel:'Unterarme, Schultern und der ganze Rumpf.',breath:'Ruhig weiteratmen.',safe:'Weg frei räumen. Auch das Aufheben und Absetzen gehört sauber gemacht.',
+ faq:[['Wie schwer?','Hier darfst du zu deinen schwersten Hanteln greifen, solange du aufrecht bleibst.']]},
+/* ---------- Bodenbarren ---------- */
+{id:'barpush',name:'Tiefe Liegestütze am Barren',mus:'Brust, Schultern, Trizeps',cat:['oben','bauch'],eq:'barren',per:2800,prop:PAR(132),touch:['W'],
+ poses:[{H:[143,77],N:[131,83],P:[94,105],E:[132,106],W:[132,129],K:[67,123],A:[41,141],T:[36,150]},
+       {H:[147,126],N:[134,129],P:[93,134],E:[112,118],W:[131,129],K:[65,139],A:[41,143],T:[36,150]}],
+ lv:{l:{n:'Auf den Knien',d:'Hände an den Barren, Knie am Boden. Nur so tief, wie die Schultern sich gut anfühlen.',
+        poses:[{H:[142,77],N:[131,84],P:[92,113],E:[132,106],W:[132,129],K:[64,146],A:[42,134],T:[35,130]},
+         {H:[146,125],N:[134,129],P:[92,136],E:[112,119],W:[131,129],K:[64,146],A:[42,134],T:[35,130]}]},
+     m:{n:'Tiefe Liegestütze',d:'Durch die erhöhten Griffe kann die Brust tiefer als die Hände sinken. Mehr Weg, mehr Dehnung.'},
+     s:{n:'Mit Pause unten',d:'Ganz unten 2 Sekunden halten. Noch schwerer: Füße auf einen Stuhl.'}},
+ tips:['Barren schulterbreit und parallel hinstellen.','Handgelenke gerade, Griff fest.','Ellbogen etwa 45° nach hinten.','Körper bleibt ein Brett.'],
+ errs:['Zu schnell in die Tiefe fallen.','Hüfte hängt durch.','Schultern kippen nach vorn.'],
+ fix:['3 Sekunden runter, erst dann hoch.','Bauch und Po anspannen, notfalls auf die Knie.','Schulterblätter zusammenziehen, weniger tief.'],
+ how:['Stell die Barren schulterbreit auf rutschfesten Boden.','Greif die Mitte der Holme und geh in die Liegestützposition.','Senk die Brust zwischen die Barren.','Stopp, sobald es vorn an der Schulter zieht.','Drück dich hoch, bis die Arme fast gestreckt sind.'],
+ feel:'Brust mit deutlicher Dehnung, Schultern, Trizeps.',breath:'Runter einatmen, hoch ausatmen.',safe:'Tiefer ist nur besser, solange die Schulter nicht zwickt.',
+ faq:[['Was bringt der Barren gegenüber dem Boden?','Die Handgelenke bleiben gerade und du kommst tiefer. Bei Handgelenkproblemen ist das oft die Rettung.']]},
+{id:'lsit',name:'L-Sitz',mus:'Bauch, Hüftbeuger, Trizeps, Schultern',cat:['bauch','oben'],eq:'barren',per:3200,prop:PAR(104),touch:['W'],
+ poses:[{H:[103,68],N:[101,81],P:[97,124],E:[102,104],W:[104,127],K:[125,109],A:[131,139],T:[142,142]},
+       {H:[103,65],N:[101,78],P:[97,121],E:[102,103],W:[104,127],K:[122,101],A:[130,131],T:[141,134]}],
+ lv:{l:{n:'Füße am Boden',d:'Drück dich an den Barren hoch, die Füße helfen leicht mit. Schultern weg von den Ohren.',
+        poses:[{H:[103,76],N:[101,89],P:[97,132],E:[92,108],W:[104,127],K:[122,113],A:[134,146],T:[146,150]},
+         {H:[103,66],N:[101,79],P:[97,122],E:[102,103],W:[104,127],K:[122,109],A:[134,145],T:[146,150]}]},
+     m:{n:'Angehockt halten',d:'Hochdrücken, Füße vom Boden, Knie Richtung Brust und halten.'},
+     s:{n:'L-Sitz',d:'Beine gestreckt nach vorn, Körper bildet ein L. Halten, so lange es sauber geht, kurz absetzen, weiter.',
+        poses:[{H:[102,68],N:[100,81],P:[96,124],E:[102,104],W:[104,127],K:[128,124],A:[159,125],T:[169,120]},
+         {H:[102,66],N:[100,79],P:[96,122],E:[102,103],W:[104,127],K:[128,119],A:[159,117],T:[169,112]}]}},
+ tips:['Arme gestreckt, Ellbogen fest.','Schultern nach unten drücken, langer Hals.','Bauch einziehen, Rücken leicht rund ist erlaubt.','Lieber 5 × 5 Sekunden als einmal schlecht.'],
+ errs:['Schultern hängen an den Ohren.','Arme knicken ein.','Beine fallen mit Hohlkreuz ab.'],
+ fix:['Drück den Boden aktiv weg.','Zur leichteren Stufe wechseln.','Knie wieder anziehen.'],
+ how:['Setz dich zwischen die Barren, Hände neben die Hüfte.','Greif fest zu und streck die Arme.','Drück die Schultern nach unten, bis der Po abhebt.','Zieh die Knie an oder streck die Beine nach vorn.','Halten, ruhig atmen, kontrolliert absetzen.'],
+ feel:'Bauch, Vorderseite der Oberschenkel, Trizeps. Krämpfe im Oberschenkel sind am Anfang normal.',breath:'Flach weiteratmen.',safe:'Barren auf rutschfesten Boden stellen und vorher auf Standfestigkeit prüfen.',
+ faq:[['Ich komme gar nicht hoch.','Dann zuerst nur die Schultern nach unten drücken, Füße am Boden. Das ist schon die halbe Übung.'],['Wie lange halten?','In Häppchen: 5 Sekunden halten, 5 Sekunden absetzen, bis die Zeit um ist.']]},
+{id:'bardips',name:'Dips am Bodenbarren',mus:'Trizeps, Brust, Schultern',cat:['oben'],eq:'barren',per:2600,prop:PAR(98),touch:['W'],
+ poses:[{H:[100,67],N:[98,80],P:[97,122],E:[98,104],W:[98,127],K:[127,134],A:[157,146],T:[161,136]},
+       {H:[99,85],N:[96,98],P:[98,137],E:[78,110],W:[98,127],K:[128,141],A:[157,146],T:[161,136]}],
+ lv:{l:{n:'Knie gebeugt',d:'Füße aufgestellt, Knie gebeugt. Die Beine helfen beim Hochdrücken mit.',
+        poses:[{H:[100,67],N:[98,80],P:[96,122],E:[98,104],W:[98,127],K:[122,106],A:[134,146],T:[146,150]},
+         {H:[99,85],N:[96,98],P:[96,137],E:[78,110],W:[98,127],K:[122,118],A:[134,146],T:[146,150]}]},
+     m:{n:'Beine gestreckt',d:'Fersen vorn am Boden, Po zwischen den Barren senken und wieder hochdrücken.'},
+     s:{n:'Füße erhöht',d:'Fersen auf einem Stuhl oder Hocker, unten 1 Sekunde halten.'}},
+ tips:['Ellbogen zeigen nach hinten.','Schultern weg von den Ohren.','Po nah an den Barren vorbei.','Nur so tief, wie es der Schulter guttut.'],
+ errs:['Schultern rollen nach vorn.','Zu tief.','Nur die Hüfte wippt.'],
+ fix:['Brust raus, Schulterblätter zusammen.','Stopp, wenn die Oberarme waagerecht sind.','Bewusst die Ellbogen beugen und strecken.'],
+ how:['Stell die Barren hüftbreit auf, setz dich dazwischen.','Greif zu, Fersen vor dir am Boden.','Drück dich hoch, bis die Arme gestreckt sind.','Beug die Ellbogen und senk den Po langsam.','Kurz vor dem Boden stoppen und wieder hochdrücken.'],
+ feel:'Rückseite der Oberarme und untere Brust.',breath:'Senken einatmen, drücken ausatmen.',safe:'Bei Schulterproblemen enge Liegestütze statt Dips machen.',
+ faq:[['Barren oder Stuhl?','Am Barren zeigen die Hände zueinander, das ist für die Schultern angenehmer als die Stuhlkante hinter dem Rücken.']]},
+{id:'barpike',name:'Pike-Liegestütz am Barren',mus:'Schultern, Trizeps',cat:['oben'],eq:'barren',per:2800,prop:PAR(154),touch:['W'],
+ poses:[{H:[130,111],N:[120,103],P:[86,77],E:[132,123],W:[154,129],K:[76,107],A:[64,136],T:[70,149]},
+       {H:[147,124],N:[137,116],P:[102,88],E:[133,139],W:[154,129],K:[84,112],A:[64,136],T:[70,149]}],
+ lv:{l:{n:'Kleine Bewegung',d:'Umgedrehtes V, Hände an den Barren. Beug die Arme nur ein Stück.'},
+     m:{n:'Pike am Barren',d:'Der Kopf sinkt zwischen und vor die Griffe, dadurch wird der Weg länger als am Boden.'},
+     s:{n:'Füße erhöht',d:'Füße auf einen stabilen Stuhl. Fast schon ein Handstand-Liegestütz.'}},
+ tips:['Po bleibt der höchste Punkt.','Kopf geht nach vorn unten.','Ellbogen schräg nach hinten.','Barren schulterbreit.'],
+ errs:['Po sinkt ab.','Ellbogen klappen nach außen.','Zu schnell runter.'],
+ fix:['Füße näher heranlaufen.','Ellbogen Richtung Füße ziehen.','Beim Senken bis drei zählen.'],
+ how:['Stell die Barren schulterbreit auf rutschfesten Boden.','Greif zu und lauf mit den Füßen heran, bis der Po hoch oben ist.','Beug die Arme, der Kopf geht schräg nach vorn unten.','Stopp, bevor der Kopf den Boden berührt.','Drück dich kräftig zurück.'],
+ feel:'Schultern und Trizeps.',breath:'Runter einatmen, hoch ausatmen.',safe:'Erst wenn der Pike-Liegestütz am Boden leichtfällt. Bei hohem Blutdruck auslassen.',
+ faq:[['Wann bin ich so weit?','Wenn du am Boden etwa 10 saubere schaffst.']]},
+{id:'shoot',name:'Durchschub am Barren',mus:'Bauch, Schultern, Trizeps, Kreislauf',cat:['kreislauf','bauch','oben'],eq:'barren',per:3200,prop:PAR(116),touch:['W'],
+ poses:[{H:[128,77],N:[116,83],P:[79,105],E:[116,106],W:[116,129],K:[52,123],A:[26,141],T:[21,150]},
+       {H:[108,68],N:[109,81],P:[111,124],E:[113,104],W:[116,129],K:[141,134],A:[171,146],T:[176,136]}],
+ lv:{l:{n:'Mit kleinen Schritten',d:'Lauf mit den Füßen Schritt für Schritt zwischen den Barren nach vorn und wieder zurück.'},
+     m:{n:'Durchschub',d:'Aus dem Liegestütz die Knie anziehen und die Beine zwischen den Barren nach vorn strecken, dann zurück.'},
+     s:{n:'Mit Liegestütz und Dip',d:'Hinten einen Liegestütz, vorn einen Dip, dazwischen durchschieben.'}},
+ tips:['Arme bleiben gestreckt und fest.','Knie eng zur Brust ziehen.','Schultern nach unten drücken.','Erst langsam, dann flüssig.'],
+ errs:['Füße schleifen am Boden.','Schultern sacken ab.','Barren kippen.'],
+ fix:['Bauch fester, Po beim Durchziehen höher.','Boden aktiv wegdrücken.','Gerade von oben belasten, rutschfeste Unterlage.'],
+ how:['Geh an den Barren in die Liegestützposition.','Zieh die Knie zur Brust, das Gewicht liegt auf den Armen.','Schieb die Füße zwischen den Barren nach vorn.','Streck die Beine, Fersen am Boden, Brust auf.','Zieh die Knie an und schieb die Beine zurück.'],
+ feel:'Bauch, Schultern und schnell der Puls.',breath:'Beim Durchschieben ausatmen.',safe:'Nur mit standfesten Barren. Bei Schulterproblemen die Schritt-Variante nehmen.',
+ faq:[['Die Beine passen nicht durch.','Stell die Barren etwas breiter und zieh die Knie enger an. Oder mach Schritte statt Schwung.']]},
+/* ---------- Klimmzugstange ---------- */
+{id:'pullup',name:'Klimmzug',mus:'Breiter Rücken, Bizeps, Griffkraft',cat:['ruecken','oben'],eq:'stange',per:3200,top:42,prop:BAR,touch:['W','W2'],
+ poses:[{front:1,H:[100,22],N:[100,35],S:[91,37],P:[100,80],S2:[109,37],E:[84,15],W:[78,-7],E2:[116,15],W2:[122,-7],K:[96,110],A:[95,139],T:[92,145],K2:[104,110],A2:[105,139],T2:[108,145]},
+       {front:1,H:[100,-29],N:[100,-15],S:[91,-11],P:[100,31],S2:[109,-11],E:[79,16],W:[76,-7],E2:[121,16],W2:[124,-7],K:[96,61],A:[95,91],T:[92,98],K2:[104,61],A2:[105,91],T2:[108,98]}],
+ lv:{l:{n:'Negativ: nur runter',d:'Steig mit einem Stuhl nach oben, bis das Kinn über der Stange ist, und lass dich 4 bis 5 Sekunden langsam ab.'},
+     m:{n:'Klimmzug',d:'Handflächen zeigen von dir weg, Hände etwas breiter als die Schultern. Aus dem Hang hoch, bis das Kinn über der Stange ist.'},
+     s:{n:'Mit Halten oder Hantel',d:'Oben 2 Sekunden halten, langsam ablassen. Noch schwerer: leichte Kurzhantel zwischen die Füße klemmen.'}},
+ tips:['Erst die Schulterblätter nach unten ziehen, dann die Arme beugen.','Ellbogen ziehen Richtung Hosentaschen.','Bauch und Po fest, kein Schaukeln.','Unten die Arme fast ganz lang werden lassen.'],
+ errs:['Schwung aus den Beinen.','Kinn reckt sich zur Stange.','Schultern hängen an den Ohren.'],
+ fix:['Füße leicht nach vorn, Körper anspannen – oder die Negativ-Stufe nehmen.','Brust zur Stange denken, Blick geradeaus.','Vor jedem Zug die Schultern bewusst runterziehen.'],
+ how:['Greif die Stange etwas breiter als schulterbreit, Daumen herum.','Häng dich hin, Bauch fest, Beine lang oder Knie gebeugt.','Zieh die Schulterblätter nach unten.','Zieh dich hoch, bis das Kinn über der Stange ist.','Lass dich langsam wieder ganz ab.'],
+ feel:'Seitlich am Rücken, dazu Bizeps und Unterarme.',breath:'Hochziehen ausatmen, ablassen einatmen.',safe:'Prüf vor jedem Training, ob die Stange fest sitzt. Nicht aus der Höhe abspringen, sondern auf den Stuhl steigen.',
+ faq:[['Ich schaffe keinen einzigen.','Willkommen im Club. Mach 2- bis 3-mal pro Woche Negative, Australian Pull-ups und Aushängen. Viele schaffen damit nach einigen Wochen bis Monaten den ersten.'],['30 Sekunden Klimmzüge am Stück?','Musst du nicht. Mach so viele saubere, wie gehen, häng kurz aus und mach Negative, bis die Zeit um ist.']]},
+{id:'chinup',name:'Klimmzug im Untergriff',mus:'Bizeps, breiter Rücken',cat:['ruecken','oben'],eq:'stange',per:3200,top:42,prop:RACK(108,-14,50),touch:['W'],
+ poses:[{H:[102,24],N:[100,37],P:[97,80],E:[104,15],W:[107,-7],K:[103,111],A:[78,130],T:[69,137]},
+       {H:[98,-27],N:[95,-14],P:[90,29],E:[115,15],W:[107,-7],K:[97,60],A:[72,79],T:[63,86]}],
+ lv:{l:{n:'Mit Fußhilfe',d:'Ein Fuß steht auf einem Stuhl und hilft beim Hochziehen gerade so viel wie nötig.'},
+     m:{n:'Untergriff-Klimmzug',d:'Handflächen zeigen zu dir, Hände schulterbreit. Hochziehen, bis das Kinn über der Stange ist.'},
+     s:{n:'Langsam ab',d:'Zügig hoch, 5 Sekunden runter. Jede Wiederholung zählt doppelt.'}},
+ tips:['Hände schulterbreit, nicht enger.','Ellbogen bleiben vor dem Körper.','Brust Richtung Stange.','Kein Schaukeln, Bauch fest.'],
+ errs:['Nur halbe Wiederholungen.','Schultern ziehen hoch.','Beine strampeln mit.'],
+ fix:['Lieber weniger, dafür unten ganz lang.','Schulterblätter zuerst nach unten.','Füße hinter dir überkreuzen.'],
+ how:['Greif die Stange schulterbreit, Handflächen zu dir.','Häng dich hin, Knie gebeugt, Füße überkreuzt.','Zieh die Schulterblätter nach unten.','Zieh die Ellbogen nach unten, bis das Kinn über der Stange ist.','Langsam wieder ablassen.'],
+ feel:'Bizeps deutlich, dazu der breite Rücken.',breath:'Hochziehen ausatmen, ablassen einatmen.',safe:'Zieht es am Ellbogen, auf den Obergriff oder Australian Pull-ups wechseln.',
+ faq:[['Ist das leichter als der normale Klimmzug?','Für die meisten ja, weil der Bizeps mehr hilft. Ein guter Weg zum ersten Klimmzug.']]},
+{id:'aussie',name:'Australian Pull-up',mus:'Oberer Rücken, Bizeps, hintere Schultern',cat:['ruecken','oben'],eq:'stange',per:2800,prop:RACK(124,74,176),touch:['W'],
+ poses:[{H:[151,120],N:[138,122],P:[96,134],E:[130,101],W:[122,80],K:[65,140],A:[34,146],T:[30,136]},
+       {H:[140,80],N:[128,87],P:[91,110],E:[107,96],W:[122,80],K:[63,128],A:[34,146],T:[28,137]}],
+ lv:{l:{n:'Steil, Stange auf Brusthöhe',d:'Je aufrechter du stehst, desto leichter. Häng dich schräg an die Stange und zieh die Brust heran.',prop:RACK(103,32,164),
+        poses:[{H:[143,64],N:[133,73],P:[104,104],E:[118,56],W:[102,39],K:[80,125],A:[54,146],T:[58,150]},
+         {H:[121,35],N:[114,46],P:[92,83],E:[94,57],W:[103,39],K:[74,111],A:[54,146],T:[64,150]}]},
+     m:{n:'Australian Pull-up',d:'Stange etwa auf Hüfthöhe, Körper gerade wie ein Brett, Fersen am Boden. Brust zur Stange ziehen.'},
+     s:{n:'Füße erhöht oder mit Halten',d:'Füße auf einen Stuhl oder oben 2 Sekunden halten. Auch gut: Untergriff für mehr Bizeps.'}},
+ tips:['Körper von Kopf bis Ferse eine Linie.','Schulterblätter oben zusammendrücken.','Brust zur Stange, nicht das Kinn.','Ellbogen etwa 45° vom Körper.'],
+ errs:['Po hängt durch.','Schultern rollen nach vorn.','Nur halb hochziehen.'],
+ fix:['Po und Bauch anspannen, als wärst du ein Brett.','Erst Schulterblätter zurück, dann ziehen.','Stange höher einstellen, dafür ganz hoch.'],
+ how:['Stell die Stange etwa auf Hüfthöhe und prüf, ob sie fest sitzt.','Leg dich darunter, greif sie etwas breiter als schulterbreit.','Streck die Beine, Fersen am Boden, Körper gerade.','Zieh die Brust zur Stange.','Lass dich langsam ab, bis die Arme lang sind.'],
+ feel:'Zwischen den Schulterblättern, hintere Schultern und Bizeps.',breath:'Ziehen ausatmen, ablassen einatmen.',safe:'Die Stange muss Zug nach vorn und unten aushalten. Reine Türrahmen-Klemmstangen auf dieser Höhe vorher vorsichtig testen.',
+ faq:[['Wie mache ich es leichter oder schwerer?','Stange höher oder Knie beugen: leichter. Stange tiefer oder Füße hoch: schwerer.'],['Ersetzt das den Klimmzug?','Es ist die beste Vorstufe und der perfekte Ausgleich zu Liegestützen. Wenn 12 bis 15 sauber klappen, wird es Zeit für Negativ-Klimmzüge.']]},
+{id:'hang',name:'Aushängen',mus:'Griffkraft, Schultern, Rücken',cat:['ruecken'],eq:'stange',per:3400,top:42,prop:BAR,touch:['W','W2'],
+ poses:[{front:1,H:[100,24],N:[100,37],S:[91,37],P:[100,82],S2:[109,37],E:[87,15],W:[84,-7],E2:[113,15],W2:[116,-7],K:[96,112],A:[95,140],T:[92,145],K2:[104,112],A2:[105,140],T2:[108,145]},
+       {front:1,H:[100,23],N:[100,36],S:[91,37],P:[100,81],S2:[109,37],E:[87,15],W:[84,-7],E2:[113,15],W2:[116,-7],K:[96,111],A:[95,139],T:[92,145],K2:[104,111],A2:[105,139],T2:[108,145]}],
+ lv:{l:{n:'Füße am Boden',d:'Greif die Stange und lass dich hängen, die Füße nehmen einen Teil des Gewichts ab.',
+        poses:[{front:1,H:[100,27],N:[100,40],S:[91,40],P:[100,85],S2:[109,40],E:[87,16],W:[84,-7],E2:[113,16],W2:[116,-7],K:[92,114],A:[93,143],T:[89,150],K2:[108,114],A2:[107,143],T2:[111,150]},
+         {front:1,H:[100,25],N:[100,38],S:[91,38],P:[100,83],S2:[109,38],E:[87,15],W:[84,-7],E2:[113,15],W2:[116,-7],K:[93,113],A:[93,142],T:[89,150],K2:[107,113],A2:[107,142],T2:[111,150]}]},
+     m:{n:'Aushängen',d:'Ganz frei hängen, Arme lang, Schultern leicht aktiv. Einfach halten.'},
+     s:{n:'Schulterblatt-Züge',d:'Arme bleiben gestreckt. Zieh nur die Schulterblätter nach unten, dein Körper hebt sich ein paar Zentimeter.',
+        poses:[{front:1,H:[100,27],N:[100,40],S:[91,38],P:[100,84],S2:[109,38],E:[87,15],W:[84,-7],E2:[113,15],W2:[116,-7],K:[96,113],A:[95,141],T:[92,145],K2:[104,113],A2:[105,141],T2:[108,145]},
+         {front:1,H:[100,17],N:[100,31],S:[90,35],P:[100,75],S2:[110,35],E:[86,14],W:[84,-7],E2:[114,14],W2:[116,-7],K:[96,105],A:[95,134],T:[92,141],K2:[104,105],A2:[105,134],T2:[108,141]}]}},
+ tips:['Fester Griff, Daumen um die Stange.','Schultern leicht nach unten ziehen, nicht komplett durchhängen.','Ruhig atmen.','Bauch leicht anspannen.'],
+ errs:['Schultern kleben an den Ohren.','Luft anhalten.','Schaukeln.'],
+ fix:['Hals lang machen.','Langsam ausatmen und mitzählen.','Mit den Zehen kurz bremsen, neu starten.'],
+ how:['Greif die Stange schulterbreit, Daumen herum.','Lass dich langsam in den Hang ab.','Zieh die Schultern ein kleines Stück nach unten.','Halten und ruhig atmen.','Mit den Füßen kontrolliert aufsetzen.'],
+ feel:'Unterarme, Schultern und eine angenehme Dehnung im Rücken.',breath:'Tief in den Bauch atmen.',safe:'Bei instabilen oder schon einmal ausgekugelten Schultern nur mit Füßen am Boden.',
+ faq:[['Wie lange?','Anfangs 10 Sekunden, dann kurz absetzen. 30 Sekunden am Stück sind ein gutes erstes Ziel.'],['Ist das gut für den Rücken?','Viele empfinden es nach langem Sitzen als sehr angenehm. Verschwinden Beschwerden nicht, ärztlich abklären lassen.']]},
+{id:'hangknee',name:'Hängendes Knieheben',mus:'Unterer Bauch, Hüftbeuger, Griffkraft',cat:['bauch'],eq:'stange',per:2800,top:42,prop:RACK(106,-14,50),touch:['W'],
+ poses:[{H:[104,24],N:[101,37],P:[99,80],E:[103,15],W:[105,-7],K:[101,111],A:[98,140],T:[102,145]},
+       {H:[104,25],N:[101,38],P:[103,80],E:[103,16],W:[105,-7],K:[131,66],A:[127,97],T:[138,101]}],
+ lv:{l:{n:'Ein Knie nach dem anderen',d:'Im Hang abwechselnd ein Knie bis auf Hüfthöhe ziehen.',
+        poses:[{H:[104,24],N:[101,37],P:[99,80],E:[103,15],W:[105,-7],K:[101,111],A:[98,140],T:[102,145]},
+         {H:[104,24],N:[101,37],P:[100,80],E:[103,15],W:[105,-7],K:[131,75],A:[127,106],T:[138,110],K2:[98,111],A2:[94,140],T2:[98,145]}]},
+     m:{n:'Beide Knie',d:'Beide Knie gleichzeitig zur Brust ziehen, oben das Becken einrollen, langsam ablassen.'},
+     s:{n:'Beine gestreckt',d:'Gestreckte Beine bis waagerecht heben und 3 Sekunden ablassen.',
+        poses:[{H:[104,24],N:[101,37],P:[99,80],E:[103,15],W:[105,-7],K:[101,111],A:[98,140],T:[102,145]},
+         {H:[102,25],N:[99,38],P:[101,81],E:[102,16],W:[105,-7],K:[133,75],A:[163,67],T:[173,61]}]}},
+ tips:['Schultern leicht nach unten ziehen.','Langsam ablassen, dann schaukelt nichts.','Oben das Becken nach vorn einrollen.','Fester Griff, Daumen herum.'],
+ errs:['Schaukeln und Schwung holen.','Nur die Beine heben, Becken bleibt stehen.','Schultern komplett hängen lassen.'],
+ fix:['Zwischen den Wiederholungen kurz ruhig werden.','Knie weiter hoch Richtung Brust.','Vor dem Start Schultern aktiv machen.'],
+ how:['Häng dich schulterbreit an die Stange.','Schultern leicht nach unten, Bauch fest.','Zieh die Knie Richtung Brust.','Roll oben das Becken ein.','Lass die Beine langsam ab, ohne zu schaukeln.'],
+ feel:'Unterer Bauch, vorn an der Hüfte und die Unterarme.',breath:'Hochziehen ausatmen, ablassen einatmen.',safe:'Gibt der Griff nach, absetzen. Der Bauch bekommt trotzdem genug.',
+ faq:[['Mein Griff versagt vor dem Bauch.','Normal. Setz kurz ab und mach weiter. Aushängen trainiert den Griff gezielt.']]}
+);
+
 const byId=Object.fromEntries(EX.map(e=>[e.id,e]));
 const CATS=[['beine','Beine'],['po','Po & Hüfte'],['oben','Brust & Arme'],['ruecken','Rücken'],['bauch','Bauch'],['kreislauf','Kreislauf']];
 const CN=Object.fromEntries(CATS);
 const CAT={squat:['beine','po'],pushup:['oben','bauch'],lunge:['beine','po'],plank:['bauch'],bridge:['po','ruecken'],jacks:['kreislauf'],wall:['beine'],birddog:['ruecken','bauch'],calf:['beine'],
  crunch:['bauch'],deadbug:['bauch'],climber:['kreislauf','bauch'],superman:['ruecken'],goodmorning:['ruecken','po'],dips:['oben'],wallangel:['ruecken','oben'],donkey:['po'],sidelift:['po'],sumo:['beine','po'],knees:['kreislauf'],
  stepup:['beine','po'],sidelunge:['beine','po'],kickback:['po'],wallpush:['oben'],armcircle:['oben'],catcow:['ruecken'],row:['ruecken','oben'],sideplank:['bauch'],legraise:['bauch'],shadowbox:['kreislauf','oben'],burpee:['kreislauf','beine'],buttkicks:['kreislauf']};
-EX.forEach(e=>e.cat=CAT[e.id]);
+EX.forEach(e=>CAT[e.id]=e.cat=e.cat||CAT[e.id]);
 /* Ausführliche Erklärungen: Schritt für Schritt, Gefühl, Atmung, Korrektur pro Fehler, Vorsicht */
 const DETAIL={
 squat:{how:['Stell dich hin, Füße etwa schulterbreit, Fußspitzen leicht nach außen.','Spann den Bauch leicht an, als würde gleich jemand hineinpieksen.','Schieb den Po nach hinten und beuge gleichzeitig die Knie – wie beim Hinsetzen auf einen Stuhl.','Nimm die Arme nach vorn, das hilft beim Gleichgewicht.','Geh so tief, wie der Rücken gerade bleibt und die Fersen am Boden sind.','Drück dich über die ganzen Füße wieder hoch, bis du aufrecht stehst.'],
@@ -912,7 +1432,10 @@ const PRESETS=[
  {n:'Klassiker 30/30',work:30,rest:30,sets:2,order:'block',plan:[['squat','m'],['pushup','l'],['lunge','l'],['plank','m'],['bridge','m']]},
  {n:'Ganzkörper-Zirkel',work:40,rest:20,sets:3,order:'circuit',plan:[['jacks','m'],['squat','m'],['pushup','m'],['lunge','m'],['birddog','m'],['wall','m']]},
  {n:'Rücken & Büro',work:30,rest:30,sets:2,order:'block',plan:[['wallangel','l'],['birddog','l'],['superman','l'],['bridge','m'],['deadbug','l']]},
- {n:'Alles dabei',work:30,rest:30,sets:2,order:'circuit',plan:[['knees','l'],['squat','l'],['pushup','l'],['superman','l'],['bridge','l'],['deadbug','l']]}
+ {n:'Alles dabei',work:30,rest:30,sets:2,order:'circuit',plan:[['knees','l'],['squat','l'],['pushup','l'],['superman','l'],['bridge','l'],['deadbug','l']]},
+ {n:'Bauch & Rücken',work:30,rest:30,sets:2,order:'circuit',plan:[['situp','m'],['superman','m'],['twist','l'],['birddog','m'],['bicycle','m']]},
+ {n:'Kurzhanteln Ganzkörper',work:40,rest:40,sets:2,order:'circuit',plan:[['goblet','m'],['dbrow','m'],['floorpress','m'],['rdl','m'],['press','m'],['situp','m']]},
+ {n:'Stange & Barren',work:20,rest:40,sets:3,order:'circuit',plan:[['aussie','l'],['barpush','l'],['bulgarian','l'],['hang','l'],['lsit','l']]}
 ];
 
 /* ---------- Zustand ---------- */
@@ -964,26 +1487,36 @@ function hand(E,W,fw){
  if(W[1]>=145)return [W,[W[0]+fw*8,W[1]]];
  const l=Math.hypot(W[0]-E[0],W[1]-E[1])||1;return [W,[W[0]+(W[0]-E[0])/l*7,W[1]+(W[1]-E[1])/l*7]];
 }
+/* Kurzhanteln: Position und Drehung je Hand, erst die hintere, dann die vordere */
+const dbOf=(id,lv)=>lvOf(id,lv).db||byId[id].db||'';
+function dbs(p,m){
+ if(!m)return [];
+ const fw=p.H[0]>=p.P[0]?1:-1,at=(E,W)=>{const h=hand(E,W,fw)[1];return [(W[0]+h[0])/2,(W[1]+h[1])/2,m==='o'?0:Math.atan2(W[1]-E[1],W[0]-E[0])*57.3+90]};
+ if(m==='v'){const a=at(p.E,p.W);if(p.front){const b=at(p.E2,p.W2);a[0]=(a[0]+b[0])/2;a[1]=(a[1]+b[1])/2}a[2]=90;return [a]}
+ return m==='n'?[at(p.E,p.W)]:[at(p.E2,p.W2),at(p.E,p.W)];
+}
+const dbT=a=>`translate(${a[0].toFixed(1)} ${a[1].toFixed(1)}) rotate(${a[2].toFixed(0)})`;
+const dbG=(a,m)=>`<g class="db" transform="${dbT(a)}">${m==='o'?'<circle r="7" fill="var(--db)" stroke="none"/><circle r="2.2" fill="var(--panel)" stroke="none"/>':'<path d="M-9 0H9" stroke="var(--db)" stroke-width="3.5"/><path d="M-9.5 -4.5V4.5M9.5 -4.5V4.5" stroke="var(--db)" stroke-width="6"/>'}</g>`;
 /* Alle Linien der Figur in fester Reihenfolge: 0–5 hinterer Arm/Bein, 6–7 Hals/Rumpf, 8–13 vorderes Bein/Arm */
 const LW=[10,8.5,6.5,13,10.5,7,7,17,13,10.5,7,10,8.5,6.5];
 function limbs(p){
  const fw=p.front?1:(p.H[0]>=p.P[0]?1:-1);
  return [[p.S2,p.E2],[p.E2,p.W2],hand(p.E2,p.W2,fw),[p.P,p.K2],[p.K2,p.A2],[p.A2,p.T2],[p.H,p.N],[p.N,p.P],[p.P,p.K],[p.K,p.A],[p.A,p.T],[p.S,p.E],[p.E,p.W],hand(p.E,p.W,fw)];
 }
-function body(p,touch=[]){
- const f=n=>n.toFixed(1),l=limbs(p).map(([a,b],i)=>`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke-width="${LW[i]}"/>`);
+function body(p,touch=[],db=''){
+ const D=dbs(p,db).map(a=>dbG(a,db)),f=n=>n.toFixed(1),l=limbs(p).map(([a,b],i)=>`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke-width="${LW[i]}"/>`);
  return `<ellipse cx="${f(p.P[0])}" cy="153" rx="46" ry="3.5" fill="currentColor" opacity=".12"/>
- <g class="lb" stroke="currentColor" stroke-linecap="round" fill="currentColor"><g${p.front?'':' opacity=".4"'}>${l.slice(0,6).join('')}</g>${l.slice(6).join('')}
- <circle cx="${f(p.H[0])}" cy="${f(p.H[1])}" r="10" stroke="none"/></g><g class="ct">${contacts(p,touch)}</g>`;
+ <g class="lb" stroke="currentColor" stroke-linecap="round" fill="currentColor"><g${p.front?'':' opacity=".4"'}>${l.slice(0,6).join('')}${D.length>1?D[0]:''}</g>${l.slice(6).join('')}
+ <circle cx="${f(p.H[0])}" cy="${f(p.H[1])}" r="10" stroke="none"/>${D.length?D[D.length-1]:''}</g><g class="ct">${contacts(p,touch)}</g>`;
 }
-const svgOf=(id,lv,p)=>`<svg class="fig" viewBox="0 0 200 160" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${esc(byId[id].name)}">${propOf(id,lv)}<line x1="4" y1="152" x2="196" y2="152" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/><g class="bd">${body(p,touchOf(id,lv))}</g></svg>`;
+const svgOf=(id,lv,p,t=byId[id].top||0)=>`<svg class="fig" viewBox="${[-t*.625,-t,200+t*1.25,160+t].join(' ')}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${esc(byId[id].name)}">${propOf(id,lv)}<line x1="${4-t*.625}" y1="152" x2="${196+t*.625}" y2="152" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/><g class="bd">${body(p,touchOf(id,lv),dbOf(id,lv))}</g></svg>`;
 /* Standbild (Plan, Auswahl): einmal berechnet, dann aus dem Speicher */
 const TH=new Map();
 function thumb(id,lv){
  const k=id+lv;if(TH.has(k))return TH.get(k);
  const p=lerp(...posesOf(id,lv).map(full),.85);let h=svgOf(id,lv,p);
- if(!propOf(id,lv)){ /* ohne Wand/Stuhl: Ausschnitt dicht um die Figur, damit man klein mehr erkennt */
-  const q=limbs(p).flat(),xs=q.map(o=>o[0]),x1=Math.min(...xs)-12,x2=Math.max(...xs)+12,H=Math.min(160,Math.max(160-(Math.min(...q.map(o=>o[1]))-14),(x2-x1)*.8)),W=H*1.25;
+ if(!propOf(id,lv)&&!byId[id].top){ /* ohne Wand/Stuhl: Ausschnitt dicht um die Figur, damit man klein mehr erkennt */
+  const q=limbs(p).flat(),xs=q.map(o=>o[0]),m=dbOf(id,lv)?17:12,x1=Math.min(...xs)-m,x2=Math.max(...xs)+m,H=Math.min(160,Math.max(160-(Math.min(...q.map(o=>o[1]))-14),(x2-x1)*.8)),W=H*1.25;
   h=h.replace('0 0 200 160',[(x1+x2-W)/2,160-H,W,H].map(n=>n.toFixed(1)).join(' '));
  }
  TH.set(k,h);return h;
@@ -996,7 +1529,7 @@ function mount(el,id,lv){
  const [a,b]=posesOf(id,lv).map(full),k=RM.matches?.85:0;
  el.innerHTML=svgOf(id,lv,lerp(a,b,k));
  const g=el.querySelector('.bd');
- live.set(el,{id,lv,a,b,tc:touchOf(id,lv),per:byId[id].per,off:Math.random()*1000,vis:o?o.vis:false,ln:[...g.querySelectorAll('.lb line')],hd:g.querySelector('circle'),sh:g.querySelector('ellipse'),ct:g.querySelector('.ct'),v:[],c:''});
+ live.set(el,{id,lv,a,b,tc:touchOf(id,lv),per:byId[id].per,off:Math.random()*1000,vis:o?o.vis:false,ln:[...g.querySelectorAll('.lb line')],hd:g.querySelector('circle'),sh:g.querySelector('ellipse'),ct:g.querySelector('.ct'),dm:dbOf(id,lv),db:[...g.querySelectorAll('.db')],v:[],c:''});
  if(o)io.unobserve(el);io.observe(el);
 }
 function unmount(el){if(el&&live.delete(el))io.unobserve(el)}
@@ -1005,6 +1538,7 @@ function draw(s,p){
  let n=0;const set=(el,k,x)=>{x=Math.round(x*10)/10;if(s.v[n]!==x){s.v[n]=x;el.setAttribute(k,x)}n++};
  limbs(p).forEach(([a,b],i)=>{const l=s.ln[i];set(l,PT[0],a[0]);set(l,PT[1],a[1]);set(l,PT[2],b[0]);set(l,PT[3],b[1])});
  set(s.hd,'cx',p.H[0]);set(s.hd,'cy',p.H[1]);set(s.sh,'cx',p.P[0]);
+ if(s.dm)dbs(p,s.dm).forEach((a,i)=>s.db[i].setAttribute('transform',dbT(a)));
  const c=contacts(p,s.tc);if(c!==s.c){s.c=c;s.ct.innerHTML=c}
 }
 /* Liegt ein Vollbild oben (Training, Popup), ruhen die verdeckten Figuren dahinter */
@@ -1078,7 +1612,7 @@ function coach(){
  const has=g=>P.some(p=>GRP[p.id].includes(g)),notInPlan=id=>!P.some(p=>p.id===id);
  const N=[],add=(t,txt,fx,fl)=>N.push({t,txt,fx,fl});
  const tot=steps().reduce((a,x)=>a+x.d,0),hard=P.filter(p=>p.lv==='s').length,easy=P.every(p=>p.lv==='l');
- if(has('oben')&&!has('ruecken')){const id=notInPlan('birddog')?'birddog':'superman';add('warn','Du trainierst Brust und Schultern, aber nichts für den Rücken. Das ist einseitig und zieht die Schultern auf Dauer nach vorn. Nimm eine Rückenübung als Ausgleich dazu.','add:'+id,'+ '+byId[id].name)}
+ if(has('oben')&&!has('ruecken')){const own=k=>P.some(p=>byId[p.id].eq===k),id=own('stange')?'aussie':own('hantel')?'dbrow':notInPlan('birddog')?'birddog':'superman';add('warn','Du trainierst Brust und Schultern, aber nichts für den Rücken. Das ist einseitig und zieht die Schultern auf Dauer nach vorn. Nimm eine Rückenübung als Ausgleich dazu.','add:'+id,'+ '+byId[id].name)}
  if(!has('oben')&&!has('bauch')&&!has('ruecken')&&has('beine'))add('warn','Nur Unterkörper. Die Beine freuen sich, aber der Rest schläft. Ergänze etwas für Oberkörper, Bauch oder Rücken.','add:pushup','+ Liegestütze (leicht)');
  else if(!has('oben'))add('tip','Für Brust, Schultern und Arme ist nichts drin. Knie-Liegestütze wären ein guter Einstieg.','add:pushup','+ Liegestütze (leicht)');
  if(has('oben')&&!has('beine'))add('tip','Die Beine sind die größten Muskeln. Eine Kniebeuge bringt am meisten für deinen Alltag.','add:squat','+ Kniebeuge (leicht)');
@@ -1124,16 +1658,22 @@ function renderCov(){
  <div class="covbar" role="img" aria-label="${n} von 6 Bereichen abgedeckt">${c.map(x=>`<button class="seg6 ${x.on?'on':''}" data-cat="${x.k}" title="${esc(x.n)}"><i></i><span>${esc(x.n)}</span></button>`).join('')}</div>
  <p class="covtxt">${n===6?'Komplett! Alles dabei, was in ein rundes Training gehört.':n===0?'Füg Übungen hinzu – die Leiste füllt sich mit jedem Bereich, den du abdeckst.':'Es fehlt noch: '+miss.map(x=>`<button class="miss" data-cat="${x.k}">${esc(x.n)}</button>`).join(' ')}</p>`;
 }
+/* Gerätefilter: gilt für die Auswahl und für „Übungen erklärt“ und bleibt gespeichert */
+const EQF=[['','Alles'],['ohne','Ohne Geräte'],['hantel','Kurzhanteln'],['barren','Bodenbarren'],['stange','Klimmzugstange']];
+const eqOk=e=>!S.eqf||(S.eqf==='ohne'?!e.eq:e.eq===S.eqf);
+const eqBtns=()=>EQF.map(([k,n])=>`<button data-eq="${k}" aria-pressed="${k===(S.eqf||'')}">${n}</button>`).join('');
+const eqTag=e=>e.eq?`<span class="eqt">${EQ[e.eq]}</span>`:'';
+function setEq(k,box){S.eqf=k;save();renderAdder();if(!$('vLib').hidden)buildLib();const b=box.querySelector(`[data-eq="${k}"]`);if(b)b.focus({preventScroll:true})}
 /* Die Auswahl wird erst gebaut, wenn sie aufgeklappt ist */
 function renderAdder(){
  if(!$('addbox').open)return;
  const c=covState();
  if(!CUR)CUR=(c.find(x=>!x.on)||{k:'all'}).k;
- const tabs=[['all','Alle'],...CATS];
- $('cattabs').innerHTML=tabs.map(([k,n])=>{const st=c.find(x=>x.k===k);return `<button role="tab" aria-selected="${k===CUR}" class="ctab ${k===CUR?'on':''}" data-cat="${k}">${st&&!st.on?'<em></em>':''}${esc(n)} <small>${k==='all'?EX.length:EX.filter(e=>e.cat.includes(k)).length}</small></button>`}).join('');
- const list=EX.filter(e=>CUR==='all'||e.cat.includes(CUR)).sort((a,b)=>(a.cat[0]===CUR?0:1)-(b.cat[0]===CUR?0:1));
- $('adder').innerHTML=list.map(e=>{const inP=S.plan.some(p=>p.id===e.id);return `<div class="addc ${inP?'in':''}"><button class="addfig" data-open="${e.id}" data-lv="l" aria-label="${esc(e.name)} erklärt">${thumb(e.id,'l')}</button>
-  <div class="addt"><button class="nm2" data-open="${e.id}" data-lv="l">${esc(e.name)}</button><div class="tags">${e.cat.map(k=>`<span>${esc(CN[k])}</span>`).join('')}</div></div>
+ const tabs=[['all','Alle'],...CATS],F=EX.filter(eqOk);$('eqbar').innerHTML=eqBtns();
+ $('cattabs').innerHTML=tabs.map(([k,n])=>{const st=c.find(x=>x.k===k);return `<button role="tab" aria-selected="${k===CUR}" class="ctab ${k===CUR?'on':''}" data-cat="${k}">${st&&!st.on?'<em></em>':''}${esc(n)} <small>${k==='all'?F.length:F.filter(e=>e.cat.includes(k)).length}</small></button>`}).join('');
+ const list=F.filter(e=>CUR==='all'||e.cat.includes(CUR)).sort((a,b)=>(a.cat[0]===CUR?0:1)-(b.cat[0]===CUR?0:1));
+ $('adder').innerHTML=!list.length?'<div class="empty">Mit diesem Gerät gibt es hier keine Übung.<br><button class="chip" data-eq="" style="margin-top:10px">Alle zeigen</button></div>':list.map(e=>{const inP=S.plan.some(p=>p.id===e.id);return `<div class="addc ${inP?'in':''}"><button class="addfig" data-open="${e.id}" data-lv="l" aria-label="${esc(e.name)} erklärt">${thumb(e.id,'l')}</button>
+  <div class="addt"><button class="nm2" data-open="${e.id}" data-lv="l">${esc(e.name)}</button><div class="tags">${eqTag(e)}${e.cat.map(k=>`<span>${esc(CN[k])}</span>`).join('')}</div></div>
   ${inP?'<span class="inplan">Im Plan</span>':`<button class="addb" data-add="${e.id}" aria-label="${esc(e.name)} hinzufügen">${ic('plus')}</button>`}</div>`}).join('');
 }
 $('addbox').addEventListener('toggle',renderAdder);
@@ -1182,6 +1722,7 @@ function movePlan(i,d){
 }
 $('vPlan').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.eq!=null){setEq(d.eq,$('eqbar'));return}
  if(!d.p&&!d.w&&!d.open&&!d.s&&!d.cat&&b.id!=='saveP'&&b.parentElement.id!=='warn'&&!b.closest('.testrow')){S.dirty=true;S.mod=true}
  if(d.fx)applyFix(d.fx);
  else if(d.p){const p=PRESETS[d.p];loadPlan({name:p.n,work:p.work,rest:p.rest,sets:p.sets,order:p.order,plan:p.plan.map(([id,lv])=>({id,lv}))})}
@@ -1191,7 +1732,7 @@ $('vPlan').addEventListener('click',e=>{
  else if(d.mv)movePlan(+d.mv,+d.d);
  else if(d.rm){S.plan.splice(+d.rm,1);renderPlan()}
  else if(d.add){S.plan.push({id:d.add,lv:'l'});renderPlan()}
- else if(d.cat){const fromBar=!b.classList.contains('ctab');CUR=d.cat;if(fromBar)$('addbox').open=true;renderAdder();if(fromBar){$('addh').scrollIntoView({behavior:'smooth',block:'start'})}}
+ else if(d.cat){const fromBar=!b.classList.contains('ctab');CUR=d.cat;if(fromBar){$('addbox').open=true;if(!EX.some(e=>eqOk(e)&&e.cat.includes(CUR))){S.eqf='';save()}}renderAdder();if(fromBar){$('addh').scrollIntoView({behavior:'smooth',block:'start'})}}
  else if(d.open)openEx(d.open,d.lv);
  else if(d.s==='voice'){const v=S.voice;S.voice=true;say('So klingt die Stimme. Und gleich kommt der Ton.');S.voice=v;setTimeout(()=>play('go'),2600)}
  else if(d.s)play(d.s);
@@ -1251,17 +1792,18 @@ function renderStats(){
 }
 
 /* ---------- Bibliothek ---------- */
-/* Wird erst beim ersten Öffnen gebaut */
+/* Wird erst beim Öffnen gebaut, danach nur bei geändertem Gerätefilter */
+let libEq=null;
 function buildLib(){
- if($('lib').firstChild)return;
- $('lib').innerHTML=CATS.map(([k,n])=>`<h3 class="libh">${esc(n)}</h3><div class="libg">${EX.filter(e=>e.cat[0]===k).map(e=>`<button class="ex" data-open="${e.id}"><div class="stage" data-lf="${e.id}"></div><div class="t"><h3>${esc(e.name)}</h3><p>${esc(e.mus)}</p></div></button>`).join('')}</div>`).join('');
+ if(libEq===(S.eqf||''))return;libEq=S.eqf||'';
+ $('lib').innerHTML=`<div class="eqbar" role="group" aria-label="Geräte">${eqBtns()}</div>`+CATS.map(([k,n])=>[k,n,EX.filter(e=>e.cat[0]===k&&eqOk(e))]).filter(c=>c[2].length).map(([,n,L])=>`<h3 class="libh">${esc(n)}</h3><div class="libg">${L.map(e=>`<button class="ex" data-open="${e.id}"><div class="stage" data-lf="${e.id}"></div><div class="t"><h3>${esc(e.name)}</h3><p>${esc(e.mus)}</p>${eqTag(e)}</div></button>`).join('')}</div>`).join('');
  $('lib').querySelectorAll('[data-lf]').forEach(el=>mount(el,el.dataset.lf,'m'));
 }
-$('lib').onclick=e=>{const b=e.target.closest('[data-open]');if(b)openEx(b.dataset.open,'m')};
+$('lib').onclick=e=>{const q=e.target.closest('[data-eq]');if(q){setEq(q.dataset.eq,$('lib'));return}const b=e.target.closest('[data-open]');if(b)openEx(b.dataset.open,'m')};
 let cur=null,ovPushed=false;
 function openEx(id,lv){
  const e=byId[id];cur={id,lv};
- $('dName').textContent=e.name;$('dMus').textContent='Trainiert: '+e.mus;
+ $('dName').textContent=e.name;$('dMus').textContent='Trainiert: '+e.mus+(e.eq?' · Gerät: '+EQ[e.eq]:'');
  $('dTxt').innerHTML=`${e.how?`<h4>So geht's – Schritt für Schritt</h4><ol class="how">${e.how.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>`:''}
   ${e.feel||e.breath?`<div class="facts">${e.feel?`<p><b>Hier spürst du es:</b> ${esc(e.feel)}</p>`:''}${e.breath?`<p><b>Atmung:</b> ${esc(e.breath)}</p>`:''}</div>`:''}
   <h4>Darauf achten</h4><ul class="good">${e.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
@@ -1398,6 +1940,7 @@ function startStep(i,silent){
  persistRun();
  if($('run').classList.contains('open')){renderStep();tick()}
 }
+const gearOf=(id,lv)=>EQ[byId[id].eq||(lvOf(id,lv).db?'hantel':'')]||'';
 function renderStep(){
  const s=R.st[R.i],w=s.t==='work'?s:nextWork(R.i),e=byId[w.id],l=lvOf(w.id,w.lv);
  const works=R.st.filter(x=>x.t==='work'),wi=works.indexOf(w)+1;
@@ -1407,7 +1950,7 @@ function renderStep(){
  <div class="rtop"><span>Intervall ${wi}/${works.length} · Durchgang ${w.set}/${(R.cfg||S).sets}</span><span id="rEl"></span><button class="rx" id="rX" aria-label="Training beenden">${ic('x')}</button></div>
  <div class="rmid"><div>
   <div class="phase">${PH[s.t]}${s.t==='work'?'':' <small>– als Nächstes</small>'}</div>
-  <div class="rname">${esc(e.name)} · ${esc(l.n)}</div>
+  <div class="rname">${esc(e.name)}${l.n===e.name?'':' · '+esc(l.n)}</div>${s.t!=='work'&&gearOf(w.id,w.lv)?`<div class="gear">Gerät: ${gearOf(w.id,w.lv)}</div>`:''}
   <div class="watch"><svg viewBox="0 0 200 212" aria-hidden="true"><rect x="85" y="1" width="30" height="16" rx="6" fill="#fff"/><g transform="rotate(-90 100 112)"><circle class="wt" cx="100" cy="112" r="92"/><circle class="wk" cx="100" cy="112" r="80" pathLength="60"/><circle class="wp" id="rP" cx="100" cy="112" r="92" pathLength="1"/></g></svg>
    <div class="timer" id="rT" role="timer"></div><div class="side" id="rSide" hidden>Seite wechseln!</div></div>
   <p class="cue">${esc(s.t==='work'?l.d:e.tips[0]+' '+(e.tips[1]||''))}</p>
@@ -1499,6 +2042,7 @@ $('addn').textContent=EX.length+' zur Auswahl';
 renderSettings();renderPlan();renderStats();restoreRun();
 if(location.hash==='#lauf'||location.hash==='#uebung')location.replace('#training');
 route();renderResume();
+document.body.classList.remove('boot');
 /* Aktive Vorlage auf dem Handy in den sichtbaren Bereich rücken */
 const showPreset=()=>{const c=$('presets'),b=c.querySelector('.on');if(b)c.scrollLeft+=b.getBoundingClientRect().left-c.getBoundingClientRect().left-48};
 showPreset();document.fonts.ready.then(showPreset);

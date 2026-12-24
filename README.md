@@ -9,9 +9,13 @@ Eine Web-App ohne Installation, ohne Build-Schritt und ohne fremde Server. Nur `
   - eigener Ton für „Pause“ und für „Los!“
   - dreifaches Piepen bei Halbzeit: „Seite wechseln“ (bei einseitigen Übungen)
   - Fanfare am Ende
-- **32 Übungen mit animierter SVG-Figur** (Markierungen zeigen, was Boden, Wand oder Stuhl berührt – rot, im Training goldgelb) in sechs Kategorien (Beine, Po & Hüfte, Brust & Arme, Rücken, Bauch, Kreislauf),
-  dazu eine Leiste „Ausgewogenheit“, die sich füllt, wenn alle Bereiche im Plan sind, und ein Trainer-Check mit Tipps. Darunter u. a.: Kniebeuge, Liegestütze, Ausfallschritt, Unterarmstütz,
-  Beckenheben, Seitstütz, Wand-Liegestütz, Rudern, Aufsteiger, Katze-Kuh und Burpee.
+- **69 Übungen mit animierter SVG-Figur** (Markierungen zeigen, was Boden, Wand oder Gerät berührt – rot, im Training goldgelb) in sechs Kategorien (Beine, Po & Hüfte, Brust & Arme, Rücken, Bauch, Kreislauf),
+  dazu eine Leiste „Ausgewogenheit“, die sich füllt, wenn alle Bereiche im Plan sind, und ein Trainer-Check mit Tipps:
+  - **47 ohne Geräte**, u. a. Kniebeuge, Liegestütze, Sit-up, Russian Twist, Klappmesser, Unterarmstütz, Bulgarische Kniebeuge, Burpee
+  - **12 mit Kurzhanteln**, u. a. Bizeps-Curl, Schulterdrücken, Rudern, Bankdrücken am Boden, Goblet-Kniebeuge, Kreuzheben
+  - **5 am Bodenbarren**: tiefe Liegestütze, L-Sitz, Dips, Pike-Liegestütz, Durchschub
+  - **5 an der Klimmzugstange**: Klimmzug, Untergriff-Klimmzug, Australian Pull-up, Aushängen, hängendes Knieheben
+- **Gerätefilter** in der Auswahl und unter „Übungen erklärt“ (alles, ohne Geräte, Kurzhanteln, Bodenbarren, Klimmzugstange). Vor jeder Übung mit Gerät steht in der Pause, was du brauchst.
 - **Jede Übung in drei Stufen** (leicht / normal / schwer), z. B. Knie-Liegestütz, Stuhl-Kniebeuge, Step-Jack.
 - **Erklärungen für Einsteiger**: Schritt-für-Schritt-Anleitung, wo man es spüren soll, Atmung, Fehler mit Korrektur, Vorsicht-Hinweise, worauf du achten solltest, typische Fehler und häufige Fragen
   („Darf die Ferse abheben?“, „Dürfen die Knie über die Zehen?“ …).
